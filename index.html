@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>彩天合24 • Choi Tin Math 24 Championship</title>
+  <title>彩天合24 • Choi Hung Math 24</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -178,31 +178,29 @@
       transform: scale(0.97);
     }
 
-    /* Custom Range Sliders (Gold Jewel Style) */
-    input[type="range"].genshin-slider {
-      -webkit-appearance: none;
-      appearance: none;
+    /* Custom Select Dropdowns (Compact iPad-Friendly Gold Jewel Style) */
+    select.genshin-select {
       width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(217, 178, 99, 0.28), rgba(56, 189, 248, 0.45));
-      border: 1px solid rgba(217, 178, 99, 0.45);
-      outline: none;
-    }
-    input[type="range"].genshin-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
       appearance: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff8dc 0%, #e0b762 55%, #8f6318 100%);
-      border: 2px solid #fff3cf;
-      box-shadow: 0 0 14px rgba(246, 228, 181, 0.85);
+      -webkit-appearance: none;
+      background-color: rgba(8, 14, 34, 0.92);
+      color: #f6e4b5;
+      border: 1.5px solid rgba(217, 178, 99, 0.48);
+      border-radius: 0.75rem;
+      padding: 0.65rem 2.25rem 0.65rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input[type="range"].genshin-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+    select.genshin-select:focus {
+      outline: none;
+      border-color: #f6e4b5;
+      box-shadow: 0 0 0 2px rgba(246, 228, 181, 0.28);
+    }
+    select.genshin-select option {
+      background-color: #0b132b;
+      color: #f3f6ff;
     }
 
     /* =========================================================================
@@ -609,223 +607,202 @@
          VIEW 1: LANDING / ROLE SELECTION (選擇身份：主持 或 玩家)
          ----------------------------------------------------------------------- -->
     <section id="view-landing" class="my-auto flex flex-col items-center justify-center py-4 sm:py-8">
-      <div class="text-center mb-8 sm:mb-10 max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold tracking-widest mb-4">
-          <span>✦</span>
-          <span data-i18n="tournamentBadge">電競級實時數學競技殿堂</span>
-          <span>✦</span>
-        </div>
-        <h2 class="font-fantasy text-4xl sm:text-6xl font-black gold-text mb-3 tracking-wide" data-i18n="appTitle">彩天合24</h2>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed px-2" data-i18n="landingDesc">
-          四張神秘數字卡牌、千變萬化的運算組合。支援最多 36 名玩家跨裝置同步搶答，角逐合 24 巔峰榮耀！
-        </p>
+      <div class="text-center mb-7 sm:mb-9 max-w-2xl">
+        <h2 class="font-fantasy text-4xl sm:text-6xl font-black gold-text tracking-wide" data-i18n="appTitle">彩天合24</h2>
       </div>
 
       <!-- Role Selection Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 w-full max-w-3xl">
         <!-- Host Card -->
-        <button id="btn-role-host" type="button" class="genshin-panel rounded-3xl p-6 sm:p-8 text-left group hover:border-amber-300 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-amber-300/60 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-              👑
+        <div class="genshin-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-amber-300 transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-amber-300/60 flex items-center justify-center text-3xl shadow-inner">
+                👑
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider uppercase" data-i18n="hostTag">HOST</span>
             </div>
-            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider uppercase" data-i18n="hostTag">HOST</span>
+            <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-amber-100 mb-2" data-i18n="roleHostTitle">我是主持</h3>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6" data-i18n="roleHostDesc">
+              每個房間上限為36名參賽者
+            </p>
           </div>
-          <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-amber-100 mb-2" data-i18n="roleHostTitle">我是主持</h3>
-          <p class="text-slate-300/90 text-sm leading-relaxed mb-5" data-i18n="roleHostDesc">
-            建立專屬比賽房間、設定賽制、限時與題目難度，掌控出題節奏並即時監控全場 36 名參賽者戰況。
-          </p>
-          <div class="inline-flex items-center gap-2 text-amber-300 font-bold text-sm group-hover:translate-x-1.5 transition">
-            <span data-i18n="createRoomCta">建立競技房間</span>
+          <button id="btn-role-host" type="button" class="btn-gold w-full py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+            <span data-i18n="createRoomCta">建立房間</span>
             <span>➔</span>
-          </div>
-        </button>
+          </button>
+        </div>
 
         <!-- Player Card -->
-        <button id="btn-role-player" type="button" class="genshin-panel rounded-3xl p-6 sm:p-8 text-left group hover:border-sky-300 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-300/30 to-indigo-600/20 border border-sky-300/60 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-              ⚔️
+        <div class="genshin-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-sky-300 transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-300/30 to-indigo-600/20 border border-sky-300/60 flex items-center justify-center text-3xl shadow-inner">
+                ⚔️
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold tracking-wider uppercase" data-i18n="playerTag">PLAYER</span>
             </div>
-            <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold tracking-wider uppercase" data-i18n="playerTag">PLAYER</span>
+            <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-sky-100 mb-2" data-i18n="rolePlayerTitle">我是玩家</h3>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6" data-i18n="rolePlayerDesc">
+              玩家可使用iPad、手機或電腦加入房間
+            </p>
           </div>
-          <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-sky-100 mb-2" data-i18n="rolePlayerTitle">我是玩家</h3>
-          <p class="text-slate-300/90 text-sm leading-relaxed mb-5" data-i18n="rolePlayerDesc">
-            使用 iPad、手機或電腦加入房間，選擇偏好語言，以極速反應搶答並用算式卡鍵盤拼出 24 點！
-          </p>
-          <div class="inline-flex items-center gap-2 text-sky-300 font-bold text-sm group-hover:translate-x-1.5 transition">
-            <span data-i18n="joinRoomCta">尋找並加入房間</span>
+          <button id="btn-role-player" type="button" class="w-full py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer bg-gradient-to-b from-sky-400 via-sky-500 to-blue-700 text-slate-950 border border-sky-200 shadow-[0_6px_20px_rgba(56,189,248,0.4)] hover:brightness-110 active:scale-[0.98] transition">
+            <span data-i18n="joinRoomCta">加入房間</span>
             <span>➔</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Language Hint -->
-      <div class="mt-8 text-xs sm:text-sm text-slate-400 flex items-center gap-2">
-        <span>✦</span>
-        <span data-i18n="langSyncHint">主持與各玩家可各自自由切換中文或英文介面，題目與計時完全同步。</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- -----------------------------------------------------------------------
-         VIEW 2: HOST CREATE ROOM (主持建立房間與賽制設定)
+         VIEW 2: HOST CREATE ROOM (主持建立房間 - iPad 橫向緊湊佈局 + 下拉選單)
          ----------------------------------------------------------------------- -->
-    <section id="view-host-setup" class="hidden max-w-3xl w-full mx-auto">
-      <div class="genshin-panel rounded-3xl p-5 sm:p-8">
-        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-6">
+    <section id="view-host-setup" class="hidden max-w-5xl w-full mx-auto my-auto">
+      <div class="genshin-panel rounded-3xl p-4 sm:p-6">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-3.5 mb-5">
           <div>
             <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="hostSetupTitle">建立比賽房間</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hostSetupSub">設定賽制規則（最多容納 36 名玩家同時競技）</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5" data-i18n="hostSetupSub">每個房間上限為36名參賽者</p>
           </div>
-          <button id="btn-back-from-host" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-i18n="back">返回</button>
+          <button id="btn-back-from-host" type="button" class="btn-celestial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
 
-        <form id="form-create-room" class="space-y-6">
-          <!-- Room Info -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form id="form-create-room" class="space-y-4">
+          <!-- Row 1: Room Name & Password (Horizontal 2 columns) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-bold text-amber-200 mb-2" data-i18n="roomNameLabel">房間名稱 *</label>
+              <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="roomNameLabel">房間名稱 *</label>
               <input id="input-room-name" type="text" maxlength="28" required
-                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/30"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-amber-300/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/30"
                 data-i18n-placeholder="roomNamePlaceholder" placeholder="例如：6A班合24決賽" />
             </div>
             <div>
-              <label class="block text-sm font-bold text-amber-200 mb-2" data-i18n="roomPasswordLabel">房間密碼（選填）</label>
+              <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="roomPasswordLabel">房間密碼（選填）</label>
               <input id="input-room-password" type="text" maxlength="16"
-                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/30 text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-amber-300/30 text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30"
                 data-i18n-placeholder="roomPasswordPlaceholder" placeholder="留空表示不設密碼" />
             </div>
           </div>
 
-          <!-- Setting 1: Language -->
-          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-sm font-bold text-amber-200" data-i18n="setting1Title">選擇 1：介面語言</h3>
-                <p class="text-xs text-slate-400 mt-0.5" data-i18n="setting1Desc">主持與每位玩家可各自選擇中文或英文，所有題目完全同步。</p>
+          <!-- Row 2: Landscape Split — Left: Game Mode + Dropdowns | Right: Buzz Input Time Dropdown -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Game Mode Panel -->
+            <div class="md:col-span-7 p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 flex flex-col justify-between gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-amber-200" data-i18n="settingModeTitle">比賽模式</h3>
+                <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
+                  <button type="button" id="mode-btn-timed" class="px-3.5 py-2 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span>⏱️</span><span data-i18n="modeTimed">限時模式</span>
+                  </button>
+                  <button type="button" id="mode-btn-target" class="px-3.5 py-2 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span>🏆</span><span data-i18n="modeTarget">目標分數模式</span>
+                  </button>
+                </div>
               </div>
-              <div class="flex gap-2">
-                <button type="button" data-set-lang="zh" class="lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition">中文</button>
-                <button type="button" data-set-lang="en" class="lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition">English</button>
+
+              <!-- Timed Mode Dropdown -->
+              <div id="panel-timed-settings" class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center pt-1">
+                <div>
+                  <label for="select-time-limit" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="matchDurationLabel">比賽總時長</label>
+                  <div class="relative">
+                    <select id="select-time-limit" class="genshin-select"></select>
+                    <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-amber-200 text-xs">▼</span>
+                  </div>
+                </div>
+                <p class="text-xs text-sky-300/85 leading-relaxed" data-i18n="timedBaseNote">※ 限時模式中每位玩家預設以 5 分底分起步（答錯扣至 0 分出局）。</p>
+              </div>
+
+              <!-- Target Score Dropdowns -->
+              <div id="panel-target-settings" class="hidden grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label for="select-base-score" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="baseScoreLabel">起始底分</label>
+                  <div class="relative">
+                    <select id="select-base-score" class="genshin-select"></select>
+                    <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-amber-200 text-xs">▼</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="select-target-score" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="targetScoreLabel">勝利目標分數</label>
+                  <div class="relative">
+                    <select id="select-target-score" class="genshin-select"></select>
+                    <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-amber-200 text-xs">▼</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buzz Input Time Limit Dropdown Panel -->
+            <div class="md:col-span-5 p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 flex flex-col justify-between gap-2.5">
+              <div>
+                <h3 class="text-sm font-bold text-amber-200" data-i18n="settingInputSecTitle">搶答後「限時輸入」秒數</h3>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="setting3Desc">玩家按下搶答鍵後，必須在限定秒數內完成算式並提交。</p>
+              </div>
+              <div class="relative">
+                <select id="select-input-sec" class="genshin-select"></select>
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-amber-200 text-xs">▼</span>
               </div>
             </div>
           </div>
 
-          <!-- Setting 2: Game Mode -->
-          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-4">
-            <h3 class="text-sm font-bold text-amber-200" data-i18n="setting2Title">選擇 2：比賽模式</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <button type="button" id="mode-btn-timed" class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
-                <div class="font-bold text-base flex items-center gap-2"><span>⏱️</span><span data-i18n="modeTimed">限時模式</span></div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="modeTimedDesc">時間結束時最高分勝出</div>
-              </button>
-              <button type="button" id="mode-btn-target" class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
-                <div class="font-bold text-base flex items-center gap-2"><span>🏆</span><span data-i18n="modeTarget">目標分數模式</span></div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="modeTargetDesc">最先達到目標分數勝出</div>
-              </button>
+          <!-- Row 3: Difficulty (3 horizontal options) + Submit Button side-by-side on iPad Landscape -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-8 p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20">
+              <h3 class="text-sm font-bold text-amber-200 mb-2.5" data-i18n="settingDiffTitle">題目難度</h3>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-diff="level1" class="diff-btn p-2.5 sm:p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                  <div class="font-extrabold text-sm sm:text-base text-emerald-300">Level 1</div>
+                  <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-snug" data-i18n="diffL1Desc">有 2 個或以上方法計算出 24</div>
+                </button>
+                <button type="button" data-diff="level2" class="diff-btn p-2.5 sm:p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                  <div class="font-extrabold text-sm sm:text-base text-rose-300">Level 2</div>
+                  <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-snug" data-i18n="diffL2Desc">只有 1 個唯一方法計算出 24</div>
+                </button>
+                <button type="button" data-diff="mixed" class="diff-btn p-2.5 sm:p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                  <div class="font-extrabold text-sm sm:text-base text-amber-300" data-i18n="diffMixed">混合 (Mixed)</div>
+                  <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-snug" data-i18n="diffMixedDesc">Level 1 及 Level 2 隨機混合</div>
+                </button>
+              </div>
             </div>
 
-            <!-- Timed Mode Slider -->
-            <div id="panel-timed-settings" class="pt-2 space-y-3">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-200 font-semibold" data-i18n="matchDurationLabel">比賽總時長</span>
-                <span class="font-digital text-xl font-bold text-amber-300"><span id="val-time-limit">10</span> <span class="text-xs font-sans" data-i18n="unitMinutes">分鐘</span></span>
-              </div>
-              <input id="slider-time-limit" type="range" min="1" max="20" value="10" class="genshin-slider" />
-              <div class="flex justify-between text-[11px] text-slate-400">
-                <span>1 min</span><span>10 min</span><span>20 min</span>
-              </div>
-              <p class="text-xs text-sky-300/80" data-i18n="timedBaseNote">※ 限時模式中每位玩家預設以 5 分底分起步（答錯扣至 0 分出局）。</p>
-            </div>
-
-            <!-- Target Score Sliders -->
-            <div id="panel-target-settings" class="hidden pt-2 space-y-4">
-              <div>
-                <div class="flex items-center justify-between text-sm mb-1.5">
-                  <span class="text-slate-200 font-semibold" data-i18n="baseScoreLabel">起始底分</span>
-                  <span class="font-digital text-xl font-bold text-sky-300"><span id="val-base-score">5</span> <span class="text-xs font-sans" data-i18n="unitPoints">分</span></span>
-                </div>
-                <input id="slider-base-score" type="range" min="1" max="19" value="5" class="genshin-slider" />
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                  <span>1</span><span>5</span><span>19</span>
-                </div>
-              </div>
-              <div>
-                <div class="flex items-center justify-between text-sm mb-1.5">
-                  <span class="text-slate-200 font-semibold" data-i18n="targetScoreLabel">勝利目標分數</span>
-                  <span class="font-digital text-xl font-bold text-amber-300"><span id="val-target-score">10</span> <span class="text-xs font-sans" data-i18n="unitPoints">分</span></span>
-                </div>
-                <input id="slider-target-score" type="range" min="2" max="20" value="10" class="genshin-slider" />
-                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                  <span>2</span><span>10</span><span>20</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Setting 3: Buzz Input Time Limit -->
-          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-3">
-            <div class="flex items-center justify-between text-sm">
-              <div>
-                <h3 class="font-bold text-amber-200" data-i18n="setting3Title">選擇 3：搶答後「限時輸入」秒數</h3>
-                <p class="text-xs text-slate-400 mt-0.5" data-i18n="setting3Desc">玩家按下搶答鍵後，必須在限定秒數內完成算式並提交。</p>
-              </div>
-              <span class="font-digital text-xl font-bold text-emerald-300 shrink-0 ml-2"><span id="val-input-sec">20</span> <span class="text-xs font-sans" data-i18n="unitSeconds">秒</span></span>
-            </div>
-            <input id="slider-input-sec" type="range" min="10" max="40" value="20" class="genshin-slider" />
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>10s</span><span>20s</span><span>40s</span>
-            </div>
-          </div>
-
-          <!-- Setting 4: Difficulty -->
-          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-3">
-            <h3 class="text-sm font-bold text-amber-200" data-i18n="setting4Title">選擇 4：題目難度</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-diff="level1" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
-                <div class="font-extrabold text-emerald-300">Level 1</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="diffL1Desc">有 2 個或以上方法計算出 24</div>
-              </button>
-              <button type="button" data-diff="level2" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
-                <div class="font-extrabold text-rose-300">Level 2</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="diffL2Desc">只有 1 個唯一方法計算出 24</div>
-              </button>
-              <button type="button" data-diff="mixed" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
-                <div class="font-extrabold text-amber-300" data-i18n="diffMixed">混合 (Mixed)</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="diffMixedDesc">Level 1 及 Level 2 隨機混合</div>
+            <div class="md:col-span-4 flex items-stretch">
+              <button type="submit" id="btn-submit-create" class="btn-gold w-full py-4 px-5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                <span>✦</span>
+                <span data-i18n="createAndEnterLobby">建立房間並進入大廳</span>
+                <span>✦</span>
               </button>
             </div>
           </div>
-
-          <button type="submit" id="btn-submit-create" class="btn-gold w-full py-4 rounded-2xl text-lg font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-            <span>✦</span>
-            <span data-i18n="createAndEnterLobby">建立房間並進入大廳</span>
-            <span>✦</span>
-          </button>
         </form>
       </div>
     </section>
 
     <!-- -----------------------------------------------------------------------
-         VIEW 3: PLAYER ROOM BROWSER (玩家輸入名稱與選擇房間)
+         VIEW 3: PLAYER ROOM BROWSER (玩家輸入名稱、密碼與選擇房間)
          ----------------------------------------------------------------------- -->
-    <section id="view-player-browse" class="hidden max-w-4xl w-full mx-auto">
-      <div class="genshin-panel rounded-3xl p-5 sm:p-8">
-        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-6">
+    <section id="view-player-browse" class="hidden max-w-5xl w-full mx-auto">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-7">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-5">
           <div>
-            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="joinArenaTitle">加入競技房間</h2>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="joinArenaTitle">加入房間</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="joinArenaSub">輸入你的參賽名稱，然後點選主持建立的房間</p>
           </div>
-          <button id="btn-back-from-player" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-i18n="back">返回</button>
+          <button id="btn-back-from-player" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
 
-        <!-- Player Name & Room Filter -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Player Name, Room Password & Room Filter (3 columns on iPad Landscape) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div>
             <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="playerNameLabel">你的玩家名稱 *</label>
             <input id="input-player-name" type="text" maxlength="18"
               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-sky-300/45 text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30"
               data-i18n-placeholder="playerNamePlaceholder" placeholder="輸入參賽暱稱（如：陳小明）" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="joinPasswordLabel">房間密碼（選填）</label>
+            <input id="input-join-password" type="password" maxlength="16" autocomplete="off"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/35 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
+              data-i18n-placeholder="joinPasswordPlaceholder" placeholder="如有密碼請在此輸入" />
           </div>
           <div>
             <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="searchRoomLabel">搜尋房間名稱</label>
@@ -1257,12 +1234,18 @@
     };
 
     const hasInjectedConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
-    const firebaseConfig = hasInjectedConfig ? JSON.parse(__firebase_config) : USER_PROVIDED_FIREBASE_CONFIG;
+    const firebaseConfig = hasInjectedConfig
+      ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
+      : USER_PROVIDED_FIREBASE_CONFIG;
     const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'chmath24-live';
 
     const fbApp = initializeApp(firebaseConfig);
     const auth = getAuth(fbApp);
     const db = getFirestore(fbApp);
+
+    // Promise that resolves once Firebase Auth has finished its initial attempt
+    let resolveAuthReady;
+    const authReadyPromise = new Promise((resolve) => { resolveAuthReady = resolve; });
 
     // Strict Firestore public data collections under /artifacts/{APP_ID}/public/data/...
     const roomsColRef = () => collection(db, 'artifacts', APP_ID, 'public', 'data', 'math24_rooms');
@@ -1281,50 +1264,45 @@
         connected: "已連線",
         connError: "連線異常",
         leaveRoom: "離開房間",
-        tournamentBadge: "電競級實時數學競技殿堂",
-        landingDesc: "四張神秘數字卡牌、千變萬化的運算組合。支援最多 36 名玩家跨裝置同步搶答，角逐合 24 巔峰榮耀！",
         hostTag: "主持",
         playerTag: "玩家",
         roleHostTitle: "我是主持",
-        roleHostDesc: "建立專屬比賽房間、設定賽制、限時與題目難度，掌控出題節奏並即時監控全場 36 名參賽者戰況。",
-        createRoomCta: "建立競技房間",
+        roleHostDesc: "每個房間上限為36名參賽者",
+        createRoomCta: "建立房間",
         rolePlayerTitle: "我是玩家",
-        rolePlayerDesc: "使用 iPad、手機或電腦加入房間，選擇偏好語言，以極速反應搶答並用算式卡鍵盤拼出 24 點！",
-        joinRoomCta: "尋找並加入房間",
-        langSyncHint: "主持與各玩家可各自自由切換中文或英文介面，題目與計時完全同步。",
+        rolePlayerDesc: "玩家可使用iPad、手機或電腦加入房間",
+        joinRoomCta: "加入房間",
         hostSetupTitle: "建立比賽房間",
-        hostSetupSub: "設定賽制規則（最多容納 36 名玩家同時競技）",
+        hostSetupSub: "每個房間上限為36名參賽者",
         back: "返回",
         roomNameLabel: "房間名稱 *",
         roomNamePlaceholder: "例如：6A班合24決賽",
         roomPasswordLabel: "房間密碼（選填）",
         roomPasswordPlaceholder: "留空表示不設密碼",
-        setting1Title: "選擇 1：介面語言",
-        setting1Desc: "主持與每位玩家可各自選擇中文或英文，所有題目完全同步。",
-        setting2Title: "選擇 2：比賽模式",
+        settingModeTitle: "比賽模式",
         modeTimed: "限時模式",
-        modeTimedDesc: "時間結束時最高分勝出",
         modeTarget: "目標分數模式",
-        modeTargetDesc: "最先達到目標分數勝出",
         matchDurationLabel: "比賽總時長",
         unitMinutes: "分鐘",
         timedBaseNote: "※ 限時模式中每位玩家預設以 5 分底分起步（答錯扣至 0 分出局）。",
         baseScoreLabel: "起始底分",
         targetScoreLabel: "勝利目標分數",
         unitPoints: "分",
-        setting3Title: "選擇 3：搶答後「限時輸入」秒數",
+        settingInputSecTitle: "搶答後「限時輸入」秒數",
         setting3Desc: "玩家按下搶答鍵後，必須在限定秒數內完成算式並提交。",
         unitSeconds: "秒",
-        setting4Title: "選擇 4：題目難度",
+        settingDiffTitle: "題目難度",
         diffL1Desc: "有 2 個或以上方法計算出 24",
         diffL2Desc: "只有 1 個唯一方法計算出 24",
         diffMixed: "混合 (Mixed)",
         diffMixedDesc: "Level 1 及 Level 2 隨機混合",
         createAndEnterLobby: "建立房間並進入大廳",
-        joinArenaTitle: "加入競技房間",
+        joinArenaTitle: "加入房間",
         joinArenaSub: "輸入你的參賽名稱，然後點選主持建立的房間",
         playerNameLabel: "你的玩家名稱 *",
         playerNamePlaceholder: "輸入參賽暱稱（如：陳小明）",
+        joinPasswordLabel: "房間密碼（選填）",
+        joinPasswordPlaceholder: "如有密碼請在此輸入",
         searchRoomLabel: "搜尋房間名稱",
         searchRoomPlaceholder: "輸入關鍵字篩選...",
         openRoomsList: "即時開放房間列表",
@@ -1422,59 +1400,57 @@
         eliminatedAlert: "扣至 0 分 • 判負出局！",
         noWinnerEliminated: "全員出局，本場無人勝出",
         scorePts: "{n} 分",
-        ptsShort: "分"
+        ptsShort: "分",
+        authNotReady: "正在連線至伺服器，請稍候再試...",
+        permissionErrorTitle: "資料庫權限不足",
+        permissionErrorMsg: "無法寫入雲端資料庫（Missing or insufficient permissions）。如你正在自行部署 chmath24 Firebase 專案，請前往 Firebase Console：(1) 在 Authentication 啟用「匿名 (Anonymous)」登入；(2) 在 Firestore Rules 允許已登入用戶讀寫 /artifacts/{appId}/public/data/{document=**}。"
       },
       en: {
-        appTitle: "Choi Tin Math 24",
+        appTitle: "Choi Hung Math 24",
         appSubtitle: "CELESTIAL ARITHMETIC CHAMPIONSHIP",
         connecting: "Connecting...",
         connected: "Connected",
         connError: "Offline",
         leaveRoom: "Leave Room",
-        tournamentBadge: "E-SPORTS ARITHMETIC ARENA",
-        landingDesc: "4 mystic number cards, infinite tactical possibilities. Up to 36 players compete simultaneously across iPads, phones, and PCs to make 24!",
         hostTag: "HOST",
         playerTag: "PLAYER",
         roleHostTitle: "I am Host",
-        roleHostDesc: "Create a championship room, configure mode, timers & difficulty, control rounds, and monitor all 36 contestants live.",
-        createRoomCta: "Create Arena Room",
+        roleHostDesc: "Maximum 36 players per room",
+        createRoomCta: "Create Room",
         rolePlayerTitle: "I am Player",
-        rolePlayerDesc: "Join from iPad, phone, or PC in your preferred language. Buzz in fast and build 24 with tactile operator keys!",
-        joinRoomCta: "Browse & Join Room",
-        langSyncHint: "Host and players can choose Chinese or English independently while questions stay 100% synced.",
+        rolePlayerDesc: "Players can join via iPad, phone, or computer",
+        joinRoomCta: "Join Room",
         hostSetupTitle: "Create Tournament Room",
-        hostSetupSub: "Configure match rules (Supports up to 36 simultaneous players)",
+        hostSetupSub: "Maximum 36 players per room",
         back: "Back",
         roomNameLabel: "Room Name *",
         roomNamePlaceholder: "e.g., Grade 6 Math 24 Finals",
         roomPasswordLabel: "Room Password (Optional)",
         roomPasswordPlaceholder: "Leave blank for open entry",
-        setting1Title: "Option 1: Interface Language",
-        setting1Desc: "Host and each player can independently select Chinese or English; puzzles remain synced.",
-        setting2Title: "Option 2: Game Mode",
+        settingModeTitle: "Game Mode",
         modeTimed: "Timed Mode",
-        modeTimedDesc: "Highest score when timer ends wins",
         modeTarget: "Target Score Mode",
-        modeTargetDesc: "First to reach target score wins",
         matchDurationLabel: "Match Duration",
         unitMinutes: "min",
         timedBaseNote: "※ In Timed Mode, all players start with 5 base points (dropping to 0 = eliminated).",
         baseScoreLabel: "Starting Base Score",
         targetScoreLabel: "Winning Target Score",
         unitPoints: "pts",
-        setting3Title: "Option 3: Buzz-In Input Time Limit",
+        settingInputSecTitle: "Buzz-In Input Time Limit",
         setting3Desc: "Seconds allowed for the buzzed player to build and submit their formula.",
         unitSeconds: "sec",
-        setting4Title: "Option 4: Puzzle Difficulty",
+        settingDiffTitle: "Puzzle Difficulty",
         diffL1Desc: "2 or more distinct ways to make 24",
         diffL2Desc: "Exactly 1 unique way to make 24",
         diffMixed: "Mixed",
         diffMixedDesc: "Random mix of Level 1 & Level 2",
         createAndEnterLobby: "Create Room & Enter Lobby",
-        joinArenaTitle: "Join Tournament Room",
+        joinArenaTitle: "Join Room",
         joinArenaSub: "Enter your nickname and select an active room hosted nearby",
         playerNameLabel: "Your Player Name *",
         playerNamePlaceholder: "Enter your nickname",
+        joinPasswordLabel: "Room Password (Optional)",
+        joinPasswordPlaceholder: "Enter password if required",
         searchRoomLabel: "Search Room Name",
         searchRoomPlaceholder: "Filter by keyword...",
         openRoomsList: "Live Active Rooms",
@@ -1572,7 +1548,10 @@
         eliminatedAlert: "0 Points • ELIMINATED!",
         noWinnerEliminated: "All players eliminated — No winner",
         scorePts: "{n} pts",
-        ptsShort: "pts"
+        ptsShort: "pts",
+        authNotReady: "Connecting to server, please try again in a moment...",
+        permissionErrorTitle: "Database Permission Error",
+        permissionErrorMsg: "Unable to access Firestore (Missing or insufficient permissions). If self-hosting with your chmath24 Firebase project, open Firebase Console: (1) Enable Anonymous Sign-In under Authentication; (2) Allow authenticated read/write on /artifacts/{appId}/public/data/{document=**} in Firestore Rules."
       }
     };
 
@@ -1594,8 +1573,8 @@
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         el.placeholder = t(el.dataset.i18nPlaceholder);
       });
-      document.getElementById('lang-label').textContent = currentLang === 'zh' ? '中文' : 'EN';
-      updateHostLangButtons();
+      document.getElementById('lang-label').textContent = currentLang === 'zh' ? '中文 / EN' : 'EN / 中文';
+      populateHostSelectOptions();
       // Re-render dynamic views so live text switches immediately
       if (state.view === 'player-browse') renderRoomBrowser();
       if (state.view === 'lobby' && state.currentRoom) renderLobby();
@@ -2110,46 +2089,62 @@
     /* =========================================================================
        7. FIREBASE AUTH & GLOBAL REALTIME LISTENERS
        ========================================================================= */
-    async function initFirebaseAndAuth() {
+    function updateConnBadge(status) {
       const dot = document.getElementById('conn-dot');
       const txt = document.getElementById('conn-text');
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.warn('Auth fallback note:', err?.code || err);
-        // Even if anonymous auth is not toggled on in a custom Firebase project with public rules,
-        // generate a session UID so the UI can attempt Firestore operations cleanly.
-        if (!auth.currentUser) {
-          state.userId = 'u_' + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
-        }
-      }
-
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          state.user = user;
-          state.userId = user.uid;
-        }
+      if (status === 'connected') {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         txt.dataset.i18n = 'connected';
         txt.textContent = t('connected');
-        startGlobalListeners();
-      });
-
-      // Fallback trigger if anonymous auth was disabled on custom host
-      if (!auth.currentUser && state.userId) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.dataset.i18n = 'connected';
-        txt.textContent = t('connected');
-        startGlobalListeners();
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        txt.dataset.i18n = 'connError';
+        txt.textContent = t('connError');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        txt.dataset.i18n = 'connecting';
+        txt.textContent = t('connecting');
       }
     }
 
+    async function initFirebaseAndAuth() {
+      updateConnBadge('connecting');
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } catch (tokenErr) {
+            console.warn('Custom token fallback to anonymous auth:', tokenErr?.code || tokenErr);
+            await signInAnonymously(auth);
+          }
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (auth.currentUser) {
+          state.user = auth.currentUser;
+          state.userId = auth.currentUser.uid;
+          updateConnBadge('connected');
+          startGlobalListeners();
+        }
+      } catch (err) {
+        console.error('Firebase Auth error:', err?.code || err);
+        updateConnBadge('error');
+      } finally {
+        resolveAuthReady(state.user);
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) return;
+        state.user = user;
+        state.userId = user.uid;
+        updateConnBadge('connected');
+        startGlobalListeners();
+      });
+    }
+
     function startGlobalListeners() {
-      if (unsubRooms) return;
+      if (unsubRooms || !state.user) return;
 
       // Listen to all rooms (simple collection query - no compound where/orderBy!)
       unsubRooms = onSnapshot(roomsColRef(), (snap) => {
@@ -2160,8 +2155,7 @@
         if (state.view === 'player-browse') renderRoomBrowser();
       }, (err) => {
         console.error('Rooms listener error:', err);
-        document.getElementById('conn-dot').className = 'w-2 h-2 rounded-full bg-rose-500';
-        document.getElementById('conn-text').textContent = t('connError');
+        updateConnBadge('error');
       });
 
       // Listen to all room_players (simple collection query - filter in JS memory!)
@@ -2233,17 +2227,35 @@
     }
 
     /* =========================================================================
-       8. HOST SETUP CONTROLS & ROOM CREATION
+       8. HOST SETUP CONTROLS & ROOM CREATION (Dropdowns + Landscape Layout)
        ========================================================================= */
-    function updateHostLangButtons() {
-      document.querySelectorAll('.lang-choice-btn').forEach(btn => {
-        const isSel = btn.dataset.setLang === currentLang;
-        btn.className = `lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition cursor-pointer ${
-          isSel
-            ? 'bg-amber-400/25 border-amber-300 text-amber-100 shadow-[0_0_12px_rgba(245,203,105,0.4)]'
-            : 'bg-slate-900/70 border-slate-700 text-slate-400 hover:border-slate-500'
-        }`;
-      });
+    function populateHostSelectOptions() {
+      const d = state.hostDraft;
+      const timeSel = document.getElementById('select-time-limit');
+      const baseSel = document.getElementById('select-base-score');
+      const targetSel = document.getElementById('select-target-score');
+      const inputSel = document.getElementById('select-input-sec');
+      if (!timeSel || !baseSel || !targetSel || !inputSel) return;
+
+      timeSel.innerHTML = Array.from({ length: 20 }, (_, i) => {
+        const v = i + 1;
+        return `<option value="${v}" ${v === d.timeLimitMin ? 'selected' : ''}>${v} ${t('unitMinutes')}</option>`;
+      }).join('');
+
+      baseSel.innerHTML = Array.from({ length: 19 }, (_, i) => {
+        const v = i + 1;
+        return `<option value="${v}" ${v === d.baseScore ? 'selected' : ''}>${v} ${t('unitPoints')}</option>`;
+      }).join('');
+
+      targetSel.innerHTML = Array.from({ length: 19 }, (_, i) => {
+        const v = i + 2;
+        return `<option value="${v}" ${v === d.targetScore ? 'selected' : ''}>${v} ${t('unitPoints')}</option>`;
+      }).join('');
+
+      inputSel.innerHTML = Array.from({ length: 31 }, (_, i) => {
+        const v = i + 10;
+        return `<option value="${v}" ${v === d.inputTimeSec ? 'selected' : ''}>${v} ${t('unitSeconds')}</option>`;
+      }).join('');
     }
 
     function updateHostDraftUI() {
@@ -2253,29 +2265,56 @@
       const timedPanel = document.getElementById('panel-timed-settings');
       const targetPanel = document.getElementById('panel-target-settings');
 
-      const activeCls = 'bg-amber-500/20 border-amber-300 text-amber-100 shadow-[0_0_16px_rgba(245,203,105,0.3)]';
+      const activeCls = 'bg-amber-500/20 border-amber-300 text-amber-100 shadow-[0_0_14px_rgba(245,203,105,0.3)]';
       const idleCls = 'bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500';
 
-      timedBtn.className = `p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
-      targetBtn.className = `p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
+      timedBtn.className = `px-3.5 py-2 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
+      targetBtn.className = `px-3.5 py-2 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
 
       timedPanel.classList.toggle('hidden', d.mode !== 'timed');
       targetPanel.classList.toggle('hidden', d.mode !== 'target');
 
-      document.getElementById('val-time-limit').textContent = d.timeLimitMin;
-      document.getElementById('val-base-score').textContent = d.baseScore;
-      document.getElementById('val-target-score').textContent = d.targetScore;
-      document.getElementById('val-input-sec').textContent = d.inputTimeSec;
+      const timeSel = document.getElementById('select-time-limit');
+      const baseSel = document.getElementById('select-base-score');
+      const targetSel = document.getElementById('select-target-score');
+      const inputSel = document.getElementById('select-input-sec');
+      if (timeSel) timeSel.value = String(d.timeLimitMin);
+      if (baseSel) baseSel.value = String(d.baseScore);
+      if (targetSel) targetSel.value = String(d.targetScore);
+      if (inputSel) inputSel.value = String(d.inputTimeSec);
 
       document.querySelectorAll('.diff-btn').forEach(btn => {
         const isSel = btn.dataset.diff === d.difficulty;
-        btn.className = `diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
+        btn.className = `diff-btn p-2.5 sm:p-3 rounded-xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
       });
     }
 
     async function handleCreateRoom(e) {
       e.preventDefault();
-      if (!state.userId) return;
+      await authReadyPromise;
+      if (!state.user || !state.userId) {
+        // Attempt one fresh anonymous sign-in retry before showing permission guide
+        try {
+          await signInAnonymously(auth);
+          if (auth.currentUser) {
+            state.user = auth.currentUser;
+            state.userId = auth.currentUser.uid;
+            updateConnBadge('connected');
+            startGlobalListeners();
+          }
+        } catch (authErr) {
+          console.error('Retry auth error:', authErr);
+        }
+      }
+      if (!state.user || !state.userId) {
+        await showModal({
+          icon: '🔐',
+          title: t('permissionErrorTitle'),
+          message: t('permissionErrorMsg')
+        });
+        return;
+      }
+
       const roomName = document.getElementById('input-room-name').value.trim();
       const password = document.getElementById('input-room-password').value.trim();
       if (!roomName) {
@@ -2329,7 +2368,15 @@
         SoundFX.playBuzz();
       } catch (err) {
         console.error('Create room error:', err);
-        showToast('Error: ' + (err.message || 'Failed to create room'), 'error');
+        if (err?.code === 'permission-denied' || String(err?.message || '').includes('permissions')) {
+          await showModal({
+            icon: '🔐',
+            title: t('permissionErrorTitle'),
+            message: t('permissionErrorMsg')
+          });
+        } else {
+          showToast('Error: ' + (err.message || 'Failed to create room'), 'error');
+        }
       } finally {
         btn.disabled = false;
       }
@@ -2407,7 +2454,18 @@
     }
 
     async function attemptJoinRoom(roomId) {
+      await authReadyPromise;
+      if (!state.user || !state.userId) {
+        await showModal({
+          icon: '🔐',
+          title: t('permissionErrorTitle'),
+          message: t('permissionErrorMsg')
+        });
+        return;
+      }
+
       const nameInput = document.getElementById('input-player-name');
+      const passInput = document.getElementById('input-join-password');
       const playerName = nameInput.value.trim();
       if (!playerName) {
         showToast(t('enterNameFirst'), 'error');
@@ -2429,16 +2487,21 @@
       }
 
       if (room.hasPassword && room.password) {
-        const entered = await showModal({
-          icon: '🔒',
-          title: t('enterPasswordTitle'),
-          message: t('enterPasswordMsg'),
-          showCancel: true,
-          showInput: true
-        });
-        if (entered === null) return;
+        let entered = (passInput?.value || '').trim();
+        if (!entered) {
+          const modalVal = await showModal({
+            icon: '🔒',
+            title: t('enterPasswordTitle'),
+            message: t('enterPasswordMsg'),
+            showCancel: true,
+            showInput: true
+          });
+          if (modalVal === null) return;
+          entered = modalVal.trim();
+        }
         if (entered !== room.password) {
           showToast(t('wrongPassword'), 'error');
+          if (passInput) passInput.focus();
           return;
         }
       }
@@ -2464,348 +2527,14 @@
         SoundFX.playCardFlip(1);
       } catch (err) {
         console.error('Join room error:', err);
-        showToast('Failed to join room', 'error');
-      }
-    }
-
-    /* =========================================================================
-       10. LOBBY RENDERING, READY TOGGLE, KICK & START MATCH
-       ========================================================================= */
-    function renderLobby() {
-      const room = state.currentRoom;
-      if (!room) return;
-
-      document.getElementById('lobby-room-name').textContent = room.name;
-      document.getElementById('lobby-lock-tag').classList.toggle('hidden', !room.hasPassword);
-
-      const s = room.settings || {};
-      const modePill = s.mode === 'timed'
-        ? `⏱️ ${t('modeTimed')} (${s.timeLimitMin} ${t('unitMinutes')})`
-        : `🏆 ${t('modeTarget')} (${s.baseScore} ➔ ${s.targetScore} ${t('unitPoints')})`;
-      const diffPill = s.difficulty === 'level1' ? '🎯 Level 1' : s.difficulty === 'level2' ? '🎯 Level 2' : `🎯 ${t('diffMixed')}`;
-
-      document.getElementById('lobby-settings-pills').innerHTML = `
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-amber-300/35 text-amber-100 font-bold">${modePill}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-emerald-300/35 text-emerald-200 font-bold">⚡ ${s.inputTimeSec}s</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-sky-300/35 text-sky-200 font-bold">${diffPill}</span>
-      `;
-
-      const players = state.roomPlayers;
-      const readyCount = players.filter(p => p.ready).length;
-
-      document.getElementById('lobby-player-count').textContent = players.length;
-      document.getElementById('lobby-ready-count').textContent = readyCount;
-      document.getElementById('lobby-ready-total').textContent = players.length;
-
-      const isHost = state.role === 'host';
-      document.getElementById('lobby-host-controls').classList.toggle('hidden', !isHost);
-      document.getElementById('lobby-player-controls').classList.toggle('hidden', isHost);
-
-      if (isHost) {
-        const allReady = players.length > 0 && readyCount === players.length;
-        const startBtn = document.getElementById('btn-host-start');
-        startBtn.disabled = !allReady;
-        const hintEl = document.getElementById('lobby-host-hint');
-        hintEl.textContent = players.length === 0
-          ? t('needPlayersHint')
-          : allReady ? t('allReadyHint') : t('waitingReadyHint');
-      } else {
-        const me = players.find(p => p.playerId === state.userId);
-        const btn = document.getElementById('btn-player-ready');
-        const txt = document.getElementById('btn-player-ready-text');
-        if (me?.ready) {
-          btn.className = 'w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-200 shadow-[0_0_24px_rgba(52,211,153,0.55)] transition';
-          txt.textContent = t('cancelReady');
-        } else {
-          btn.className = 'btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer';
-          txt.textContent = t('pressReady');
-        }
-      }
-
-      // Render player cards
-      const grid = document.getElementById('lobby-players-grid');
-      if (!players.length) {
-        grid.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-sm">${t('needPlayersHint')}</div>`;
-        return;
-      }
-
-      grid.innerHTML = players.map(p => {
-        const isSelf = p.playerId === state.userId;
-        return `
-          <div class="player-card-dark ${isSelf ? 'player-card-self' : ''} rounded-2xl p-3 flex flex-col justify-between gap-2">
-            <div class="flex items-start justify-between gap-1">
-              <div class="font-bold text-sm text-white truncate">
-                ${escapeHtml(p.name)}
-                ${isSelf ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200">${t('selfTag')}</span>` : ''}
-              </div>
-              ${isHost ? `<button type="button" data-kick-id="${p.playerId}" data-kick-name="${escapeAttr(p.name)}" class="px-2 py-0.5 rounded-lg bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[10px] font-bold border border-rose-400/40 shrink-0 cursor-pointer">${t('kickBtn')}</button>` : ''}
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
-                p.ready
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'
-                  : 'bg-slate-800 text-slate-400 border border-slate-700'
-              }">
-                ${p.ready ? '✓ ' + t('readyBadge') : '⏳ ' + t('notReadyBadge')}
-              </span>
-            </div>
-          </div>`;
-      }).join('');
-
-      if (isHost) {
-        grid.querySelectorAll('[data-kick-id]').forEach(btn => {
-          btn.onclick = () => hostKickPlayer(btn.dataset.kickId, btn.dataset.kickName);
-        });
-      }
-    }
-
-    async function togglePlayerReady() {
-      if (!state.currentRoomId || state.role !== 'player') return;
-      const me = state.roomPlayers.find(p => p.playerId === state.userId);
-      if (!me) return;
-      try {
-        await updateDoc(playerDocRef(state.currentRoomId, state.userId), {
-          ready: !me.ready
-        });
-        SoundFX.playKeyTap();
-      } catch (err) {
-        console.error('Ready toggle error:', err);
-      }
-    }
-
-    async function hostKickPlayer(targetPlayerId, targetName) {
-      if (state.role !== 'host' || !state.currentRoomId) return;
-      const ok = await showModal({
-        icon: '🚫',
-        title: t('kickConfirmTitle'),
-        message: t('kickConfirmMsg', { name: targetName }),
-        showCancel: true
-      });
-      if (!ok) return;
-
-      try {
-        await updateDoc(playerDocRef(state.currentRoomId, targetPlayerId), {
-          kicked: true,
-          ready: false
-        });
-
-        // If kicked player was actively buzzing during match, smoothly reopen or replay
-        const room = state.currentRoom;
-        if (room && room.status === 'playing' && room.round?.phase === 'buzzed' && room.round?.buzzedBy === targetPlayerId) {
-          await triggerReplayState(room, {
-            playerId: targetPlayerId,
-            playerName: targetName,
-            tokens: [],
-            expression: '',
-            evaluatedStr: '',
-            result: 'buzz_timeout',
-            scoreDelta: 0,
-            eliminated: true,
-            sampleSolution: room.round.solution
+        if (err?.code === 'permission-denied' || String(err?.message || '').includes('permissions')) {
+          await showModal({
+            icon: '🔐',
+            title: t('permissionErrorTitle'),
+            message: t('permissionErrorMsg')
           });
-        }
-        showToast(`${targetName} — ${t('kickBtn')} ✓`, 'info');
-      } catch (err) {
-        console.error('Kick error:', err);
-      }
-    }
-
-    async function handleBeingKicked() {
-      await leaveCurrentRoom(false);
-      await showModal({
-        icon: '🚫',
-        title: t('kickedNoticeTitle'),
-        message: t('kickedNoticeMsg')
-      });
-    }
-
-    /* =========================================================================
-       11. MATCH START, ROUND GENERATION & STATE TRANSITIONS
-       ========================================================================= */
-    async function hostStartMatch() {
-      if (state.role !== 'host' || !state.currentRoom) return;
-      const players = state.roomPlayers;
-      if (!players.length) return;
-
-      const s = state.currentRoom.settings;
-      const baseScore = s.baseScore ?? 5;
-
-      // Reset all joined players' scores cleanly
-      await Promise.all(players.map(p =>
-        updateDoc(playerDocRef(state.currentRoomId, p.playerId), {
-          score: baseScore,
-          eliminated: false
-        })
-      ));
-
-      const puzzle = generatePuzzle(s.difficulty, state.recentPuzzleKeys);
-      state.recentPuzzleKeys.push(puzzle.comboKey);
-      if (state.recentPuzzleKeys.length > 25) state.recentPuzzleKeys.shift();
-
-      const now = Date.now();
-      await updateDoc(roomDocRef(state.currentRoomId), {
-        status: 'playing',
-        initialPlayerCount: players.length,
-        matchTimeRemainingSec: s.timeLimitMin * 60,
-        matchTimerRunning: true,
-        matchTimerStartedAt: now,
-        winners: [],
-        replay: null,
-        round: {
-          roundNum: 1,
-          cards: puzzle.cards,
-          solution: puzzle.solution,
-          difficultyTag: puzzle.difficultyTag,
-          startedAt: now,
-          roundDurationSec: 60,
-          buzzedBy: null,
-          buzzedByName: null,
-          buzzedAt: null,
-          phase: 'open'
-        },
-        updatedAt: now
-      });
-    }
-
-    async function hostNextQuestion() {
-      if (state.role !== 'host' || !state.currentRoom) return;
-      const room = state.currentRoom;
-
-      // Check if win conditions were already met before starting a new question
-      const winCheck = checkWinConditions(room, state.roomPlayers);
-      if (winCheck.ended) {
-        await finalizeMatch(winCheck.winners);
-        return;
-      }
-
-      const nextNum = (room.round?.roundNum || 0) + 1;
-      const puzzle = generatePuzzle(room.settings.difficulty, state.recentPuzzleKeys);
-      state.recentPuzzleKeys.push(puzzle.comboKey);
-      if (state.recentPuzzleKeys.length > 25) state.recentPuzzleKeys.shift();
-
-      const now = Date.now();
-      await updateDoc(roomDocRef(state.currentRoomId), {
-        status: 'playing',
-        matchTimerRunning: true,
-        matchTimerStartedAt: now,
-        replay: null,
-        round: {
-          roundNum: nextNum,
-          cards: puzzle.cards,
-          solution: puzzle.solution,
-          difficultyTag: puzzle.difficultyTag,
-          startedAt: now,
-          roundDurationSec: 60,
-          buzzedBy: null,
-          buzzedByName: null,
-          buzzedAt: null,
-          phase: 'open'
-        },
-        updatedAt: now
-      });
-    }
-
-    function checkWinConditions(room, players) {
-      const s = room.settings;
-      const alive = players.filter(p => !p.eliminated && (p.score || 0) > 0);
-
-      // 1. Target Score reached
-      if (s.mode === 'target') {
-        const reached = alive.filter(p => (p.score || 0) >= s.targetScore);
-        if (reached.length > 0) {
-          const maxScore = Math.max(...reached.map(p => p.score));
-          return { ended: true, winners: reached.filter(p => p.score === maxScore) };
-        }
-      }
-
-      // 2. Timed Mode time expired
-      if (s.mode === 'timed' && getEffectiveMatchTimeSec(room) <= 0) {
-        const candidates = alive.length > 0 ? alive : players;
-        if (!candidates.length) return { ended: true, winners: [] };
-        const maxScore = Math.max(...candidates.map(p => p.score || 0));
-        return { ended: true, winners: candidates.filter(p => (p.score || 0) === maxScore) };
-      }
-
-      // 3. Elimination survival (Rule 5: if started with >1 players and <=1 alive remain)
-      if ((room.initialPlayerCount || 0) > 1 && alive.length <= 1) {
-        return { ended: true, winners: alive };
-      }
-      // If solo test player reaches 0, end match gracefully
-      if (players.length > 0 && alive.length === 0) {
-        return { ended: true, winners: [] };
-      }
-
-      return { ended: false, winners: [] };
-    }
-
-    async function finalizeMatch(winners) {
-      if (state.role !== 'host' || !state.currentRoomId) return;
-      const cleanWinners = winners.map(w => ({ id: w.playerId, name: w.name, score: w.score || 0 }));
-      await updateDoc(roomDocRef(state.currentRoomId), {
-        status: 'finished',
-        matchTimerRunning: false,
-        winners: cleanWinners,
-        replay: null,
-        updatedAt: Date.now()
-      });
-    }
-
-    function handleRoomStateTransition(prevRoom, room) {
-      // Switch active screen based on room.status
-      if (room.status === 'lobby') {
-        hideActionReplay();
-        setView('lobby');
-        renderLobby();
-        return;
-      }
-
-      if (room.status === 'finished') {
-        hideActionReplay();
-        setView('finished');
-        renderFinished();
-        if (!prevRoom || prevRoom.status !== 'finished') SoundFX.playVictory();
-        return;
-      }
-
-      if (room.status === 'playing' || room.status === 'replay') {
-        if (state.view !== 'arena') setView('arena');
-
-        const round = room.round;
-        if (round) {
-          const isNewRound = round.roundNum !== state.lastRoundNum;
-          const isPhaseChange = round.phase !== state.lastPhase || isNewRound;
-
-          if (isNewRound) {
-            state.lastRoundNum = round.roundNum;
-            state.formulaTokens = [];
-            state.localMatchStartMs = Date.now();
-            startSequentialCardReveal(round.cards);
-          }
-
-          if (isPhaseChange) {
-            state.lastPhase = round.phase;
-            state.localPhaseStartMs = Date.now();
-            if (round.phase === 'buzzed') {
-              SoundFX.playBuzz();
-              state.formulaTokens = [];
-            }
-          }
-        }
-
-        renderArena();
-
-        // Synchronized Action Replay overlay trigger
-        if (room.status === 'replay' && room.replay) {
-          const replayKey = `${room.round?.roundNum}_${room.replay.timestamp}`;
-          if (state.lastReplayKey !== replayKey) {
-            state.lastReplayKey = replayKey;
-            showActionReplay(room);
-          } else {
-            updateActionReplayHostButton(room);
-          }
         } else {
-          state.lastReplayKey = null;
-          hideActionReplay();
+          showToast('Failed to join room', 'error');
         }
       }
     }
@@ -3698,8 +3427,8 @@
       // Landing Role Selection
       document.getElementById('btn-role-host').onclick = () => {
         state.role = 'host';
+        populateHostSelectOptions();
         updateHostDraftUI();
-        updateHostLangButtons();
         setView('host-setup');
         SoundFX.playKeyTap();
       };
@@ -3714,14 +3443,7 @@
       document.getElementById('btn-back-from-host').onclick = () => setView('landing');
       document.getElementById('btn-back-from-player').onclick = () => setView('landing');
 
-      // Host Setup Controls
-      document.querySelectorAll('.lang-choice-btn').forEach(btn => {
-        btn.onclick = () => {
-          currentLang = btn.dataset.setLang;
-          applyTranslations();
-        };
-      });
-
+      // Host Setup Controls (Mode Toggle + Compact Dropdowns)
       document.getElementById('mode-btn-timed').onclick = () => {
         state.hostDraft.mode = 'timed';
         updateHostDraftUI();
@@ -3731,29 +3453,27 @@
         updateHostDraftUI();
       };
 
-      document.getElementById('slider-time-limit').oninput = (e) => {
+      document.getElementById('select-time-limit').onchange = (e) => {
         state.hostDraft.timeLimitMin = parseInt(e.target.value, 10);
         updateHostDraftUI();
       };
-      document.getElementById('slider-base-score').oninput = (e) => {
+      document.getElementById('select-base-score').onchange = (e) => {
         const val = parseInt(e.target.value, 10);
         state.hostDraft.baseScore = val;
         if (state.hostDraft.targetScore <= val) {
           state.hostDraft.targetScore = Math.min(20, val + 1);
-          document.getElementById('slider-target-score').value = state.hostDraft.targetScore;
         }
         updateHostDraftUI();
       };
-      document.getElementById('slider-target-score').oninput = (e) => {
+      document.getElementById('select-target-score').onchange = (e) => {
         const val = parseInt(e.target.value, 10);
         state.hostDraft.targetScore = val;
         if (state.hostDraft.baseScore >= val) {
           state.hostDraft.baseScore = Math.max(1, val - 1);
-          document.getElementById('slider-base-score').value = state.hostDraft.baseScore;
         }
         updateHostDraftUI();
       };
-      document.getElementById('slider-input-sec').oninput = (e) => {
+      document.getElementById('select-input-sec').onchange = (e) => {
         state.hostDraft.inputTimeSec = parseInt(e.target.value, 10);
         updateHostDraftUI();
       };
