@@ -1,1 +1,3836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>彩天合24 • Choi Tin Math 24 Championship</title>
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for synthesized tournament audio effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Google Fonts: Cinzel (Celestial Fantasy), Orbitron (E-Sports Timer), Noto Sans/Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       GENSHIN CELESTIA × E-SPORTS TOURNAMENT DESIGN TOKENS & VISUAL EFFECTS
+       ========================================================================= */
+    :root {
+      --gold-light: #f6e4b5;
+      --gold-main: #d9b263;
+      --gold-deep: #9c742b;
+      --celestial-bg-center: #1e2d5a;
+      --celestial-bg-mid: #0e1630;
+      --celestial-bg-edge: #050814;
+      --cyan-glow: #38bdf8;
+      --emerald-glow: #34d399;
+      --crimson-glow: #fb7185;
+      --panel-bg: rgba(13, 21, 46, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f3f6ff;
+      background-color: var(--celestial-bg-edge);
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(56, 108, 209, 0.32) 0%, rgba(20, 31, 68, 0.65) 45%, rgba(5, 8, 20, 0.98) 100%),
+        radial-gradient(circle at 18% 82%, rgba(217, 178, 99, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 82% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-fantasy {
+      font-family: 'Cinzel', 'Noto Serif TC', serif;
+    }
+
+    .font-digital {
+      font-family: 'Orbitron', monospace;
+    }
+
+    /* Ambient Starfield Canvas */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Decorative Arcane Magic Circle behind arena */
+    .arcane-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 760px);
+      height: min(92vw, 760px);
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(217, 178, 99, 0.12);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: spinSlow 80s linear infinite;
+    }
+    .arcane-ring::before {
+      content: '';
+      position: absolute;
+      inset: 28px;
+      border: 1px dashed rgba(56, 189, 248, 0.14);
+      border-radius: 50%;
+      animation: spinSlowReverse 55s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes spinSlowReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Genshin-inspired Ornate Glass Panel */
+    .genshin-panel {
+      background: linear-gradient(160deg, rgba(22, 34, 71, 0.88) 0%, rgba(10, 16, 36, 0.94) 100%);
+      border: 1px solid rgba(217, 178, 99, 0.42);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(246, 228, 181, 0.25),
+        inset 0 0 24px rgba(56, 189, 248, 0.06);
+      backdrop-filter: blur(14px);
+      position: relative;
+    }
+    .genshin-panel::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(217, 178, 99, 0.14);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Glowing Gold Text */
+    .gold-text {
+      background: linear-gradient(180deg, #fff5d6 0%, #e5c174 55%, #b88735 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(217, 178, 99, 0.35));
+    }
+
+    /* Genshin Ornate Primary Button */
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d799 0%, #cfa14c 52%, #a27524 100%);
+      color: #1a1204;
+      border: 1px solid #fff0c4;
+      box-shadow:
+        0 6px 20px rgba(207, 161, 76, 0.4),
+        inset 0 2px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(105, 67, 10, 0.45);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 28px rgba(232, 195, 112, 0.6),
+        inset 0 2px 2px rgba(255, 255, 255, 0.7);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      filter: grayscale(0.6);
+      cursor: not-allowed;
+    }
+
+    /* Secondary Celestial Button */
+    .btn-celestial {
+      background: linear-gradient(180deg, rgba(35, 55, 108, 0.92) 0%, rgba(16, 27, 60, 0.96) 100%);
+      color: #f6e4b5;
+      border: 1px solid rgba(217, 178, 99, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.2s ease;
+    }
+    .btn-celestial:hover:not(:disabled) {
+      border-color: #f6e4b5;
+      background: linear-gradient(180deg, rgba(46, 72, 138, 0.95) 0%, rgba(22, 37, 82, 0.98) 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-celestial:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* Custom Range Sliders (Gold Jewel Style) */
+    input[type="range"].genshin-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(217, 178, 99, 0.28), rgba(56, 189, 248, 0.45));
+      border: 1px solid rgba(217, 178, 99, 0.45);
+      outline: none;
+    }
+    input[type="range"].genshin-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff8dc 0%, #e0b762 55%, #8f6318 100%);
+      border: 2px solid #fff3cf;
+      box-shadow: 0 0 14px rgba(246, 228, 181, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].genshin-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* =========================================================================
+       DIGITAL TOURNAMENT TIMER DASHBOARD
+       ========================================================================= */
+    .timer-dashboard {
+      background: linear-gradient(180deg, rgba(11, 19, 44, 0.92) 0%, rgba(6, 11, 28, 0.96) 100%);
+      border: 1.5px solid rgba(217, 178, 99, 0.55);
+      box-shadow:
+        0 0 30px rgba(56, 189, 248, 0.18),
+        0 10px 30px rgba(0, 0, 0, 0.6),
+        inset 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+
+    .timer-bar-track {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(217, 178, 99, 0.25);
+      overflow: hidden;
+    }
+    .timer-bar-fill {
+      transition: width 0.22s linear, background-color 0.3s ease;
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    /* =========================================================================
+       LARGE SPECTATOR-FRIENDLY 3D REVEAL PLAYING CARDS
+       ========================================================================= */
+    .card-scene {
+      perspective: 1100px;
+    }
+
+    .math-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, opacity 0.25s ease;
+      cursor: default;
+    }
+
+    .math-card.face-down {
+      transform: rotateY(180deg) scale(0.92);
+    }
+
+    .math-card.revealed {
+      transform: rotateY(0deg) scale(1);
+    }
+
+    .math-card.clickable {
+      cursor: pointer;
+    }
+    .math-card.clickable:hover:not(.card-used) {
+      transform: translateY(-8px) scale(1.04);
+    }
+    .math-card.clickable:active:not(.card-used) {
+      transform: translateY(-2px) scale(0.96);
+    }
+
+    .math-card.card-used {
+      opacity: 0.38;
+      filter: grayscale(0.75) brightness(0.7);
+      transform: scale(0.93);
+      cursor: not-allowed;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .card-front {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(58, 98, 196, 0.45) 0%, rgba(16, 26, 58, 0.96) 72%, rgba(9, 14, 34, 1) 100%);
+      border: 2.5px solid #e5c174;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(217, 178, 99, 0.28),
+        inset 0 0 20px rgba(246, 228, 181, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-front.active-buzz-card {
+      border-color: #38bdf8;
+      box-shadow:
+        0 0 28px rgba(56, 189, 248, 0.55),
+        0 12px 26px rgba(0, 0, 0, 0.65),
+        inset 0 0 24px rgba(56, 189, 248, 0.24);
+      animation: cardSoftPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cardSoftPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), 0 12px 26px rgba(0, 0, 0, 0.65); }
+      50% { box-shadow: 0 0 36px rgba(246, 228, 181, 0.72), 0 12px 30px rgba(0, 0, 0, 0.65); }
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 50%, #243873 0%, #0d1633 75%);
+      border: 2.5px solid rgba(217, 178, 99, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-number {
+      font-family: 'Cinzel', 'Orbitron', serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7.5vw, 5.5rem);
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #fff2c6 45%, #d6a447 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(246, 228, 181, 0.4));
+    }
+
+    /* =========================================================================
+       GIANT 3D PULSING BUZZ-IN BUTTON (搶答按鈕)
+       ========================================================================= */
+    .buzz-btn-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .buzz-pulse-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 3px solid rgba(246, 228, 181, 0.7);
+      animation: buzzRipple 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+    .buzz-pulse-ring-2 {
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      animation: buzzRipple 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite 0.75s;
+      pointer-events: none;
+    }
+
+    @keyframes buzzRipple {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+
+    .btn-buzz-giant {
+      position: relative;
+      min-width: min(86vw, 340px);
+      min-height: 92px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffe8a3 0%, #f5b942 35%, #d97706 72%, #9a3412 100%);
+      color: #1c0f02;
+      border: 3px solid #fff6d6;
+      box-shadow:
+        0 12px 0 #6b2508,
+        0 18px 40px rgba(245, 158, 11, 0.62),
+        inset 0 4px 4px rgba(255, 255, 255, 0.8),
+        inset 0 -6px 12px rgba(124, 45, 18, 0.5);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      overflow: hidden;
+      cursor: pointer;
+      animation: buzzGlowBreath 1.8s ease-in-out infinite;
+    }
+
+    .btn-buzz-giant::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: shineSweep 2.6s ease-in-out infinite;
+    }
+
+    @keyframes shineSweep {
+      0%, 55% { left: -80%; }
+      100% { left: 145%; }
+    }
+
+    @keyframes buzzGlowBreath {
+      0%, 100% {
+        box-shadow: 0 12px 0 #6b2508, 0 18px 36px rgba(245, 158, 11, 0.55), inset 0 4px 4px rgba(255, 255, 255, 0.8);
+      }
+      50% {
+        box-shadow: 0 12px 0 #6b2508, 0 22px 54px rgba(251, 191, 36, 0.9), inset 0 4px 6px rgba(255, 255, 255, 0.95);
+      }
+    }
+
+    .btn-buzz-giant:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-buzz-giant:active:not(:disabled) {
+      transform: translateY(8px) scale(0.98);
+      box-shadow:
+        0 4px 0 #6b2508,
+        0 8px 20px rgba(245, 158, 11, 0.5),
+        inset 0 2px 6px rgba(124, 45, 18, 0.45);
+    }
+
+    .btn-buzz-giant:disabled {
+      filter: grayscale(0.85) brightness(0.65);
+      animation: none;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       3D TACTILE OVERSIZED OPERATOR KEYPAD (大型立體符號鍵盤)
+       ========================================================================= */
+    .op-key-3d {
+      position: relative;
+      min-height: 76px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #2b4587 0%, #182957 58%, #0f1b3d 100%);
+      border: 2px solid #e5c174;
+      color: #fff6d9;
+      font-size: 2.35rem;
+      font-weight: 900;
+      box-shadow:
+        0 7px 0 #091026,
+        0 10px 22px rgba(56, 189, 248, 0.25),
+        inset 0 2px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: keyPulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes keyPulseGlow {
+      0%, 100% { box-shadow: 0 7px 0 #091026, 0 8px 18px rgba(56, 189, 248, 0.22), inset 0 2px 1px rgba(255, 255, 255, 0.35); }
+      50% { box-shadow: 0 7px 0 #091026, 0 10px 26px rgba(229, 193, 116, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.5); }
+    }
+
+    .op-key-3d:hover {
+      border-color: #fff3c4;
+      background: linear-gradient(180deg, #3556a6 0%, #203772 58%, #13224d 100%);
+      transform: translateY(-2px);
+    }
+
+    .op-key-3d:active {
+      transform: translateY(5px) scale(0.97);
+      box-shadow: 0 2px 0 #091026, 0 4px 10px rgba(56, 189, 248, 0.3);
+    }
+
+    .op-key-action {
+      min-height: 66px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .op-key-action:active {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    /* =========================================================================
+       DARK-CARD PLAYER LEADERBOARD (領先金框皇冠 + 玩家自身光框)
+       ========================================================================= */
+    .player-card-dark {
+      background: linear-gradient(145deg, rgba(18, 28, 58, 0.92), rgba(9, 14, 30, 0.96));
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      transition: all 0.28s ease;
+    }
+
+    .player-card-leader {
+      border: 2px solid #f5cb69 !important;
+      background: linear-gradient(145deg, rgba(66, 49, 16, 0.72), rgba(19, 25, 48, 0.96));
+      box-shadow: 0 0 20px rgba(245, 203, 105, 0.38), inset 0 0 14px rgba(245, 203, 105, 0.18);
+    }
+
+    .player-card-self {
+      border: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.52), inset 0 0 16px rgba(56, 189, 248, 0.2);
+    }
+
+    .player-card-leader.player-card-self {
+      border: 2px solid #ffe07d !important;
+      box-shadow:
+        0 0 24px rgba(255, 224, 125, 0.65),
+        0 0 0 3px rgba(56, 189, 248, 0.55),
+        inset 0 0 18px rgba(255, 224, 125, 0.22);
+    }
+
+    .player-card-eliminated {
+      opacity: 0.48;
+      filter: grayscale(0.85);
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+
+    /* =========================================================================
+       ACTION REPLAY (精彩重播) TYPEWRITER & STAMP SLAM ANIMATIONS
+       ========================================================================= */
+    @keyframes tokenPopIn {
+      0% { transform: scale(0.35) translateY(14px); opacity: 0; }
+      70% { transform: scale(1.14) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .replay-token {
+      animation: tokenPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(3.2) rotate(-22deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-7deg); opacity: 1; }
+      82% { transform: scale(1.06) rotate(-9deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+    }
+    .replay-stamp {
+      animation: stampSlam 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stamp-correct {
+      border: 5px solid #34d399;
+      color: #6ee7b7;
+      background: rgba(6, 78, 59, 0.85);
+      box-shadow: 0 0 38px rgba(52, 211, 153, 0.72), inset 0 0 20px rgba(52, 211, 153, 0.35);
+      text-shadow: 0 0 16px rgba(110, 231, 183, 0.85);
+    }
+
+    .stamp-wrong {
+      border: 5px solid #fb7185;
+      color: #fda4af;
+      background: rgba(127, 29, 29, 0.86);
+      box-shadow: 0 0 38px rgba(251, 113, 133, 0.72), inset 0 0 20px rgba(251, 113, 133, 0.35);
+      text-shadow: 0 0 16px rgba(253, 164, 175, 0.85);
+    }
+
+    /* Subtle scrollbar for player lists */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 16, 36, 0.5); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 178, 99, 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(217, 178, 99, 0.75); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Ambient Starlight Background & Arcane Circle -->
+  <canvas id="starfield-canvas"></canvas>
+  <div class="arcane-ring"></div>
+
+  <!-- =========================================================================
+       TOP TOURNAMENT HEADER BAR
+       ========================================================================= -->
+  <header class="relative z-20 w-full border-b border-amber-300/25 bg-[#090f24]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/30 border border-amber-100/70 shrink-0">
+          <span class="font-fantasy text-lg sm:text-xl font-black text-slate-950">24</span>
+        </div>
+        <div class="truncate">
+          <h1 class="font-fantasy text-base sm:text-xl font-extrabold tracking-wider gold-text truncate" data-i18n="appTitle">彩天合24</h1>
+          <p class="text-[10px] sm:text-xs text-sky-300/80 tracking-widest uppercase hidden sm:block" data-i18n="appSubtitle">CELESTIAL ARITHMETIC CHAMPIONSHIP</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Connection, Audio, Language, Exit Room -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Connection Status Pill -->
+        <div id="conn-badge" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 border border-amber-400/25 text-xs text-slate-300">
+          <span id="conn-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="conn-text" data-i18n="connecting">連線中...</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" type="button" class="btn-celestial px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1" title="Sound">
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <!-- Language Switcher (Independent per player/host!) -->
+        <button id="btn-lang" type="button" class="btn-celestial px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>🌐</span>
+          <span id="lang-label">中文 / EN</span>
+        </button>
+
+        <!-- Leave Room Button (Visible when in room) -->
+        <button id="btn-leave-room" type="button" class="hidden px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-400/40 transition">
+          <span data-i18n="leaveRoom">離開房間</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APPLICATION STAGE
+       ========================================================================= -->
+  <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 1: LANDING / ROLE SELECTION (選擇身份：主持 或 玩家)
+         ----------------------------------------------------------------------- -->
+    <section id="view-landing" class="my-auto flex flex-col items-center justify-center py-4 sm:py-8">
+      <div class="text-center mb-8 sm:mb-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold tracking-widest mb-4">
+          <span>✦</span>
+          <span data-i18n="tournamentBadge">電競級實時數學競技殿堂</span>
+          <span>✦</span>
+        </div>
+        <h2 class="font-fantasy text-4xl sm:text-6xl font-black gold-text mb-3 tracking-wide" data-i18n="appTitle">彩天合24</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed px-2" data-i18n="landingDesc">
+          四張神秘數字卡牌、千變萬化的運算組合。支援最多 36 名玩家跨裝置同步搶答，角逐合 24 巔峰榮耀！
+        </p>
+      </div>
+
+      <!-- Role Selection Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 w-full max-w-3xl">
+        <!-- Host Card -->
+        <button id="btn-role-host" type="button" class="genshin-panel rounded-3xl p-6 sm:p-8 text-left group hover:border-amber-300 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-amber-300/60 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
+              👑
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider uppercase" data-i18n="hostTag">HOST</span>
+          </div>
+          <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-amber-100 mb-2" data-i18n="roleHostTitle">我是主持</h3>
+          <p class="text-slate-300/90 text-sm leading-relaxed mb-5" data-i18n="roleHostDesc">
+            建立專屬比賽房間、設定賽制、限時與題目難度，掌控出題節奏並即時監控全場 36 名參賽者戰況。
+          </p>
+          <div class="inline-flex items-center gap-2 text-amber-300 font-bold text-sm group-hover:translate-x-1.5 transition">
+            <span data-i18n="createRoomCta">建立競技房間</span>
+            <span>➔</span>
+          </div>
+        </button>
+
+        <!-- Player Card -->
+        <button id="btn-role-player" type="button" class="genshin-panel rounded-3xl p-6 sm:p-8 text-left group hover:border-sky-300 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-300/30 to-indigo-600/20 border border-sky-300/60 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
+              ⚔️
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold tracking-wider uppercase" data-i18n="playerTag">PLAYER</span>
+          </div>
+          <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-sky-100 mb-2" data-i18n="rolePlayerTitle">我是玩家</h3>
+          <p class="text-slate-300/90 text-sm leading-relaxed mb-5" data-i18n="rolePlayerDesc">
+            使用 iPad、手機或電腦加入房間，選擇偏好語言，以極速反應搶答並用算式卡鍵盤拼出 24 點！
+          </p>
+          <div class="inline-flex items-center gap-2 text-sky-300 font-bold text-sm group-hover:translate-x-1.5 transition">
+            <span data-i18n="joinRoomCta">尋找並加入房間</span>
+            <span>➔</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Language Hint -->
+      <div class="mt-8 text-xs sm:text-sm text-slate-400 flex items-center gap-2">
+        <span>✦</span>
+        <span data-i18n="langSyncHint">主持與各玩家可各自自由切換中文或英文介面，題目與計時完全同步。</span>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 2: HOST CREATE ROOM (主持建立房間與賽制設定)
+         ----------------------------------------------------------------------- -->
+    <section id="view-host-setup" class="hidden max-w-3xl w-full mx-auto">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-8">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-6">
+          <div>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="hostSetupTitle">建立比賽房間</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hostSetupSub">設定賽制規則（最多容納 36 名玩家同時競技）</p>
+          </div>
+          <button id="btn-back-from-host" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-i18n="back">返回</button>
+        </div>
+
+        <form id="form-create-room" class="space-y-6">
+          <!-- Room Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-amber-200 mb-2" data-i18n="roomNameLabel">房間名稱 *</label>
+              <input id="input-room-name" type="text" maxlength="28" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/30"
+                data-i18n-placeholder="roomNamePlaceholder" placeholder="例如：6A班合24決賽" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-amber-200 mb-2" data-i18n="roomPasswordLabel">房間密碼（選填）</label>
+              <input id="input-room-password" type="text" maxlength="16"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/30 text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30"
+                data-i18n-placeholder="roomPasswordPlaceholder" placeholder="留空表示不設密碼" />
+            </div>
+          </div>
+
+          <!-- Setting 1: Language -->
+          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-amber-200" data-i18n="setting1Title">選擇 1：介面語言</h3>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="setting1Desc">主持與每位玩家可各自選擇中文或英文，所有題目完全同步。</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-set-lang="zh" class="lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition">中文</button>
+                <button type="button" data-set-lang="en" class="lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition">English</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Setting 2: Game Mode -->
+          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-4">
+            <h3 class="text-sm font-bold text-amber-200" data-i18n="setting2Title">選擇 2：比賽模式</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="mode-btn-timed" class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
+                <div class="font-bold text-base flex items-center gap-2"><span>⏱️</span><span data-i18n="modeTimed">限時模式</span></div>
+                <div class="text-xs text-slate-300 mt-1" data-i18n="modeTimedDesc">時間結束時最高分勝出</div>
+              </button>
+              <button type="button" id="mode-btn-target" class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
+                <div class="font-bold text-base flex items-center gap-2"><span>🏆</span><span data-i18n="modeTarget">目標分數模式</span></div>
+                <div class="text-xs text-slate-300 mt-1" data-i18n="modeTargetDesc">最先達到目標分數勝出</div>
+              </button>
+            </div>
+
+            <!-- Timed Mode Slider -->
+            <div id="panel-timed-settings" class="pt-2 space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-200 font-semibold" data-i18n="matchDurationLabel">比賽總時長</span>
+                <span class="font-digital text-xl font-bold text-amber-300"><span id="val-time-limit">10</span> <span class="text-xs font-sans" data-i18n="unitMinutes">分鐘</span></span>
+              </div>
+              <input id="slider-time-limit" type="range" min="1" max="20" value="10" class="genshin-slider" />
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>1 min</span><span>10 min</span><span>20 min</span>
+              </div>
+              <p class="text-xs text-sky-300/80" data-i18n="timedBaseNote">※ 限時模式中每位玩家預設以 5 分底分起步（答錯扣至 0 分出局）。</p>
+            </div>
+
+            <!-- Target Score Sliders -->
+            <div id="panel-target-settings" class="hidden pt-2 space-y-4">
+              <div>
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="text-slate-200 font-semibold" data-i18n="baseScoreLabel">起始底分</span>
+                  <span class="font-digital text-xl font-bold text-sky-300"><span id="val-base-score">5</span> <span class="text-xs font-sans" data-i18n="unitPoints">分</span></span>
+                </div>
+                <input id="slider-base-score" type="range" min="1" max="19" value="5" class="genshin-slider" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>1</span><span>5</span><span>19</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <span class="text-slate-200 font-semibold" data-i18n="targetScoreLabel">勝利目標分數</span>
+                  <span class="font-digital text-xl font-bold text-amber-300"><span id="val-target-score">10</span> <span class="text-xs font-sans" data-i18n="unitPoints">分</span></span>
+                </div>
+                <input id="slider-target-score" type="range" min="2" max="20" value="10" class="genshin-slider" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>2</span><span>10</span><span>20</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Setting 3: Buzz Input Time Limit -->
+          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-3">
+            <div class="flex items-center justify-between text-sm">
+              <div>
+                <h3 class="font-bold text-amber-200" data-i18n="setting3Title">選擇 3：搶答後「限時輸入」秒數</h3>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="setting3Desc">玩家按下搶答鍵後，必須在限定秒數內完成算式並提交。</p>
+              </div>
+              <span class="font-digital text-xl font-bold text-emerald-300 shrink-0 ml-2"><span id="val-input-sec">20</span> <span class="text-xs font-sans" data-i18n="unitSeconds">秒</span></span>
+            </div>
+            <input id="slider-input-sec" type="range" min="10" max="40" value="20" class="genshin-slider" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>10s</span><span>20s</span><span>40s</span>
+            </div>
+          </div>
+
+          <!-- Setting 4: Difficulty -->
+          <div class="p-4 rounded-2xl bg-slate-950/55 border border-amber-300/20 space-y-3">
+            <h3 class="text-sm font-bold text-amber-200" data-i18n="setting4Title">選擇 4：題目難度</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-diff="level1" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
+                <div class="font-extrabold text-emerald-300">Level 1</div>
+                <div class="text-xs text-slate-300 mt-1" data-i18n="diffL1Desc">有 2 個或以上方法計算出 24</div>
+              </button>
+              <button type="button" data-diff="level2" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
+                <div class="font-extrabold text-rose-300">Level 2</div>
+                <div class="text-xs text-slate-300 mt-1" data-i18n="diffL2Desc">只有 1 個唯一方法計算出 24</div>
+              </button>
+              <button type="button" data-diff="mixed" class="diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer">
+                <div class="font-extrabold text-amber-300" data-i18n="diffMixed">混合 (Mixed)</div>
+                <div class="text-xs text-slate-300 mt-1" data-i18n="diffMixedDesc">Level 1 及 Level 2 隨機混合</div>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-create" class="btn-gold w-full py-4 rounded-2xl text-lg font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+            <span>✦</span>
+            <span data-i18n="createAndEnterLobby">建立房間並進入大廳</span>
+            <span>✦</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 3: PLAYER ROOM BROWSER (玩家輸入名稱與選擇房間)
+         ----------------------------------------------------------------------- -->
+    <section id="view-player-browse" class="hidden max-w-4xl w-full mx-auto">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-8">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-6">
+          <div>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="joinArenaTitle">加入競技房間</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="joinArenaSub">輸入你的參賽名稱，然後點選主持建立的房間</p>
+          </div>
+          <button id="btn-back-from-player" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-i18n="back">返回</button>
+        </div>
+
+        <!-- Player Name & Room Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="playerNameLabel">你的玩家名稱 *</label>
+            <input id="input-player-name" type="text" maxlength="18"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-sky-300/45 text-white placeholder-slate-400 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30"
+              data-i18n-placeholder="playerNamePlaceholder" placeholder="輸入參賽暱稱（如：陳小明）" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="searchRoomLabel">搜尋房間名稱</label>
+            <input id="input-search-room" type="text"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-amber-300/30 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300"
+              data-i18n-placeholder="searchRoomPlaceholder" placeholder="輸入關鍵字篩選..." />
+          </div>
+        </div>
+
+        <!-- Active Rooms Grid -->
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-sky-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span data-i18n="openRoomsList">即時開放房間列表</span>
+          </h3>
+          <span id="room-count-badge" class="text-xs text-slate-400">0</span>
+        </div>
+
+        <div id="rooms-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[50vh] overflow-y-auto pr-1">
+          <!-- Dynamically populated room cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 4: PRE-GAME LOBBY (房間大廳 - 玩家準備與主持開始)
+         ----------------------------------------------------------------------- -->
+    <section id="view-lobby" class="hidden w-full max-w-6xl mx-auto space-y-5">
+      <!-- Room Banner & Settings Summary -->
+      <div class="genshin-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider" data-i18n="lobbyBadge">賽前大廳</span>
+              <span id="lobby-lock-tag" class="hidden px-2.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-300/40 text-purple-200 text-xs font-bold">🔒 <span data-i18n="passwordProtected">密碼保護</span></span>
+            </div>
+            <h2 id="lobby-room-name" class="font-fantasy text-2xl sm:text-4xl font-extrabold gold-text mt-1.5">--</h2>
+          </div>
+
+          <!-- Settings Pills -->
+          <div id="lobby-settings-pills" class="flex flex-wrap gap-2 text-xs sm:text-sm">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Bar: Ready status + Host Start OR Player Ready Button -->
+        <div class="mt-5 pt-5 border-t border-amber-300/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-2xl bg-slate-950/75 border border-sky-400/30">
+              <span class="text-xs text-slate-400 block" data-i18n="playersJoined">已加入玩家</span>
+              <span class="font-digital text-xl font-bold text-sky-300"><span id="lobby-player-count">0</span> / 36</span>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-slate-950/75 border border-emerald-400/30">
+              <span class="text-xs text-slate-400 block" data-i18n="readyStatus">準備就緒</span>
+              <span class="font-digital text-xl font-bold text-emerald-300"><span id="lobby-ready-count">0</span> / <span id="lobby-ready-total">0</span></span>
+            </div>
+          </div>
+
+          <!-- Host Start Controls -->
+          <div id="lobby-host-controls" class="hidden w-full sm:w-auto flex flex-col sm:flex-row items-center gap-3">
+            <span id="lobby-host-hint" class="text-xs sm:text-sm text-amber-200/90 text-center"></span>
+            <button id="btn-host-start" type="button" disabled class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer">
+              🚀 <span data-i18n="startMatch">開始比賽</span>
+            </button>
+          </div>
+
+          <!-- Player Ready Controls -->
+          <div id="lobby-player-controls" class="hidden w-full sm:w-auto">
+            <button id="btn-player-ready" type="button" class="btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer">
+              ✋ <span id="btn-player-ready-text" data-i18n="pressReady">按下準備</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lobby Player Roster (Up to 36 dark cards) -->
+      <div class="genshin-panel rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-amber-200 flex items-center gap-2">
+            <span>⚔️</span>
+            <span data-i18n="contestantsList">參賽者名單</span>
+          </h3>
+          <span class="text-xs text-slate-400" data-i18n="waitingAllReady">等待所有玩家按下準備後由主持開始</span>
+        </div>
+        <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 5: ACTIVE TOURNAMENT ARENA (正式比賽主舞台)
+         ----------------------------------------------------------------------- -->
+    <section id="view-arena" class="hidden w-full flex-1 flex flex-col gap-4 sm:gap-5">
+
+      <!-- 1. GLOWING DIGITAL TIMER DASHBOARD (發光數位儀表板 + 倒數進度條) -->
+      <div class="timer-dashboard rounded-3xl p-3.5 sm:p-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+          <!-- Left: Room & Round Info -->
+          <div class="flex items-center justify-between md:justify-start gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">
+                  <span data-i18n="roundPrefix">回合</span> #<span id="arena-round-num">1</span>
+                </span>
+                <span id="arena-diff-pill" class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-300/35 text-sky-200 text-xs font-bold">L1</span>
+              </div>
+              <div id="arena-room-title" class="font-bold text-sm sm:text-base text-slate-100 mt-1 truncate max-w-[220px]">--</div>
+            </div>
+            <!-- Match Timer / Target Goal Badge (Mobile right side) -->
+            <div id="arena-goal-box" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-amber-300/35 text-right md:hidden">
+              <span id="arena-goal-label-m" class="block text-[10px] text-amber-200/80 uppercase">--</span>
+              <span id="arena-goal-value-m" class="font-digital text-lg font-extrabold text-amber-300">--</span>
+            </div>
+          </div>
+
+          <!-- Center: Main Digital Countdown & Luminous Progress Bar -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-center gap-2 mb-1">
+              <span id="timer-status-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+              <span id="timer-mode-label" class="text-xs sm:text-sm font-bold tracking-wider uppercase text-sky-200" data-i18n="roundTimerLabel">回合搶答倒數</span>
+            </div>
+            <div id="timer-digital-readout" class="font-digital text-4xl sm:text-5xl font-black tracking-wider text-white drop-shadow-[0_0_16px_rgba(56,189,248,0.75)]">
+              60.0
+            </div>
+            <div class="timer-bar-track w-full max-w-md h-3 rounded-full mt-2">
+              <div id="timer-progress-bar" class="timer-bar-fill h-full rounded-full bg-sky-400 text-sky-400" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Right: Match Timer / Target Score (Desktop) + Host Quick Controls -->
+          <div class="hidden md:flex items-center justify-end gap-3">
+            <div class="px-4 py-2 rounded-2xl bg-slate-900/85 border border-amber-300/40 text-right min-w-[130px]">
+              <span id="arena-goal-label" class="block text-[11px] text-amber-200/85 font-bold uppercase">--</span>
+              <span id="arena-goal-value" class="font-digital text-2xl font-extrabold text-amber-300">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CENTER STAGE: 4 LARGE DYNAMIC REVEAL CARDS (超清晰4張動態翻牌) -->
+      <div class="genshin-panel rounded-3xl p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-200">
+            <span>✦</span>
+            <span data-i18n="cardsStageTitle">本回合數字卡牌（每個數字須使用一次）</span>
+          </div>
+          <div id="arena-phase-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 border border-sky-300/40 text-sky-200">
+            --
+          </div>
+        </div>
+
+        <!-- 4 Cards Grid -->
+        <div id="cards-container" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-3xl mx-auto py-1 sm:py-2">
+          <!-- Cards 0..3 rendered dynamically -->
+        </div>
+
+        <!-- 3A. PLAYER INTERACTIVE AREA (Only shown to Players!) -->
+        <div id="player-arena-controls" class="hidden mt-5 sm:mt-6 pt-5 border-t border-amber-300/20">
+
+          <!-- State: Round Open -> Giant Pulsing Buzz Button -->
+          <div id="player-buzz-zone" class="flex flex-col items-center justify-center py-2">
+            <div class="buzz-btn-wrapper">
+              <div class="buzz-pulse-ring"></div>
+              <div class="buzz-pulse-ring-2"></div>
+              <button id="btn-buzz-in" type="button" class="btn-buzz-giant px-10 py-5 flex items-center justify-center gap-3">
+                <span class="text-3xl sm:text-4xl">⚡</span>
+                <span class="font-fantasy text-2xl sm:text-4xl font-black tracking-widest" data-i18n="buzzButton">立即搶答！</span>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-200/80 mt-4 text-center" data-i18n="buzzHint">
+              搶答成功後將進入限時輸入，答對 +1 分，答錯或超時 -1 分！
+            </p>
+          </div>
+
+          <!-- State: Another Player Buzzed -> Spectating Status -->
+          <div id="player-locked-zone" class="hidden text-center py-5">
+            <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-amber-500/15 border border-amber-300/50 shadow-lg">
+              <span class="text-2xl animate-bounce">🔥</span>
+              <div class="text-left">
+                <div class="text-xs text-amber-200/80 font-bold uppercase" data-i18n="buzzLockedTitle">搶答已鎖定</div>
+                <div class="text-base sm:text-xl font-extrabold text-white">
+                  <span id="locked-buzzer-name" class="text-amber-300">--</span>
+                  <span data-i18n="isAnswering"> 正在限時作答中...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- State: Eliminated Player -->
+          <div id="player-eliminated-zone" class="hidden text-center py-5">
+            <div class="inline-flex flex-col items-center gap-1 px-6 py-4 rounded-2xl bg-rose-950/60 border border-rose-400/40">
+              <span class="text-2xl">💀</span>
+              <span class="text-base font-extrabold text-rose-200" data-i18n="youAreEliminated">你已扣至 0 分判負出局</span>
+              <span class="text-xs text-rose-200/75" data-i18n="spectatingHint">你仍可同步觀看其餘玩家的精彩對決與重播。</span>
+            </div>
+          </div>
+
+          <!-- State: THIS Player Won Buzz -> OVERSIZED 3D TACTILE KEYPAD (NO TEXT INPUT!) -->
+          <div id="player-keypad-zone" class="hidden max-w-2xl mx-auto space-y-4">
+            <!-- Header Prompt -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40">
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-200 flex items-center gap-2">
+                <span>⚡</span>
+                <span data-i18n="yourTurnPrompt">搶答成功！請點選上方卡牌與下方符號建立算式</span>
+              </div>
+              <div id="cards-used-indicator" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-amber-300 border border-amber-300/40">
+                0 / 4
+              </div>
+            </div>
+
+            <!-- Crystal Rune Formula Display (Strictly Read-Only, No Keyboard) -->
+            <div id="formula-display-box" class="min-h-[76px] p-3 sm:p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400/60 shadow-[inset_0_0_24px_rgba(56,189,248,0.18)] flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <span class="text-slate-400 text-sm sm:text-base italic" data-i18n="formulaPlaceholder">點選卡牌與下方符號組成 24...</span>
+            </div>
+
+            <!-- Inline Validation Warning -->
+            <div id="formula-error-msg" class="hidden text-center text-xs sm:text-sm font-bold text-rose-300 bg-rose-950/60 border border-rose-400/40 rounded-xl py-2 px-3"></div>
+
+            <!-- 6 Giant 3D Tactile Math Operator Buttons -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+              <button type="button" data-op="+" class="op-key-3d">+</button>
+              <button type="button" data-op="-" class="op-key-3d">−</button>
+              <button type="button" data-op="*" class="op-key-3d">×</button>
+              <button type="button" data-op="/" class="op-key-3d">÷</button>
+              <button type="button" data-op="(" class="op-key-3d">(</button>
+              <button type="button" data-op=")" class="op-key-3d">)</button>
+            </div>
+
+            <!-- Backspace, Clear, and Giant Submit -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+              <button type="button" id="btn-key-backspace" class="op-key-action bg-slate-800 hover:bg-slate-700 text-amber-100 border-2 border-slate-500/60 shadow-[0_5px_0_#0f172a] text-sm sm:text-base flex items-center justify-center gap-1">
+                <span>⌫</span><span data-i18n="keyDelete">刪除</span>
+              </button>
+              <button type="button" id="btn-key-clear" class="op-key-action bg-rose-950/90 hover:bg-rose-900 text-rose-200 border-2 border-rose-400/50 shadow-[0_5px_0_#4c0519] text-sm sm:text-base flex items-center justify-center gap-1">
+                <span>↺</span><span data-i18n="keyClear">清空</span>
+              </button>
+              <button type="button" id="btn-key-submit" class="col-span-2 op-key-action btn-gold text-base sm:text-xl font-black tracking-wider shadow-[0_6px_0_#71490c] flex items-center justify-center gap-2">
+                <span>✓</span><span data-i18n="keySubmit">提交答案</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B. HOST CONTROL BAR (Only shown to Host! NO Keypad / NO Buzz Button) -->
+        <div id="host-arena-controls" class="hidden mt-5 pt-4 border-t border-amber-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div id="host-live-status" class="text-sm sm:text-base font-bold text-sky-200 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="host-live-status-text">--</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+            <button id="btn-host-next-q" type="button" class="btn-gold flex-1 sm:flex-none px-6 py-3 rounded-2xl text-sm sm:text-base font-extrabold tracking-wide cursor-pointer">
+              ⏭️ <span data-i18n="nextQuestion">下一題</span>
+            </button>
+            <button id="btn-host-end-match" type="button" class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-400/40 transition cursor-pointer">
+              🏁 <span data-i18n="endMatch">結束比賽</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. TOURNAMENT SCOREBOARD / PLAYER LIST (深色卡片、領先金框皇冠、玩家自身光框、主持踢人鍵) -->
+      <div class="genshin-panel rounded-3xl p-4 sm:p-5 flex-1">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-sm sm:text-base text-amber-200 flex items-center gap-2">
+            <span>👑</span>
+            <span data-i18n="scoreboardTitle">實時選手積分榜</span>
+            <span id="arena-alive-badge" class="ml-1 px-2.5 py-0.5 rounded-full text-xs bg-slate-900 text-sky-300 border border-sky-400/30">0</span>
+          </h3>
+          <div class="text-[11px] sm:text-xs text-slate-400 hidden sm:flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span><span data-i18n="legendLeader">領先者</span></span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400 inline-block"></span><span data-i18n="legendSelf">你自己</span></span>
+          </div>
+        </div>
+
+        <div id="arena-leaderboard-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 6: VICTORY PODIUM (最終賽果頒獎台)
+         ----------------------------------------------------------------------- -->
+    <section id="view-finished" class="hidden my-auto max-w-4xl w-full mx-auto py-4">
+      <div class="genshin-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="text-5xl sm:text-6xl mb-3 animate-bounce">🏆</div>
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold tracking-widest uppercase mb-3">
+          ✦ <span data-i18n="matchComplete">比賽圓滿結束</span> ✦
+        </div>
+        <h2 class="font-fantasy text-3xl sm:text-5xl font-black gold-text mb-2" data-i18n="championTitle">本場冠軍</h2>
+        <div id="winner-showcase" class="my-5 flex flex-wrap justify-center gap-4">
+          <!-- Winner cards -->
+        </div>
+
+        <!-- Final Rankings -->
+        <div class="mt-6 text-left">
+          <h3 class="text-sm font-bold text-amber-200 mb-3 text-center" data-i18n="finalStandings">最終名次排行榜</h3>
+          <div id="final-rankings-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[38vh] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Host Play Again / Leave -->
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button id="btn-host-rematch" type="button" class="hidden btn-gold px-8 py-3.5 rounded-2xl text-base font-extrabold cursor-pointer">
+            🔄 <span data-i18n="backToLobbyRematch">返回大廳再戰一局</span>
+          </button>
+          <button id="btn-finished-exit" type="button" class="btn-celestial px-7 py-3.5 rounded-2xl text-base font-bold cursor-pointer">
+            <span data-i18n="exitToHome">返回首頁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SYNCHRONIZED ACTION REPLAY OVERLAY (精彩重播結算浮窗)
+       ========================================================================= -->
+  <div id="overlay-action-replay" class="hidden fixed inset-0 z-40 bg-[#040714]/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="genshin-panel rounded-3xl w-full max-w-3xl p-5 sm:p-8 relative my-auto border-2 border-amber-300/65 shadow-[0_0_60px_rgba(217,178,99,0.28)]">
+
+      <!-- Broadcast Header -->
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-sky-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
+          <span class="animate-pulse text-rose-400">●</span>
+          <span data-i18n="actionReplayBanner">精彩重播 • ACTION REPLAY</span>
+        </div>
+        <h3 id="replay-player-headline" class="mt-2.5 text-lg sm:text-2xl font-extrabold text-white">--</h3>
+      </div>
+
+      <!-- Center Cards Display -->
+      <div id="replay-cards-row" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-5">
+        <!-- 4 cards centered -->
+      </div>
+
+      <!-- Typewriter Formula Stage -->
+      <div class="relative rounded-2xl bg-slate-950/90 border border-sky-400/40 p-4 sm:p-6 min-h-[116px] flex flex-col items-center justify-center mb-5 overflow-visible">
+        <div class="text-[11px] uppercase tracking-widest text-sky-300/75 mb-2 font-bold" data-i18n="submittedFormulaLabel">玩家提交算式</div>
+        <div id="replay-typewriter-box" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[48px]">
+          <!-- Tokens pop in one-by-one like a typewriter -->
+        </div>
+        <div id="replay-eval-result" class="mt-2 font-digital text-lg sm:text-xl font-bold text-slate-300 opacity-0 transition-opacity duration-300"></div>
+
+        <!-- Dramatic Stamp Overlay (ANSWER CORRECT / WRONG / TIME OUT) -->
+        <div id="replay-stamp-container" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div id="replay-stamp-badge" class="replay-stamp px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl font-digital text-xl sm:text-3xl font-black tracking-widest uppercase">
+            ANSWER CORRECT
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Delta Pill -->
+      <div id="replay-score-delta" class="hidden text-center mb-4">
+        <span id="replay-score-delta-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold"></span>
+      </div>
+
+      <!-- Teaching Solution Panel (Shown whenever Wrong / Timeout / Round Timeout) -->
+      <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900/90 to-amber-950/70 border border-amber-300/60 p-4 text-center mb-5">
+        <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
+          <span>💡</span>
+          <span data-i18n="teachingSolutionTitle">參考正確解答（教學示範）</span>
+        </div>
+        <div id="replay-teaching-formula" class="font-digital text-xl sm:text-2xl font-black text-amber-100 tracking-wide">
+          --
+        </div>
+      </div>
+
+      <!-- Host Next Question Button / Player Waiting Notice -->
+      <div class="flex flex-col items-center justify-center gap-2 pt-2">
+        <button id="btn-replay-host-next" type="button" class="hidden btn-gold w-full sm:w-auto px-10 py-4 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer">
+          ⏭️ <span id="btn-replay-host-next-text" data-i18n="nextQuestion">下一題</span>
+        </button>
+        <div id="replay-player-wait" class="hidden text-xs sm:text-sm text-sky-200/90 flex items-center gap-2 py-2">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+          <span data-i18n="waitingHostNext">等待主持按下「下一題」開始新回合...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CUSTOM MODAL DIALOGS (NO browser alert / confirm / prompt!)
+       ========================================================================= -->
+  <div id="custom-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="genshin-panel rounded-3xl max-w-md w-full p-6 text-center">
+      <div id="modal-icon" class="text-4xl mb-3">✦</div>
+      <h3 id="modal-title" class="font-fantasy text-xl font-extrabold gold-text mb-2">--</h3>
+      <p id="modal-message" class="text-sm text-slate-200 mb-5 leading-relaxed">--</p>
+      <div id="modal-input-wrap" class="hidden mb-5">
+        <input id="modal-input" type="password" autocomplete="off"
+          class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-amber-300/50 text-white text-center focus:outline-none focus:border-amber-300" />
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <button id="modal-btn-cancel" type="button" class="hidden btn-celestial px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer" data-i18n="cancel">取消</button>
+        <button id="modal-btn-confirm" type="button" class="btn-gold px-6 py-2.5 rounded-xl text-sm font-extrabold cursor-pointer" data-i18n="confirm">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[92vw] max-w-md"></div>
+
+  <!-- =========================================================================
+       MAIN APPLICATION SCRIPT (Firebase Multiplayer + Exact 24 Solver + UI)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, collection, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. FIREBASE CONFIGURATION & AUTHENTICATION
+       Uses platform-injected config when inside preview environment,
+       and seamlessly uses the user's provided chmath24 config when hosted directly.
+       ========================================================================= */
+    const USER_PROVIDED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCqgD0MYLEIc_r3dNgzXWhv0LaeJlwYSB8",
+      authDomain: "chmath24.firebaseapp.com",
+      projectId: "chmath24",
+      storageBucket: "chmath24.firebasestorage.app",
+      messagingSenderId: "192464281032",
+      appId: "1:192464281032:web:bb5dc7f3efcdc3095934fd",
+      measurementId: "G-WFETTQB26T"
+    };
+
+    const hasInjectedConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+    const firebaseConfig = hasInjectedConfig ? JSON.parse(__firebase_config) : USER_PROVIDED_FIREBASE_CONFIG;
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'chmath24-live';
+
+    const fbApp = initializeApp(firebaseConfig);
+    const auth = getAuth(fbApp);
+    const db = getFirestore(fbApp);
+
+    // Strict Firestore public data collections under /artifacts/{APP_ID}/public/data/...
+    const roomsColRef = () => collection(db, 'artifacts', APP_ID, 'public', 'data', 'math24_rooms');
+    const roomDocRef = (roomId) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'math24_rooms', roomId);
+    const playersColRef = () => collection(db, 'artifacts', APP_ID, 'public', 'data', 'math24_players');
+    const playerDocRef = (roomId, playerId) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'math24_players', `${roomId}_${playerId}`);
+
+    /* =========================================================================
+       2. BILINGUAL I18N DICTIONARY (中文 / English Independent UI)
+       ========================================================================= */
+    const I18N = {
+      zh: {
+        appTitle: "彩天合24",
+        appSubtitle: "CELESTIAL ARITHMETIC CHAMPIONSHIP",
+        connecting: "連線中...",
+        connected: "已連線",
+        connError: "連線異常",
+        leaveRoom: "離開房間",
+        tournamentBadge: "電競級實時數學競技殿堂",
+        landingDesc: "四張神秘數字卡牌、千變萬化的運算組合。支援最多 36 名玩家跨裝置同步搶答，角逐合 24 巔峰榮耀！",
+        hostTag: "主持",
+        playerTag: "玩家",
+        roleHostTitle: "我是主持",
+        roleHostDesc: "建立專屬比賽房間、設定賽制、限時與題目難度，掌控出題節奏並即時監控全場 36 名參賽者戰況。",
+        createRoomCta: "建立競技房間",
+        rolePlayerTitle: "我是玩家",
+        rolePlayerDesc: "使用 iPad、手機或電腦加入房間，選擇偏好語言，以極速反應搶答並用算式卡鍵盤拼出 24 點！",
+        joinRoomCta: "尋找並加入房間",
+        langSyncHint: "主持與各玩家可各自自由切換中文或英文介面，題目與計時完全同步。",
+        hostSetupTitle: "建立比賽房間",
+        hostSetupSub: "設定賽制規則（最多容納 36 名玩家同時競技）",
+        back: "返回",
+        roomNameLabel: "房間名稱 *",
+        roomNamePlaceholder: "例如：6A班合24決賽",
+        roomPasswordLabel: "房間密碼（選填）",
+        roomPasswordPlaceholder: "留空表示不設密碼",
+        setting1Title: "選擇 1：介面語言",
+        setting1Desc: "主持與每位玩家可各自選擇中文或英文，所有題目完全同步。",
+        setting2Title: "選擇 2：比賽模式",
+        modeTimed: "限時模式",
+        modeTimedDesc: "時間結束時最高分勝出",
+        modeTarget: "目標分數模式",
+        modeTargetDesc: "最先達到目標分數勝出",
+        matchDurationLabel: "比賽總時長",
+        unitMinutes: "分鐘",
+        timedBaseNote: "※ 限時模式中每位玩家預設以 5 分底分起步（答錯扣至 0 分出局）。",
+        baseScoreLabel: "起始底分",
+        targetScoreLabel: "勝利目標分數",
+        unitPoints: "分",
+        setting3Title: "選擇 3：搶答後「限時輸入」秒數",
+        setting3Desc: "玩家按下搶答鍵後，必須在限定秒數內完成算式並提交。",
+        unitSeconds: "秒",
+        setting4Title: "選擇 4：題目難度",
+        diffL1Desc: "有 2 個或以上方法計算出 24",
+        diffL2Desc: "只有 1 個唯一方法計算出 24",
+        diffMixed: "混合 (Mixed)",
+        diffMixedDesc: "Level 1 及 Level 2 隨機混合",
+        createAndEnterLobby: "建立房間並進入大廳",
+        joinArenaTitle: "加入競技房間",
+        joinArenaSub: "輸入你的參賽名稱，然後點選主持建立的房間",
+        playerNameLabel: "你的玩家名稱 *",
+        playerNamePlaceholder: "輸入參賽暱稱（如：陳小明）",
+        searchRoomLabel: "搜尋房間名稱",
+        searchRoomPlaceholder: "輸入關鍵字篩選...",
+        openRoomsList: "即時開放房間列表",
+        noRoomsYet: "目前暫無開放中的比賽房間，請等待主持建立房間。",
+        roomFull: "房間已滿",
+        inProgress: "比賽進行中",
+        waitingLobby: "等待加入",
+        joinBtn: "加入",
+        lobbyBadge: "賽前大廳",
+        passwordProtected: "密碼保護",
+        playersJoined: "已加入玩家",
+        readyStatus: "準備就緒",
+        startMatch: "開始比賽",
+        pressReady: "按下準備",
+        cancelReady: "已準備（點擊取消）",
+        contestantsList: "參賽者名單",
+        waitingAllReady: "等待所有玩家按下準備後由主持開始",
+        needPlayersHint: "至少需要 1 名玩家加入房間",
+        waitingReadyHint: "尚有玩家未按下「準備」按鈕",
+        allReadyHint: "所有玩家已就緒，可以開始比賽！",
+        readyBadge: "已準備",
+        notReadyBadge: "未準備",
+        kickBtn: "踢出",
+        roundPrefix: "回合",
+        roundTimerLabel: "回合搶答倒數",
+        inputTimerLabel: "限時輸入倒數",
+        pausedTimerLabel: "計時已暫停",
+        matchTimeRemaining: "比賽剩餘時間",
+        targetGoalLabel: "勝利目標分數",
+        cardsStageTitle: "本回合數字卡牌（每個數字須使用一次）",
+        phaseRevealing: "發牌中...",
+        phaseOpen: "開放搶答中！",
+        phaseBuzzed: "搶答輸入中",
+        phaseReplay: "精彩重播中",
+        buzzButton: "立即搶答！",
+        buzzHint: "搶答成功後將進入限時輸入，答對 +1 分，答錯或超時 -1 分！",
+        buzzLockedTitle: "搶答已鎖定",
+        isAnswering: " 正在限時作答中...",
+        youAreEliminated: "你已扣至 0 分判負出局",
+        spectatingHint: "你仍可同步觀看其餘玩家的精彩對決與重播。",
+        yourTurnPrompt: "搶答成功！請點選上方卡牌與下方符號建立算式",
+        formulaPlaceholder: "點選卡牌與下方符號組成 24...",
+        keyDelete: "刪除",
+        keyClear: "清空",
+        keySubmit: "提交答案",
+        nextQuestion: "下一題",
+        viewFinalResults: "查看最終賽果",
+        endMatch: "結束比賽",
+        scoreboardTitle: "實時選手積分榜",
+        legendLeader: "領先者",
+        legendSelf: "你自己",
+        selfTag: "你",
+        outTag: "出局",
+        aliveCount: "存活",
+        actionReplayBanner: "精彩重播 • ACTION REPLAY",
+        submittedFormulaLabel: "玩家提交算式",
+        teachingSolutionTitle: "參考正確解答（教學示範）",
+        waitingHostNext: "等待主持按下「下一題」開始新回合...",
+        matchComplete: "比賽圓滿結束",
+        championTitle: "本場冠軍",
+        finalStandings: "最終名次排行榜",
+        backToLobbyRematch: "返回大廳再戰一局",
+        exitToHome: "返回首頁",
+        cancel: "取消",
+        confirm: "確定",
+        enterNameFirst: "請先輸入你的玩家名稱！",
+        enterRoomNameFirst: "請輸入房間名稱！",
+        enterPasswordTitle: "此房間設有密碼",
+        enterPasswordMsg: "請輸入主持設定的房間密碼以加入對戰：",
+        wrongPassword: "密碼錯誤，請再試一次。",
+        roomFullMsg: "此房間已達 36 名玩家上限！",
+        roomAlreadyStarted: "該房間比賽已開始，暫不開放中途加入。",
+        kickConfirmTitle: "確認踢出玩家",
+        kickConfirmMsg: "確定要將玩家「{name}」移出此房間嗎？",
+        kickedNoticeTitle: "你已被移出房間",
+        kickedNoticeMsg: "主持人已將你移出該遊戲房間。",
+        hostClosedTitle: "房間已關閉",
+        hostClosedMsg: "主持人已離開或關閉該遊戲房間。",
+        endMatchConfirmTitle: "結束本場比賽？",
+        endMatchConfirmMsg: "確定要立即結算目前積分並結束比賽嗎？",
+        errUseAll4: "必須使用全部 4 張卡牌（每張限用一次）！",
+        errInvalidSyntax: "算式格式有誤，請檢查括號配對或運算符號順序。",
+        errDivZero: "算式包含除以零，請修改後再提交。",
+        replayTitleSubmit: "{name} 的挑戰解題",
+        replayTitleBuzzTimeout: "{name} 限時輸入超時！",
+        replayTitleRoundTimeout: "本回合時間到（無人搶答）",
+        stampCorrect: "ANSWER CORRECT",
+        stampWrong: "WRONG",
+        stampTimeout: "TIME OUT",
+        noFormulaSubmitted: "未能在限時內提交算式",
+        noOneBuzzed: "無人按下搶答",
+        hostStatusOpen: "等待玩家搶答中...",
+        hostStatusBuzzed: "計時已暫停：{name} 正在限時輸入答案...",
+        hostStatusReplay: "精彩重播中，按「下一題」繼續並重啟計時",
+        eliminatedAlert: "扣至 0 分 • 判負出局！",
+        noWinnerEliminated: "全員出局，本場無人勝出",
+        scorePts: "{n} 分",
+        ptsShort: "分"
+      },
+      en: {
+        appTitle: "Choi Tin Math 24",
+        appSubtitle: "CELESTIAL ARITHMETIC CHAMPIONSHIP",
+        connecting: "Connecting...",
+        connected: "Connected",
+        connError: "Offline",
+        leaveRoom: "Leave Room",
+        tournamentBadge: "E-SPORTS ARITHMETIC ARENA",
+        landingDesc: "4 mystic number cards, infinite tactical possibilities. Up to 36 players compete simultaneously across iPads, phones, and PCs to make 24!",
+        hostTag: "HOST",
+        playerTag: "PLAYER",
+        roleHostTitle: "I am Host",
+        roleHostDesc: "Create a championship room, configure mode, timers & difficulty, control rounds, and monitor all 36 contestants live.",
+        createRoomCta: "Create Arena Room",
+        rolePlayerTitle: "I am Player",
+        rolePlayerDesc: "Join from iPad, phone, or PC in your preferred language. Buzz in fast and build 24 with tactile operator keys!",
+        joinRoomCta: "Browse & Join Room",
+        langSyncHint: "Host and players can choose Chinese or English independently while questions stay 100% synced.",
+        hostSetupTitle: "Create Tournament Room",
+        hostSetupSub: "Configure match rules (Supports up to 36 simultaneous players)",
+        back: "Back",
+        roomNameLabel: "Room Name *",
+        roomNamePlaceholder: "e.g., Grade 6 Math 24 Finals",
+        roomPasswordLabel: "Room Password (Optional)",
+        roomPasswordPlaceholder: "Leave blank for open entry",
+        setting1Title: "Option 1: Interface Language",
+        setting1Desc: "Host and each player can independently select Chinese or English; puzzles remain synced.",
+        setting2Title: "Option 2: Game Mode",
+        modeTimed: "Timed Mode",
+        modeTimedDesc: "Highest score when timer ends wins",
+        modeTarget: "Target Score Mode",
+        modeTargetDesc: "First to reach target score wins",
+        matchDurationLabel: "Match Duration",
+        unitMinutes: "min",
+        timedBaseNote: "※ In Timed Mode, all players start with 5 base points (dropping to 0 = eliminated).",
+        baseScoreLabel: "Starting Base Score",
+        targetScoreLabel: "Winning Target Score",
+        unitPoints: "pts",
+        setting3Title: "Option 3: Buzz-In Input Time Limit",
+        setting3Desc: "Seconds allowed for the buzzed player to build and submit their formula.",
+        unitSeconds: "sec",
+        setting4Title: "Option 4: Puzzle Difficulty",
+        diffL1Desc: "2 or more distinct ways to make 24",
+        diffL2Desc: "Exactly 1 unique way to make 24",
+        diffMixed: "Mixed",
+        diffMixedDesc: "Random mix of Level 1 & Level 2",
+        createAndEnterLobby: "Create Room & Enter Lobby",
+        joinArenaTitle: "Join Tournament Room",
+        joinArenaSub: "Enter your nickname and select an active room hosted nearby",
+        playerNameLabel: "Your Player Name *",
+        playerNamePlaceholder: "Enter your nickname",
+        searchRoomLabel: "Search Room Name",
+        searchRoomPlaceholder: "Filter by keyword...",
+        openRoomsList: "Live Active Rooms",
+        noRoomsYet: "No active rooms yet. Waiting for a Host to create one.",
+        roomFull: "Room Full",
+        inProgress: "In Match",
+        waitingLobby: "Open Lobby",
+        joinBtn: "Join",
+        lobbyBadge: "PRE-MATCH LOBBY",
+        passwordProtected: "Password Locked",
+        playersJoined: "Players Joined",
+        readyStatus: "Ready Check",
+        startMatch: "Start Match",
+        pressReady: "Press Ready",
+        cancelReady: "Ready! (Tap to Cancel)",
+        contestantsList: "Contestant Roster",
+        waitingAllReady: "Host can start once all joined players are Ready",
+        needPlayersHint: "Waiting for at least 1 player to join",
+        waitingReadyHint: "Waiting for all players to press Ready",
+        allReadyHint: "All players ready! You may start the match.",
+        readyBadge: "READY",
+        notReadyBadge: "WAITING",
+        kickBtn: "Kick",
+        roundPrefix: "ROUND",
+        roundTimerLabel: "ROUND BUZZ COUNTDOWN",
+        inputTimerLabel: "INPUT COUNTDOWN",
+        pausedTimerLabel: "TIMER PAUSED",
+        matchTimeRemaining: "MATCH TIME LEFT",
+        targetGoalLabel: "TARGET SCORE",
+        cardsStageTitle: "Round Cards (Use every number exactly once)",
+        phaseRevealing: "Dealing Cards...",
+        phaseOpen: "Buzz Open!",
+        phaseBuzzed: "Answering...",
+        phaseReplay: "Action Replay",
+        buzzButton: "BUZZ IN!",
+        buzzHint: "Correct = +1 pt. Wrong or timeout = -1 pt. Reach 0 pts = Eliminated!",
+        buzzLockedTitle: "BUZZ LOCKED",
+        isAnswering: " is entering their answer...",
+        youAreEliminated: "Eliminated (Score reached 0)",
+        spectatingHint: "You can still watch the live match and Action Replays.",
+        yourTurnPrompt: "Buzz Won! Tap cards above & operators below to make 24",
+        formulaPlaceholder: "Tap cards & operators to build 24...",
+        keyDelete: "Del",
+        keyClear: "Clear",
+        keySubmit: "SUBMIT",
+        nextQuestion: "Next Question",
+        viewFinalResults: "View Final Results",
+        endMatch: "End Match",
+        scoreboardTitle: "Live Tournament Standings",
+        legendLeader: "Leader",
+        legendSelf: "You",
+        selfTag: "YOU",
+        outTag: "OUT",
+        aliveCount: "Alive",
+        actionReplayBanner: "ACTION REPLAY • 精彩重播",
+        submittedFormulaLabel: "Submitted Expression",
+        teachingSolutionTitle: "Sample Correct Solution (Teaching)",
+        waitingHostNext: "Waiting for Host to press Next Question...",
+        matchComplete: "TOURNAMENT COMPLETE",
+        championTitle: "GRAND CHAMPION",
+        finalStandings: "Final Standings",
+        backToLobbyRematch: "Back to Lobby (Rematch)",
+        exitToHome: "Return Home",
+        cancel: "Cancel",
+        confirm: "Confirm",
+        enterNameFirst: "Please enter your player name first!",
+        enterRoomNameFirst: "Please enter a room name!",
+        enterPasswordTitle: "Password Required",
+        enterPasswordMsg: "Enter the room password set by the Host:",
+        wrongPassword: "Incorrect password. Please try again.",
+        roomFullMsg: "This room has reached the maximum of 36 players!",
+        roomAlreadyStarted: "This match is already in progress.",
+        kickConfirmTitle: "Kick Player?",
+        kickConfirmMsg: "Are you sure you want to remove \"{name}\" from the room?",
+        kickedNoticeTitle: "Removed from Room",
+        kickedNoticeMsg: "The Host has removed you from the game room.",
+        hostClosedTitle: "Room Closed",
+        hostClosedMsg: "The Host has closed this game room.",
+        endMatchConfirmTitle: "End Match Now?",
+        endMatchConfirmMsg: "Finalize scores and crown the current leader(s)?",
+        errUseAll4: "You must use ALL 4 cards exactly once!",
+        errInvalidSyntax: "Invalid syntax! Check parentheses and operator order.",
+        errDivZero: "Division by zero detected! Please adjust your formula.",
+        replayTitleSubmit: "{name}'s Attempt",
+        replayTitleBuzzTimeout: "{name} Ran Out of Input Time!",
+        replayTitleRoundTimeout: "Round Time Up (No Buzz)",
+        stampCorrect: "ANSWER CORRECT",
+        stampWrong: "WRONG",
+        stampTimeout: "TIME OUT",
+        noFormulaSubmitted: "No formula submitted in time",
+        noOneBuzzed: "Nobody buzzed in",
+        hostStatusOpen: "Waiting for a player to buzz in...",
+        hostStatusBuzzed: "Timer paused: {name} is building an answer...",
+        hostStatusReplay: "Action Replay active. Press Next Question to resume.",
+        eliminatedAlert: "0 Points • ELIMINATED!",
+        noWinnerEliminated: "All players eliminated — No winner",
+        scorePts: "{n} pts",
+        ptsShort: "pts"
+      }
+    };
+
+    let currentLang = 'zh';
+
+    function t(key, vars = {}) {
+      let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, v);
+      }
+      return str;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.getElementById('lang-label').textContent = currentLang === 'zh' ? '中文' : 'EN';
+      updateHostLangButtons();
+      // Re-render dynamic views so live text switches immediately
+      if (state.view === 'player-browse') renderRoomBrowser();
+      if (state.view === 'lobby' && state.currentRoom) renderLobby();
+      if (state.view === 'arena' && state.currentRoom) renderArena();
+      if (state.view === 'finished' && state.currentRoom) renderFinished();
+    }
+
+    /* =========================================================================
+       3. TONE.JS SYNTHESIZED SOUND ENGINE (No External Sound URLs)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let enabled = true;
+      let ready = false;
+      let synth = null;
+      let poly = null;
+      let noise = null;
+
+      async function ensureInit() {
+        if (!enabled || typeof Tone === 'undefined') return false;
+        try {
+          if (Tone.context.state !== 'running') {
+            await Tone.start();
+          }
+          if (!ready) {
+            synth = new Tone.Synth({
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.01, decay: 0.14, sustain: 0.08, release: 0.2 }
+            }).toDestination();
+            poly = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.02, decay: 0.25, sustain: 0.15, release: 0.5 }
+            }).toDestination();
+            poly.volume.value = -8;
+            noise = new Tone.MembraneSynth().toDestination();
+            noise.volume.value = -10;
+            ready = true;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          document.getElementById('sound-icon').textContent = enabled ? '🔊' : '🔇';
+        },
+        async playCardFlip(idx = 0) {
+          if (!(await ensureInit())) return;
+          const notes = ['C5', 'E5', 'G5', 'C6'];
+          synth.triggerAttackRelease(notes[idx % 4], '16n');
+        },
+        async playBuzz() {
+          if (!(await ensureInit())) return;
+          poly.triggerAttackRelease(['G4', 'B4', 'D5', 'G5'], '8n');
+        },
+        async playKeyTap() {
+          if (!(await ensureInit())) return;
+          synth.triggerAttackRelease('A5', '32n');
+        },
+        async playTick() {
+          if (!(await ensureInit())) return;
+          synth.triggerAttackRelease('E5', '32n');
+        },
+        async playCorrect() {
+          if (!(await ensureInit())) return;
+          const now = Tone.now();
+          poly.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+          poly.triggerAttackRelease(['E5', 'G5', 'C6'], '4n', now + 0.16);
+        },
+        async playWrong() {
+          if (!(await ensureInit())) return;
+          const now = Tone.now();
+          noise.triggerAttackRelease('C2', '8n', now);
+          poly.triggerAttackRelease(['Eb3', 'A3'], '4n', now + 0.04);
+        },
+        async playStamp() {
+          if (!(await ensureInit())) return;
+          noise.triggerAttackRelease('G1', '8n');
+        },
+        async playVictory() {
+          if (!(await ensureInit())) return;
+          const now = Tone.now();
+          poly.triggerAttackRelease(['C5', 'G5'], '8n', now);
+          poly.triggerAttackRelease(['D5', 'A5'], '8n', now + 0.15);
+          poly.triggerAttackRelease(['E5', 'B5'], '8n', now + 0.30);
+          poly.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', now + 0.45);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       4. EXACT RATIONAL 24-POINT SOLVER, DIFFICULTY CLASSIFIER & EVALUATOR
+       - Uses exact fractions (n/d) so 8 / (3 - 8/3) = 24 has ZERO float error!
+       - Canonicalizes commutative & associative trees so Level 1 (>=2 distinct
+         methods) vs Level 2 (exactly 1 unique method) is mathematically exact!
+       ========================================================================= */
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) { const r = a % b; a = b; b = r; }
+      return a || 1;
+    }
+
+    class Frac {
+      constructor(n, d = 1) {
+        if (d === 0) throw new Error('DIV_ZERO');
+        if (d < 0) { n = -n; d = -d; }
+        const g = gcd(n, d);
+        this.n = n / g;
+        this.d = d / g;
+      }
+      add(o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+      sub(o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+      mul(o) { return new Frac(this.n * o.n, this.d * o.d); }
+      div(o) {
+        if (o.n === 0) return null;
+        return new Frac(this.n * o.d, this.d * o.n);
+      }
+      is24() { return this.n === 24 && this.d === 1; }
+      isZero() { return this.n === 0; }
+      toDisplay() {
+        if (this.d === 1) return String(this.n);
+        const dec = this.n / this.d;
+        return Number.isInteger(dec) ? String(dec) : `${this.n}/${this.d} (≈${dec.toFixed(2)})`;
+      }
+    }
+
+    // Format expression tree cleanly with minimal necessary parentheses
+    function formatNode(node) {
+      if (node.op === 'num') return String(node.val.n);
+      const prec = (op) => (op === '+' || op === '-') ? 1 : (op === '*' || op === '/') ? 2 : 3;
+      const myP = prec(node.op);
+      const lp = prec(node.left.op);
+      const rp = prec(node.right.op);
+
+      let leftStr = formatNode(node.left);
+      if (lp < myP) leftStr = `(${leftStr})`;
+
+      let rightStr = formatNode(node.right);
+      const needRightParen = rp < myP || (rp === myP && (node.op === '-' || node.op === '/'));
+      if (needRightParen) rightStr = `(${rightStr})`;
+
+      const symMap = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      return `${leftStr} ${symMap[node.op]} ${rightStr}`;
+    }
+
+    // Algebraic Canonical Key to deduplicate commutative/associative rearrangements
+    function canonicalKey(node) {
+      if (node.op === 'num') return String(node.val.n);
+
+      if (node.op === '+' || node.op === '-') {
+        const pos = [];
+        const neg = [];
+        const collectAdd = (cur, sign) => {
+          if (cur.op === '+') {
+            collectAdd(cur.left, sign);
+            collectAdd(cur.right, sign);
+          } else if (cur.op === '-') {
+            collectAdd(cur.left, sign);
+            collectAdd(cur.right, -sign);
+          } else {
+            const k = canonicalKey(cur);
+            // Adding or subtracting a zero sub-expression counts as same structure
+            if (cur.val.isZero()) pos.push(k);
+            else if (sign > 0) pos.push(k);
+            else neg.push(k);
+          }
+        };
+        collectAdd(node, 1);
+        pos.sort();
+        neg.sort();
+        return `A(${pos.join(',')}|${neg.join(',')})`;
+      }
+
+      if (node.op === '*' || node.op === '/') {
+        const num = [];
+        const den = [];
+        const collectMul = (cur, isNum) => {
+          if (cur.op === '*') {
+            collectMul(cur.left, isNum);
+            collectMul(cur.right, isNum);
+          } else if (cur.op === '/') {
+            collectMul(cur.left, isNum);
+            collectMul(cur.right, !isNum);
+          } else {
+            const k = canonicalKey(cur);
+            // Multiplying or dividing by literal 1 is algebraically identical
+            if (cur.op === 'num' && cur.val.n === 1 && cur.val.d === 1) {
+              num.push('1');
+            } else if (isNum) {
+              num.push(k);
+            } else {
+              den.push(k);
+            }
+          }
+        };
+        collectMul(node, true);
+        num.sort();
+        den.sort();
+        return `M(${num.join(',')}|${den.join(',')})`;
+      }
+
+      return '';
+    }
+
+    // Solve 4 numbers and stop early once >=2 distinct canonical methods are found
+    function analyzeCombo(nums) {
+      const distinctKeys = new Set();
+      let sampleSolution = null;
+
+      const initialNodes = nums.map(n => ({ op: 'num', val: new Frac(n, 1) }));
+
+      function dfs(nodes) {
+        if (distinctKeys.size >= 2) return; // Already proven Level 1 (>=2 methods)
+        if (nodes.length === 1) {
+          if (nodes[0].val.is24()) {
+            const key = canonicalKey(nodes[0]);
+            if (!distinctKeys.has(key)) {
+              distinctKeys.add(key);
+              if (!sampleSolution) sampleSolution = formatNode(nodes[0]);
+            }
+          }
+          return;
+        }
+
+        const len = nodes.length;
+        for (let i = 0; i < len; i++) {
+          for (let j = i + 1; j < len; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            const rest = [];
+            for (let k = 0; k < len; k++) {
+              if (k !== i && k !== j) rest.push(nodes[k]);
+            }
+
+            const candidates = [
+              { op: '+', val: a.val.add(b.val), left: a, right: b },
+              { op: '*', val: a.val.mul(b.val), left: a, right: b },
+              { op: '-', val: a.val.sub(b.val), left: a, right: b },
+              { op: '-', val: b.val.sub(a.val), left: b, right: a }
+            ];
+            const divAB = a.val.div(b.val);
+            if (divAB) candidates.push({ op: '/', val: divAB, left: a, right: b });
+            const divBA = b.val.div(a.val);
+            if (divBA) candidates.push({ op: '/', val: divBA, left: b, right: a });
+
+            for (const cand of candidates) {
+              if (distinctKeys.size >= 2) return;
+              rest.push(cand);
+              dfs(rest);
+              rest.pop();
+            }
+          }
+        }
+      }
+
+      dfs(initialNodes);
+      return {
+        solvable: distinctKeys.size > 0,
+        methodCount: distinctKeys.size, // 1 => Level 2, >=2 => Level 1
+        solution: sampleSolution
+      };
+    }
+
+    // Precompute all 715 combinations of 4 cards (1..10, repeatable) into Level 1 & Level 2 pools
+    const PUZZLE_POOLS = { level1: [], level2: [], ready: false };
+
+    function buildPuzzlePools() {
+      if (PUZZLE_POOLS.ready) return;
+      for (let a = 1; a <= 10; a++) {
+        for (let b = a; b <= 10; b++) {
+          for (let c = b; c <= 10; c++) {
+            for (let d = c; d <= 10; d++) {
+              const res = analyzeCombo([a, b, c, d]);
+              if (res.solvable) {
+                const entry = { nums: [a, b, c, d], solution: res.solution };
+                if (res.methodCount >= 2) {
+                  PUZZLE_POOLS.level1.push(entry);
+                } else {
+                  PUZZLE_POOLS.level2.push(entry);
+                }
+              }
+            }
+          }
+        }
+      }
+      PUZZLE_POOLS.ready = true;
+    }
+
+    function generatePuzzle(difficulty, recentKeys = []) {
+      buildPuzzlePools();
+      let tag = 'L1';
+      let pool = PUZZLE_POOLS.level1;
+      if (difficulty === 'level2') {
+        tag = 'L2';
+        pool = PUZZLE_POOLS.level2;
+      } else if (difficulty === 'mixed') {
+        if (Math.random() < 0.5) { tag = 'L1'; pool = PUZZLE_POOLS.level1; }
+        else { tag = 'L2'; pool = PUZZLE_POOLS.level2; }
+      }
+      // Avoid repeating very recent puzzles
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      for (let tries = 0; tries < 10; tries++) {
+        const candidate = pool[Math.floor(Math.random() * pool.length)];
+        if (!recentKeys.includes(candidate.nums.join(','))) {
+          pick = candidate;
+          break;
+        }
+      }
+      // Shuffle card order for display excitement
+      const cards = [...pick.nums];
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      return {
+        cards,
+        solution: `${pick.solution} = 24`,
+        difficultyTag: tag,
+        comboKey: pick.nums.join(',')
+      };
+    }
+
+    // Safe Recursive-Descent Exact Fraction Evaluator (NO eval()!)
+    // tokens: array of strings e.g. ['(', '8', '-', '2', ')', '*', '(', '3', '+', '1', ')']
+    function evaluateFormulaTokens(tokens) {
+      let pos = 0;
+      function peek() { return tokens[pos]; }
+      function consume() { return tokens[pos++]; }
+
+      function parseExpr() {
+        let left = parseTerm();
+        while (peek() === '+' || peek() === '-') {
+          const op = consume();
+          const right = parseTerm();
+          left = op === '+' ? left.add(right) : left.sub(right);
+        }
+        return left;
+      }
+
+      function parseTerm() {
+        let left = parseFactor();
+        while (peek() === '*' || peek() === '/') {
+          const op = consume();
+          const right = parseFactor();
+          if (op === '*') {
+            left = left.mul(right);
+          } else {
+            const res = left.div(right);
+            if (!res) throw new Error('DIV_ZERO');
+            left = res;
+          }
+        }
+        return left;
+      }
+
+      function parseFactor() {
+        const tok = peek();
+        if (tok === '(') {
+          consume();
+          const val = parseExpr();
+          if (consume() !== ')') throw new Error('SYNTAX');
+          return val;
+        }
+        if (tok !== undefined && /^\d+$/.test(tok)) {
+          consume();
+          return new Frac(parseInt(tok, 10), 1);
+        }
+        throw new Error('SYNTAX');
+      }
+
+      if (!tokens.length) throw new Error('SYNTAX');
+      const result = parseExpr();
+      if (pos !== tokens.length) throw new Error('SYNTAX');
+      return result;
+    }
+
+    function displaySymbol(tok) {
+      if (tok === '-') return '−';
+      if (tok === '*') return '×';
+      if (tok === '/') return '÷';
+      return tok;
+    }
+
+    /* =========================================================================
+       5. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      user: null,
+      userId: null,
+      role: null, // 'host' | 'player'
+      playerName: '',
+      view: 'landing', // 'landing' | 'host-setup' | 'player-browse' | 'lobby' | 'arena' | 'finished'
+
+      // Host setup draft settings
+      hostDraft: {
+        mode: 'timed', // 'timed' | 'target'
+        timeLimitMin: 10,
+        baseScore: 5,
+        targetScore: 10,
+        inputTimeSec: 20,
+        difficulty: 'mixed' // 'level1' | 'level2' | 'mixed'
+      },
+
+      // Live Firestore synced collections
+      allRooms: [],
+      allPlayers: [],
+      currentRoomId: null,
+      currentRoom: null,
+      roomPlayers: [],
+      recentPuzzleKeys: [],
+
+      // Local interactive state for current round
+      lastRoundNum: -1,
+      lastPhase: null,
+      cardsRevealedCount: 0,
+      revealTimers: [],
+      localPhaseStartMs: 0,
+      localMatchStartMs: 0,
+      lastReplayKey: null,
+      replayTimers: [],
+      isBusyAction: false,
+
+      // Player expression builder tokens: [{ type: 'card'|'op', value: string, cardIdx?: number }]
+      formulaTokens: []
+    };
+
+    let unsubRooms = null;
+    let unsubAllPlayers = null;
+    let unsubCurrentRoom = null;
+    let tickInterval = null;
+
+    /* =========================================================================
+       6. VIEW NAVIGATION, CUSTOM MODALS & TOASTS
+       ========================================================================= */
+    function setView(viewName) {
+      state.view = viewName;
+      const views = ['landing', 'host-setup', 'player-browse', 'lobby', 'arena', 'finished'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      const leaveBtn = document.getElementById('btn-leave-room');
+      leaveBtn.classList.toggle('hidden', !['lobby', 'arena', 'finished'].includes(viewName));
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const styles = {
+        info: 'bg-slate-900/95 border-amber-300/60 text-amber-100',
+        success: 'bg-emerald-950/95 border-emerald-400/70 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-400/70 text-rose-100'
+      };
+      div.className = `px-4 py-3 rounded-2xl border shadow-2xl text-sm font-bold text-center backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transform = 'translateY(8px)';
+        setTimeout(() => div.remove(), 300);
+      }, 2800);
+    }
+
+    function showModal({ icon = '✦', title, message, showCancel = false, showInput = false, inputPlaceholder = '' }) {
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('custom-modal-backdrop');
+        const iconEl = document.getElementById('modal-icon');
+        const titleEl = document.getElementById('modal-title');
+        const msgEl = document.getElementById('modal-message');
+        const inputWrap = document.getElementById('modal-input-wrap');
+        const inputEl = document.getElementById('modal-input');
+        const btnCancel = document.getElementById('modal-btn-cancel');
+        const btnConfirm = document.getElementById('modal-btn-confirm');
+
+        iconEl.textContent = icon;
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        inputWrap.classList.toggle('hidden', !showInput);
+        inputEl.value = '';
+        inputEl.placeholder = inputPlaceholder;
+        btnCancel.classList.toggle('hidden', !showCancel);
+        backdrop.classList.remove('hidden');
+        if (showInput) setTimeout(() => inputEl.focus(), 60);
+
+        const cleanup = () => {
+          backdrop.classList.add('hidden');
+          btnConfirm.onclick = null;
+          btnCancel.onclick = null;
+          inputEl.onkeydown = null;
+        };
+
+        btnConfirm.onclick = () => {
+          const val = showInput ? inputEl.value : true;
+          cleanup();
+          resolve(val);
+        };
+        btnCancel.onclick = () => {
+          cleanup();
+          resolve(null);
+        };
+        if (showInput) {
+          inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') btnConfirm.click();
+          };
+        }
+      });
+    }
+
+    /* =========================================================================
+       7. FIREBASE AUTH & GLOBAL REALTIME LISTENERS
+       ========================================================================= */
+    async function initFirebaseAndAuth() {
+      const dot = document.getElementById('conn-dot');
+      const txt = document.getElementById('conn-text');
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.warn('Auth fallback note:', err?.code || err);
+        // Even if anonymous auth is not toggled on in a custom Firebase project with public rules,
+        // generate a session UID so the UI can attempt Firestore operations cleanly.
+        if (!auth.currentUser) {
+          state.userId = 'u_' + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          state.user = user;
+          state.userId = user.uid;
+        }
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.dataset.i18n = 'connected';
+        txt.textContent = t('connected');
+        startGlobalListeners();
+      });
+
+      // Fallback trigger if anonymous auth was disabled on custom host
+      if (!auth.currentUser && state.userId) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.dataset.i18n = 'connected';
+        txt.textContent = t('connected');
+        startGlobalListeners();
+      }
+    }
+
+    function startGlobalListeners() {
+      if (unsubRooms) return;
+
+      // Listen to all rooms (simple collection query - no compound where/orderBy!)
+      unsubRooms = onSnapshot(roomsColRef(), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.allRooms = list;
+        if (state.view === 'player-browse') renderRoomBrowser();
+      }, (err) => {
+        console.error('Rooms listener error:', err);
+        document.getElementById('conn-dot').className = 'w-2 h-2 rounded-full bg-rose-500';
+        document.getElementById('conn-text').textContent = t('connError');
+      });
+
+      // Listen to all room_players (simple collection query - filter in JS memory!)
+      unsubAllPlayers = onSnapshot(playersColRef(), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ docId: d.id, ...d.data() }));
+        state.allPlayers = list;
+
+        if (state.currentRoomId) {
+          syncRoomPlayersFromGlobal();
+        }
+        if (state.view === 'player-browse') renderRoomBrowser();
+      }, (err) => {
+        console.error('Players listener error:', err);
+      });
+    }
+
+    function syncRoomPlayersFromGlobal() {
+      const rId = state.currentRoomId;
+      if (!rId) return;
+
+      // Check if current player was kicked by Host!
+      if (state.role === 'player') {
+        const myRecord = state.allPlayers.find(p => p.roomId === rId && p.playerId === state.userId);
+        if (myRecord && myRecord.kicked) {
+          handleBeingKicked();
+          return;
+        }
+      }
+
+      const active = state.allPlayers
+        .filter(p => p.roomId === rId && !p.kicked)
+        .sort((a, b) => {
+          if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+          return (a.joinedAt || 0) - (b.joinedAt || 0);
+        });
+
+      state.roomPlayers = active;
+
+      if (state.view === 'lobby') renderLobby();
+      else if (state.view === 'arena') renderLeaderboard();
+      else if (state.view === 'finished') renderFinished();
+    }
+
+    function subscribeToCurrentRoom(roomId) {
+      if (unsubCurrentRoom) { unsubCurrentRoom(); unsubCurrentRoom = null; }
+      state.currentRoomId = roomId;
+      syncRoomPlayersFromGlobal();
+
+      unsubCurrentRoom = onSnapshot(roomDocRef(roomId), (snap) => {
+        if (!snap.exists()) {
+          // Room deleted by Host
+          if (state.role === 'player' && state.currentRoomId === roomId) {
+            leaveCurrentRoom(false).then(() => {
+              showModal({ icon: '🚪', title: t('hostClosedTitle'), message: t('hostClosedMsg') });
+            });
+          }
+          return;
+        }
+
+        const room = { id: snap.id, ...snap.data() };
+        const prevRoom = state.currentRoom;
+        state.currentRoom = room;
+
+        handleRoomStateTransition(prevRoom, room);
+      }, (err) => {
+        console.error('Current room listener error:', err);
+      });
+    }
+
+    /* =========================================================================
+       8. HOST SETUP CONTROLS & ROOM CREATION
+       ========================================================================= */
+    function updateHostLangButtons() {
+      document.querySelectorAll('.lang-choice-btn').forEach(btn => {
+        const isSel = btn.dataset.setLang === currentLang;
+        btn.className = `lang-choice-btn px-4 py-2 rounded-xl text-sm font-bold border transition cursor-pointer ${
+          isSel
+            ? 'bg-amber-400/25 border-amber-300 text-amber-100 shadow-[0_0_12px_rgba(245,203,105,0.4)]'
+            : 'bg-slate-900/70 border-slate-700 text-slate-400 hover:border-slate-500'
+        }`;
+      });
+    }
+
+    function updateHostDraftUI() {
+      const d = state.hostDraft;
+      const timedBtn = document.getElementById('mode-btn-timed');
+      const targetBtn = document.getElementById('mode-btn-target');
+      const timedPanel = document.getElementById('panel-timed-settings');
+      const targetPanel = document.getElementById('panel-target-settings');
+
+      const activeCls = 'bg-amber-500/20 border-amber-300 text-amber-100 shadow-[0_0_16px_rgba(245,203,105,0.3)]';
+      const idleCls = 'bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500';
+
+      timedBtn.className = `p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
+      targetBtn.className = `p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
+
+      timedPanel.classList.toggle('hidden', d.mode !== 'timed');
+      targetPanel.classList.toggle('hidden', d.mode !== 'target');
+
+      document.getElementById('val-time-limit').textContent = d.timeLimitMin;
+      document.getElementById('val-base-score').textContent = d.baseScore;
+      document.getElementById('val-target-score').textContent = d.targetScore;
+      document.getElementById('val-input-sec').textContent = d.inputTimeSec;
+
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        const isSel = btn.dataset.diff === d.difficulty;
+        btn.className = `diff-btn p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
+      });
+    }
+
+    async function handleCreateRoom(e) {
+      e.preventDefault();
+      if (!state.userId) return;
+      const roomName = document.getElementById('input-room-name').value.trim();
+      const password = document.getElementById('input-room-password').value.trim();
+      if (!roomName) {
+        showToast(t('enterRoomNameFirst'), 'error');
+        return;
+      }
+
+      // Build puzzle pool immediately so game start is instant
+      buildPuzzlePools();
+
+      const btn = document.getElementById('btn-submit-create');
+      btn.disabled = true;
+
+      try {
+        const roomId = 'R_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const s = state.hostDraft;
+        const baseScore = s.mode === 'target' ? s.baseScore : 5;
+        const targetScore = s.mode === 'target' ? Math.max(s.targetScore, baseScore + 1) : 999;
+
+        const roomData = {
+          roomId,
+          name: roomName,
+          password: password || '',
+          hasPassword: Boolean(password),
+          hostId: state.userId,
+          status: 'lobby',
+          settings: {
+            mode: s.mode,
+            timeLimitMin: s.timeLimitMin,
+            baseScore,
+            targetScore,
+            inputTimeSec: s.inputTimeSec,
+            difficulty: s.difficulty
+          },
+          initialPlayerCount: 0,
+          matchTimeRemainingSec: s.timeLimitMin * 60,
+          matchTimerRunning: false,
+          matchTimerStartedAt: null,
+          round: null,
+          replay: null,
+          winners: [],
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+
+        await setDoc(roomDocRef(roomId), roomData);
+        state.role = 'host';
+        state.recentPuzzleKeys = [];
+        subscribeToCurrentRoom(roomId);
+        setView('lobby');
+        SoundFX.playBuzz();
+      } catch (err) {
+        console.error('Create room error:', err);
+        showToast('Error: ' + (err.message || 'Failed to create room'), 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       9. PLAYER ROOM BROWSER & JOIN FLOW
+       ========================================================================= */
+    function renderRoomBrowser() {
+      const container = document.getElementById('rooms-list-container');
+      const queryStr = (document.getElementById('input-search-room').value || '').trim().toLowerCase();
+
+      // Show rooms created in last 6 hours that aren't finished
+      const cutoff = Date.now() - 6 * 60 * 60 * 1000;
+      const visibleRooms = state.allRooms.filter(r => {
+        if ((r.createdAt || 0) < cutoff) return false;
+        if (r.status === 'finished') return false;
+        if (queryStr && !(r.name || '').toLowerCase().includes(queryStr)) return false;
+        return true;
+      });
+
+      document.getElementById('room-count-badge').textContent = `${visibleRooms.length}`;
+
+      if (!visibleRooms.length) {
+        container.innerHTML = `
+          <div class="col-span-full py-10 text-center text-slate-400 border border-dashed border-amber-300/25 rounded-2xl bg-slate-950/40">
+            <div class="text-3xl mb-2">🌌</div>
+            <div class="text-sm">${t('noRoomsYet')}</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = visibleRooms.map(room => {
+        const count = state.allPlayers.filter(p => p.roomId === room.id && !p.kicked).length;
+        const isFull = count >= 36;
+        const isLobby = room.status === 'lobby';
+        const modeText = room.settings?.mode === 'timed'
+          ? `⏱️ ${room.settings.timeLimitMin} ${t('unitMinutes')}`
+          : `🏆 ${room.settings?.baseScore}➔${room.settings?.targetScore} ${t('unitPoints')}`;
+        const diffText = room.settings?.difficulty === 'level1' ? 'Level 1' : room.settings?.difficulty === 'level2' ? 'Level 2' : t('diffMixed');
+        const statusBadge = !isLobby
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">${t('inProgress')}</span>`
+          : isFull
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">${t('roomFull')}</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${t('waitingLobby')}</span>`;
+
+        return `
+          <div class="player-card-dark rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-amber-300/60 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-extrabold text-base sm:text-lg text-amber-100 truncate">
+                  ${room.hasPassword ? '🔒 ' : ''}${escapeHtml(room.name)}
+                </h4>
+                ${statusBadge}
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2.5 text-[11px] text-slate-300">
+                <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">${modeText}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">⚡ ${room.settings?.inputTimeSec || 20}s</span>
+                <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">🎯 ${diffText}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+              <span class="font-digital text-sm font-bold text-sky-300">👥 ${count} / 36</span>
+              <button type="button" data-join-room="${room.id}" ${(!isLobby || isFull) ? 'disabled' : ''}
+                class="btn-gold px-4 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                ${t('joinBtn')} ➔
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('[data-join-room]').forEach(btn => {
+        btn.onclick = () => attemptJoinRoom(btn.dataset.joinRoom);
+      });
+    }
+
+    async function attemptJoinRoom(roomId) {
+      const nameInput = document.getElementById('input-player-name');
+      const playerName = nameInput.value.trim();
+      if (!playerName) {
+        showToast(t('enterNameFirst'), 'error');
+        nameInput.focus();
+        return;
+      }
+
+      const room = state.allRooms.find(r => r.id === roomId);
+      if (!room) return;
+      if (room.status !== 'lobby') {
+        showToast(t('roomAlreadyStarted'), 'error');
+        return;
+      }
+
+      const currentCount = state.allPlayers.filter(p => p.roomId === roomId && !p.kicked).length;
+      if (currentCount >= 36) {
+        showToast(t('roomFullMsg'), 'error');
+        return;
+      }
+
+      if (room.hasPassword && room.password) {
+        const entered = await showModal({
+          icon: '🔒',
+          title: t('enterPasswordTitle'),
+          message: t('enterPasswordMsg'),
+          showCancel: true,
+          showInput: true
+        });
+        if (entered === null) return;
+        if (entered !== room.password) {
+          showToast(t('wrongPassword'), 'error');
+          return;
+        }
+      }
+
+      try {
+        state.role = 'player';
+        state.playerName = playerName;
+        const baseScore = room.settings?.baseScore ?? 5;
+
+        await setDoc(playerDocRef(roomId, state.userId), {
+          roomId,
+          playerId: state.userId,
+          name: playerName,
+          ready: false,
+          score: baseScore,
+          eliminated: false,
+          kicked: false,
+          joinedAt: Date.now()
+        });
+
+        subscribeToCurrentRoom(roomId);
+        setView('lobby');
+        SoundFX.playCardFlip(1);
+      } catch (err) {
+        console.error('Join room error:', err);
+        showToast('Failed to join room', 'error');
+      }
+    }
+
+    /* =========================================================================
+       10. LOBBY RENDERING, READY TOGGLE, KICK & START MATCH
+       ========================================================================= */
+    function renderLobby() {
+      const room = state.currentRoom;
+      if (!room) return;
+
+      document.getElementById('lobby-room-name').textContent = room.name;
+      document.getElementById('lobby-lock-tag').classList.toggle('hidden', !room.hasPassword);
+
+      const s = room.settings || {};
+      const modePill = s.mode === 'timed'
+        ? `⏱️ ${t('modeTimed')} (${s.timeLimitMin} ${t('unitMinutes')})`
+        : `🏆 ${t('modeTarget')} (${s.baseScore} ➔ ${s.targetScore} ${t('unitPoints')})`;
+      const diffPill = s.difficulty === 'level1' ? '🎯 Level 1' : s.difficulty === 'level2' ? '🎯 Level 2' : `🎯 ${t('diffMixed')}`;
+
+      document.getElementById('lobby-settings-pills').innerHTML = `
+        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-amber-300/35 text-amber-100 font-bold">${modePill}</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-emerald-300/35 text-emerald-200 font-bold">⚡ ${s.inputTimeSec}s</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-sky-300/35 text-sky-200 font-bold">${diffPill}</span>
+      `;
+
+      const players = state.roomPlayers;
+      const readyCount = players.filter(p => p.ready).length;
+
+      document.getElementById('lobby-player-count').textContent = players.length;
+      document.getElementById('lobby-ready-count').textContent = readyCount;
+      document.getElementById('lobby-ready-total').textContent = players.length;
+
+      const isHost = state.role === 'host';
+      document.getElementById('lobby-host-controls').classList.toggle('hidden', !isHost);
+      document.getElementById('lobby-player-controls').classList.toggle('hidden', isHost);
+
+      if (isHost) {
+        const allReady = players.length > 0 && readyCount === players.length;
+        const startBtn = document.getElementById('btn-host-start');
+        startBtn.disabled = !allReady;
+        const hintEl = document.getElementById('lobby-host-hint');
+        hintEl.textContent = players.length === 0
+          ? t('needPlayersHint')
+          : allReady ? t('allReadyHint') : t('waitingReadyHint');
+      } else {
+        const me = players.find(p => p.playerId === state.userId);
+        const btn = document.getElementById('btn-player-ready');
+        const txt = document.getElementById('btn-player-ready-text');
+        if (me?.ready) {
+          btn.className = 'w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-200 shadow-[0_0_24px_rgba(52,211,153,0.55)] transition';
+          txt.textContent = t('cancelReady');
+        } else {
+          btn.className = 'btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wider cursor-pointer';
+          txt.textContent = t('pressReady');
+        }
+      }
+
+      // Render player cards
+      const grid = document.getElementById('lobby-players-grid');
+      if (!players.length) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-sm">${t('needPlayersHint')}</div>`;
+        return;
+      }
+
+      grid.innerHTML = players.map(p => {
+        const isSelf = p.playerId === state.userId;
+        return `
+          <div class="player-card-dark ${isSelf ? 'player-card-self' : ''} rounded-2xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-1">
+              <div class="font-bold text-sm text-white truncate">
+                ${escapeHtml(p.name)}
+                ${isSelf ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200">${t('selfTag')}</span>` : ''}
+              </div>
+              ${isHost ? `<button type="button" data-kick-id="${p.playerId}" data-kick-name="${escapeAttr(p.name)}" class="px-2 py-0.5 rounded-lg bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[10px] font-bold border border-rose-400/40 shrink-0 cursor-pointer">${t('kickBtn')}</button>` : ''}
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
+                p.ready
+                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'
+                  : 'bg-slate-800 text-slate-400 border border-slate-700'
+              }">
+                ${p.ready ? '✓ ' + t('readyBadge') : '⏳ ' + t('notReadyBadge')}
+              </span>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (isHost) {
+        grid.querySelectorAll('[data-kick-id]').forEach(btn => {
+          btn.onclick = () => hostKickPlayer(btn.dataset.kickId, btn.dataset.kickName);
+        });
+      }
+    }
+
+    async function togglePlayerReady() {
+      if (!state.currentRoomId || state.role !== 'player') return;
+      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      if (!me) return;
+      try {
+        await updateDoc(playerDocRef(state.currentRoomId, state.userId), {
+          ready: !me.ready
+        });
+        SoundFX.playKeyTap();
+      } catch (err) {
+        console.error('Ready toggle error:', err);
+      }
+    }
+
+    async function hostKickPlayer(targetPlayerId, targetName) {
+      if (state.role !== 'host' || !state.currentRoomId) return;
+      const ok = await showModal({
+        icon: '🚫',
+        title: t('kickConfirmTitle'),
+        message: t('kickConfirmMsg', { name: targetName }),
+        showCancel: true
+      });
+      if (!ok) return;
+
+      try {
+        await updateDoc(playerDocRef(state.currentRoomId, targetPlayerId), {
+          kicked: true,
+          ready: false
+        });
+
+        // If kicked player was actively buzzing during match, smoothly reopen or replay
+        const room = state.currentRoom;
+        if (room && room.status === 'playing' && room.round?.phase === 'buzzed' && room.round?.buzzedBy === targetPlayerId) {
+          await triggerReplayState(room, {
+            playerId: targetPlayerId,
+            playerName: targetName,
+            tokens: [],
+            expression: '',
+            evaluatedStr: '',
+            result: 'buzz_timeout',
+            scoreDelta: 0,
+            eliminated: true,
+            sampleSolution: room.round.solution
+          });
+        }
+        showToast(`${targetName} — ${t('kickBtn')} ✓`, 'info');
+      } catch (err) {
+        console.error('Kick error:', err);
+      }
+    }
+
+    async function handleBeingKicked() {
+      await leaveCurrentRoom(false);
+      await showModal({
+        icon: '🚫',
+        title: t('kickedNoticeTitle'),
+        message: t('kickedNoticeMsg')
+      });
+    }
+
+    /* =========================================================================
+       11. MATCH START, ROUND GENERATION & STATE TRANSITIONS
+       ========================================================================= */
+    async function hostStartMatch() {
+      if (state.role !== 'host' || !state.currentRoom) return;
+      const players = state.roomPlayers;
+      if (!players.length) return;
+
+      const s = state.currentRoom.settings;
+      const baseScore = s.baseScore ?? 5;
+
+      // Reset all joined players' scores cleanly
+      await Promise.all(players.map(p =>
+        updateDoc(playerDocRef(state.currentRoomId, p.playerId), {
+          score: baseScore,
+          eliminated: false
+        })
+      ));
+
+      const puzzle = generatePuzzle(s.difficulty, state.recentPuzzleKeys);
+      state.recentPuzzleKeys.push(puzzle.comboKey);
+      if (state.recentPuzzleKeys.length > 25) state.recentPuzzleKeys.shift();
+
+      const now = Date.now();
+      await updateDoc(roomDocRef(state.currentRoomId), {
+        status: 'playing',
+        initialPlayerCount: players.length,
+        matchTimeRemainingSec: s.timeLimitMin * 60,
+        matchTimerRunning: true,
+        matchTimerStartedAt: now,
+        winners: [],
+        replay: null,
+        round: {
+          roundNum: 1,
+          cards: puzzle.cards,
+          solution: puzzle.solution,
+          difficultyTag: puzzle.difficultyTag,
+          startedAt: now,
+          roundDurationSec: 60,
+          buzzedBy: null,
+          buzzedByName: null,
+          buzzedAt: null,
+          phase: 'open'
+        },
+        updatedAt: now
+      });
+    }
+
+    async function hostNextQuestion() {
+      if (state.role !== 'host' || !state.currentRoom) return;
+      const room = state.currentRoom;
+
+      // Check if win conditions were already met before starting a new question
+      const winCheck = checkWinConditions(room, state.roomPlayers);
+      if (winCheck.ended) {
+        await finalizeMatch(winCheck.winners);
+        return;
+      }
+
+      const nextNum = (room.round?.roundNum || 0) + 1;
+      const puzzle = generatePuzzle(room.settings.difficulty, state.recentPuzzleKeys);
+      state.recentPuzzleKeys.push(puzzle.comboKey);
+      if (state.recentPuzzleKeys.length > 25) state.recentPuzzleKeys.shift();
+
+      const now = Date.now();
+      await updateDoc(roomDocRef(state.currentRoomId), {
+        status: 'playing',
+        matchTimerRunning: true,
+        matchTimerStartedAt: now,
+        replay: null,
+        round: {
+          roundNum: nextNum,
+          cards: puzzle.cards,
+          solution: puzzle.solution,
+          difficultyTag: puzzle.difficultyTag,
+          startedAt: now,
+          roundDurationSec: 60,
+          buzzedBy: null,
+          buzzedByName: null,
+          buzzedAt: null,
+          phase: 'open'
+        },
+        updatedAt: now
+      });
+    }
+
+    function checkWinConditions(room, players) {
+      const s = room.settings;
+      const alive = players.filter(p => !p.eliminated && (p.score || 0) > 0);
+
+      // 1. Target Score reached
+      if (s.mode === 'target') {
+        const reached = alive.filter(p => (p.score || 0) >= s.targetScore);
+        if (reached.length > 0) {
+          const maxScore = Math.max(...reached.map(p => p.score));
+          return { ended: true, winners: reached.filter(p => p.score === maxScore) };
+        }
+      }
+
+      // 2. Timed Mode time expired
+      if (s.mode === 'timed' && getEffectiveMatchTimeSec(room) <= 0) {
+        const candidates = alive.length > 0 ? alive : players;
+        if (!candidates.length) return { ended: true, winners: [] };
+        const maxScore = Math.max(...candidates.map(p => p.score || 0));
+        return { ended: true, winners: candidates.filter(p => (p.score || 0) === maxScore) };
+      }
+
+      // 3. Elimination survival (Rule 5: if started with >1 players and <=1 alive remain)
+      if ((room.initialPlayerCount || 0) > 1 && alive.length <= 1) {
+        return { ended: true, winners: alive };
+      }
+      // If solo test player reaches 0, end match gracefully
+      if (players.length > 0 && alive.length === 0) {
+        return { ended: true, winners: [] };
+      }
+
+      return { ended: false, winners: [] };
+    }
+
+    async function finalizeMatch(winners) {
+      if (state.role !== 'host' || !state.currentRoomId) return;
+      const cleanWinners = winners.map(w => ({ id: w.playerId, name: w.name, score: w.score || 0 }));
+      await updateDoc(roomDocRef(state.currentRoomId), {
+        status: 'finished',
+        matchTimerRunning: false,
+        winners: cleanWinners,
+        replay: null,
+        updatedAt: Date.now()
+      });
+    }
+
+    function handleRoomStateTransition(prevRoom, room) {
+      // Switch active screen based on room.status
+      if (room.status === 'lobby') {
+        hideActionReplay();
+        setView('lobby');
+        renderLobby();
+        return;
+      }
+
+      if (room.status === 'finished') {
+        hideActionReplay();
+        setView('finished');
+        renderFinished();
+        if (!prevRoom || prevRoom.status !== 'finished') SoundFX.playVictory();
+        return;
+      }
+
+      if (room.status === 'playing' || room.status === 'replay') {
+        if (state.view !== 'arena') setView('arena');
+
+        const round = room.round;
+        if (round) {
+          const isNewRound = round.roundNum !== state.lastRoundNum;
+          const isPhaseChange = round.phase !== state.lastPhase || isNewRound;
+
+          if (isNewRound) {
+            state.lastRoundNum = round.roundNum;
+            state.formulaTokens = [];
+            state.localMatchStartMs = Date.now();
+            startSequentialCardReveal(round.cards);
+          }
+
+          if (isPhaseChange) {
+            state.lastPhase = round.phase;
+            state.localPhaseStartMs = Date.now();
+            if (round.phase === 'buzzed') {
+              SoundFX.playBuzz();
+              state.formulaTokens = [];
+            }
+          }
+        }
+
+        renderArena();
+
+        // Synchronized Action Replay overlay trigger
+        if (room.status === 'replay' && room.replay) {
+          const replayKey = `${room.round?.roundNum}_${room.replay.timestamp}`;
+          if (state.lastReplayKey !== replayKey) {
+            state.lastReplayKey = replayKey;
+            showActionReplay(room);
+          } else {
+            updateActionReplayHostButton(room);
+          }
+        } else {
+          state.lastReplayKey = null;
+          hideActionReplay();
+        }
+      }
+    }
+
+    /* =========================================================================
+       12. DYNAMIC SEQUENTIAL 4-CARD REVEAL & ARENA RENDERING
+       ========================================================================= */
+    function startSequentialCardReveal(cards) {
+      state.revealTimers.forEach(clearTimeout);
+      state.revealTimers = [];
+      state.cardsRevealedCount = 0;
+      renderCardsGrid();
+
+      cards.forEach((_, idx) => {
+        const timer = setTimeout(() => {
+          state.cardsRevealedCount = idx + 1;
+          SoundFX.playCardFlip(idx);
+          const cardEl = document.getElementById(`math-card-${idx}`);
+          if (cardEl) {
+            cardEl.classList.remove('face-down');
+            cardEl.classList.add('revealed');
+          }
+        }, 260 + idx * 360);
+        state.revealTimers.push(timer);
+      });
+    }
+
+    function renderArena() {
+      const room = state.currentRoom;
+      if (!room || !room.round) return;
+      const round = room.round;
+      const s = room.settings;
+
+      document.getElementById('arena-round-num').textContent = round.roundNum;
+      document.getElementById('arena-room-title').textContent = room.name;
+      const diffEl = document.getElementById('arena-diff-pill');
+      diffEl.textContent = round.difficultyTag === 'L2' ? 'Level 2' : 'Level 1';
+      diffEl.className = `px-2 py-0.5 rounded-md text-xs font-bold border ${
+        round.difficultyTag === 'L2'
+          ? 'bg-rose-500/20 border-rose-300/40 text-rose-200'
+          : 'bg-emerald-500/20 border-emerald-300/40 text-emerald-200'
+      }`;
+
+      // Phase badge
+      const phaseBadge = document.getElementById('arena-phase-badge');
+      if (room.status === 'replay') {
+        phaseBadge.textContent = t('phaseReplay');
+      } else if (round.phase === 'buzzed') {
+        phaseBadge.textContent = `⚡ ${round.buzzedByName}`;
+      } else {
+        phaseBadge.textContent = t('phaseOpen');
+      }
+
+      renderCardsGrid();
+      renderLeaderboard();
+
+      const isHost = state.role === 'host';
+      document.getElementById('host-arena-controls').classList.toggle('hidden', !isHost);
+      document.getElementById('player-arena-controls').classList.toggle('hidden', isHost);
+
+      if (isHost) {
+        const statusTxt = document.getElementById('host-live-status-text');
+        if (room.status === 'replay') {
+          statusTxt.textContent = t('hostStatusReplay');
+        } else if (round.phase === 'buzzed') {
+          statusTxt.textContent = t('hostStatusBuzzed', { name: round.buzzedByName || '' });
+        } else {
+          statusTxt.textContent = t('hostStatusOpen');
+        }
+      } else {
+        renderPlayerControlZones(room);
+      }
+
+      updateTimersUI();
+    }
+
+    function renderCardsGrid() {
+      const room = state.currentRoom;
+      if (!room || !room.round) return;
+      const cards = room.round.cards || [];
+      const isMyTurnToAnswer = state.role === 'player'
+        && room.status === 'playing'
+        && room.round.phase === 'buzzed'
+        && room.round.buzzedBy === state.userId;
+
+      const usedIndices = new Set(
+        state.formulaTokens.filter(tk => tk.type === 'card').map(tk => tk.cardIdx)
+      );
+
+      const container = document.getElementById('cards-container');
+      container.innerHTML = cards.map((num, idx) => {
+        const isRevealed = idx < state.cardsRevealedCount;
+        const isUsed = isMyTurnToAnswer && usedIndices.has(idx);
+        return `
+          <div class="card-scene">
+            <div id="math-card-${idx}" data-card-idx="${idx}"
+              class="math-card ${isRevealed ? 'revealed' : 'face-down'} ${isMyTurnToAnswer ? 'clickable' : ''} ${isUsed ? 'card-used' : ''}">
+              <!-- Card Front -->
+              <div class="card-face card-front ${isMyTurnToAnswer && !isUsed ? 'active-buzz-card' : ''}">
+                <span class="absolute top-2 left-2.5 text-amber-300/70 text-xs sm:text-sm font-fantasy">✦</span>
+                <span class="absolute top-2 right-2.5 text-amber-300/70 text-xs sm:text-sm font-fantasy">${num}</span>
+                <div class="card-number">${num}</div>
+                <span class="absolute bottom-2 left-2.5 text-amber-300/70 text-xs sm:text-sm font-fantasy">${num}</span>
+                <span class="absolute bottom-2 right-2.5 text-amber-300/70 text-xs sm:text-sm font-fantasy">✦</span>
+                ${isUsed ? `<div class="absolute inset-0 flex items-center justify-center bg-slate-950/55"><span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-500 text-[10px] sm:text-xs font-bold text-slate-300">✓</span></div>` : ''}
+              </div>
+              <!-- Card Back -->
+              <div class="card-face card-back">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-amber-300/50 flex items-center justify-center bg-amber-400/10">
+                  <span class="font-fantasy text-xl sm:text-2xl text-amber-200">✦</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (isMyTurnToAnswer) {
+        container.querySelectorAll('[data-card-idx]').forEach(el => {
+          el.onclick = () => {
+            const idx = parseInt(el.dataset.cardIdx, 10);
+            handleTapCard(idx);
+          };
+        });
+      }
+    }
+
+    function renderPlayerControlZones(room) {
+      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const isEliminated = me?.eliminated || (me && (me.score || 0) <= 0);
+
+      const buzzZone = document.getElementById('player-buzz-zone');
+      const lockedZone = document.getElementById('player-locked-zone');
+      const elimZone = document.getElementById('player-eliminated-zone');
+      const keypadZone = document.getElementById('player-keypad-zone');
+
+      buzzZone.classList.add('hidden');
+      lockedZone.classList.add('hidden');
+      elimZone.classList.add('hidden');
+      keypadZone.classList.add('hidden');
+
+      if (isEliminated) {
+        elimZone.classList.remove('hidden');
+        return;
+      }
+
+      const round = room.round;
+      if (room.status === 'playing' && round.phase === 'open') {
+        buzzZone.classList.remove('hidden');
+        const buzzBtn = document.getElementById('btn-buzz-in');
+        buzzBtn.disabled = state.isBusyAction;
+      } else if (room.status === 'playing' && round.phase === 'buzzed') {
+        if (round.buzzedBy === state.userId) {
+          keypadZone.classList.remove('hidden');
+          renderFormulaDisplay();
+        } else {
+          lockedZone.classList.remove('hidden');
+          document.getElementById('locked-buzzer-name').textContent = round.buzzedByName || 'Player';
+        }
+      }
+    }
+
+    function renderLeaderboard() {
+      const grid = document.getElementById('arena-leaderboard-grid');
+      const players = state.roomPlayers;
+      const isHost = state.role === 'host';
+      const aliveCount = players.filter(p => !p.eliminated && (p.score || 0) > 0).length;
+
+      document.getElementById('arena-alive-badge').textContent = `${t('aliveCount')}: ${aliveCount}/${players.length}`;
+
+      if (!players.length) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      const maxScore = Math.max(...players.map(p => p.score || 0));
+      const buzzedBy = state.currentRoom?.round?.phase === 'buzzed' ? state.currentRoom.round.buzzedBy : null;
+
+      grid.innerHTML = players.map(p => {
+        const score = p.score || 0;
+        const isElim = p.eliminated || score <= 0;
+        const isLeader = !isElim && score === maxScore && maxScore > 0;
+        const isSelf = p.playerId === state.userId;
+        const isBuzzing = buzzedBy === p.playerId;
+
+        return `
+          <div class="player-card-dark rounded-2xl p-3 relative flex flex-col justify-between gap-2
+            ${isLeader ? 'player-card-leader' : ''}
+            ${isSelf ? 'player-card-self' : ''}
+            ${isElim ? 'player-card-eliminated' : ''}
+            ${isBuzzing ? 'ring-2 ring-emerald-400 animate-pulse' : ''}">
+            <div class="flex items-start justify-between gap-1">
+              <div class="flex items-center gap-1 min-w-0">
+                ${isLeader ? '<span class="text-sm sm:text-base shrink-0" title="Leader">👑</span>' : ''}
+                <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.name)}</span>
+              </div>
+              ${isHost
+                ? `<button type="button" data-arena-kick="${p.playerId}" data-arena-kick-name="${escapeAttr(p.name)}"
+                     class="px-1.5 py-0.5 rounded-md bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[10px] font-bold border border-rose-400/40 shrink-0 cursor-pointer">${t('kickBtn')}</button>`
+                : isSelf
+                  ? `<span class="px-1.5 py-0.5 rounded-md bg-sky-500/30 border border-sky-300/50 text-sky-200 text-[10px] font-extrabold shrink-0">${t('selfTag')}</span>`
+                  : ''
+              }
+            </div>
+
+            <div class="flex items-end justify-between">
+              <div>
+                ${isElim
+                  ? `<span class="px-2 py-0.5 rounded bg-rose-900/70 text-rose-200 text-[10px] font-extrabold">${t('outTag')}</span>`
+                  : isBuzzing
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 text-[10px] font-extrabold">⚡ BUZZ</span>`
+                    : `<span class="text-[10px] text-slate-400">${t('ptsShort')}</span>`
+                }
+              </div>
+              <div class="font-digital text-2xl font-black ${isLeader ? 'text-amber-300' : isElim ? 'text-rose-400' : 'text-sky-200'}">
+                ${score}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (isHost) {
+        grid.querySelectorAll('[data-arena-kick]').forEach(btn => {
+          btn.onclick = () => hostKickPlayer(btn.dataset.arenaKick, btn.dataset.arenaKickName);
+        });
+      }
+    }
+
+    /* =========================================================================
+       13. ATOMIC BUZZ-IN TRANSACTION & TACTILE KEYPAD EXPRESSION BUILDER
+       ========================================================================= */
+    async function handlePlayerBuzzIn() {
+      if (state.role !== 'player' || !state.currentRoomId || state.isBusyAction) return;
+      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      if (!me || me.eliminated || (me.score || 0) <= 0) return;
+
+      state.isBusyAction = true;
+      const buzzBtn = document.getElementById('btn-buzz-in');
+      if (buzzBtn) buzzBtn.disabled = true;
+
+      try {
+        await runTransaction(db, async (tx) => {
+          const ref = roomDocRef(state.currentRoomId);
+          const snap = await tx.get(ref);
+          if (!snap.exists()) return;
+          const room = snap.data();
+          if (room.status !== 'playing' || !room.round || room.round.phase !== 'open' || room.round.buzzedBy) {
+            return; // Someone else already buzzed!
+          }
+
+          // Pause match timer accurately on buzz (Requirement 4)
+          let remainingMatch = room.matchTimeRemainingSec ?? (room.settings.timeLimitMin * 60);
+          if (room.matchTimerRunning && room.matchTimerStartedAt) {
+            const elapsed = (Date.now() - room.matchTimerStartedAt) / 1000;
+            remainingMatch = Math.max(0, remainingMatch - elapsed);
+          }
+
+          tx.update(ref, {
+            matchTimeRemainingSec: remainingMatch,
+            matchTimerRunning: false,
+            matchTimerStartedAt: null,
+            'round.phase': 'buzzed',
+            'round.buzzedBy': state.userId,
+            'round.buzzedByName': me.name,
+            'round.buzzedAt': Date.now(),
+            updatedAt: Date.now()
+          });
+        });
+      } catch (err) {
+        console.error('Buzz transaction error:', err);
+      } finally {
+        state.isBusyAction = false;
+      }
+    }
+
+    function handleTapCard(cardIdx) {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.userId) return;
+      // Ensure each card used only once
+      if (state.formulaTokens.some(tk => tk.type === 'card' && tk.cardIdx === cardIdx)) return;
+
+      // Prevent placing two numbers back-to-back without operator
+      const last = state.formulaTokens[state.formulaTokens.length - 1];
+      if (last && (last.type === 'card' || last.value === ')')) {
+        showFormulaInlineError(t('errInvalidSyntax'));
+        return;
+      }
+
+      clearFormulaInlineError();
+      const val = String(room.round.cards[cardIdx]);
+      state.formulaTokens.push({ type: 'card', value: val, cardIdx });
+      SoundFX.playKeyTap();
+      renderCardsGrid();
+      renderFormulaDisplay();
+    }
+
+    function handleTapOperator(op) {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.userId) return;
+      clearFormulaInlineError();
+      state.formulaTokens.push({ type: 'op', value: op });
+      SoundFX.playKeyTap();
+      renderFormulaDisplay();
+    }
+
+    function handleKeypadBackspace() {
+      if (!state.formulaTokens.length) return;
+      clearFormulaInlineError();
+      state.formulaTokens.pop();
+      SoundFX.playKeyTap();
+      renderCardsGrid();
+      renderFormulaDisplay();
+    }
+
+    function handleKeypadClear() {
+      clearFormulaInlineError();
+      state.formulaTokens = [];
+      SoundFX.playKeyTap();
+      renderCardsGrid();
+      renderFormulaDisplay();
+    }
+
+    function showFormulaInlineError(msg) {
+      const el = document.getElementById('formula-error-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function clearFormulaInlineError() {
+      document.getElementById('formula-error-msg').classList.add('hidden');
+    }
+
+    function renderFormulaDisplay() {
+      const box = document.getElementById('formula-display-box');
+      const usedCount = state.formulaTokens.filter(tk => tk.type === 'card').length;
+      const badge = document.getElementById('cards-used-indicator');
+      badge.textContent = `${usedCount} / 4`;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
+        usedCount === 4
+          ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/60'
+          : 'bg-slate-900 text-amber-300 border-amber-300/40'
+      }`;
+
+      if (!state.formulaTokens.length) {
+        box.innerHTML = `<span class="text-slate-400 text-sm sm:text-base italic">${t('formulaPlaceholder')}</span>`;
+        return;
+      }
+
+      box.innerHTML = state.formulaTokens.map(tk => {
+        if (tk.type === 'card') {
+          return `<span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-xl sm:text-2xl font-black shadow-md">${tk.value}</span>`;
+        }
+        return `<span class="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-300/50 text-sky-100 font-bold text-xl sm:text-2xl">${displaySymbol(tk.value)}</span>`;
+      }).join('');
+    }
+
+    async function handleSubmitFormula() {
+      const room = state.currentRoom;
+      if (!room || room.status !== 'playing' || room.round?.phase !== 'buzzed' || room.round?.buzzedBy !== state.userId) return;
+
+      const cardTokens = state.formulaTokens.filter(tk => tk.type === 'card');
+      if (cardTokens.length !== 4) {
+        showFormulaInlineError(t('errUseAll4'));
+        SoundFX.playWrong();
+        return;
+      }
+
+      const rawTokens = state.formulaTokens.map(tk => tk.value);
+      let evaluated = null;
+      try {
+        evaluated = evaluateFormulaTokens(rawTokens);
+      } catch (err) {
+        if (err.message === 'DIV_ZERO') showFormulaInlineError(t('errDivZero'));
+        else showFormulaInlineError(t('errInvalidSyntax'));
+        SoundFX.playWrong();
+        return;
+      }
+
+      clearFormulaInlineError();
+      const isCorrect = evaluated.is24();
+      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const oldScore = me ? (me.score || 0) : 0;
+      const delta = isCorrect ? 1 : -1;
+      const newScore = Math.max(0, oldScore + delta);
+      const isEliminated = newScore <= 0;
+
+      try {
+        // Update player score
+        await updateDoc(playerDocRef(state.currentRoomId, state.userId), {
+          score: newScore,
+          eliminated: isEliminated
+        });
+
+        // Push synchronized Action Replay payload
+        await triggerReplayState(room, {
+          playerId: state.userId,
+          playerName: me?.name || state.playerName,
+          tokens: rawTokens.map(displaySymbol),
+          expression: rawTokens.map(displaySymbol).join(' '),
+          evaluatedStr: evaluated.toDisplay(),
+          result: isCorrect ? 'correct' : 'wrong',
+          scoreDelta: delta,
+          eliminated: isEliminated,
+          sampleSolution: room.round.solution
+        });
+      } catch (err) {
+        console.error('Submit formula error:', err);
+      }
+    }
+
+    async function triggerReplayState(room, replayPayload) {
+      await updateDoc(roomDocRef(room.id), {
+        status: 'replay',
+        matchTimerRunning: false,
+        'round.phase': 'replay',
+        replay: {
+          ...replayPayload,
+          timestamp: Date.now()
+        },
+        updatedAt: Date.now()
+      });
+    }
+
+    /* =========================================================================
+       14. TIMERS LOOP (Round 60s, Buzz Input 10-40s, Timed Mode Match Timer)
+       ========================================================================= */
+    function getEffectiveMatchTimeSec(room) {
+      if (!room || room.settings?.mode !== 'timed') return 9999;
+      let base = room.matchTimeRemainingSec ?? (room.settings.timeLimitMin * 60);
+      if (room.matchTimerRunning && room.matchTimerStartedAt) {
+        // Use local delta anchored on phase start to avoid cross-device clock skew
+        const elapsed = Math.max(0, (Date.now() - Math.max(room.matchTimerStartedAt, state.localMatchStartMs || 0)) / 1000);
+        // Fallback if joined mid-round
+        const safeElapsed = state.localMatchStartMs ? (Date.now() - state.localMatchStartMs) / 1000 : elapsed;
+        base = Math.max(0, base - safeElapsed);
+      }
+      return base;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    let timeoutActionGuard = null;
+
+    function updateTimersUI() {
+      const room = state.currentRoom;
+      if (!room || (room.status !== 'playing' && room.status !== 'replay') || !room.round) return;
+
+      const s = room.settings;
+      const round = room.round;
+
+      // Update Match Goal / Match Timer box
+      const isTimed = s.mode === 'timed';
+      const goalLabel = isTimed ? t('matchTimeRemaining') : t('targetGoalLabel');
+      const matchLeft = isTimed ? getEffectiveMatchTimeSec(room) : s.targetScore;
+      const goalVal = isTimed ? formatMMSS(matchLeft) : `${s.targetScore} ${t('ptsShort')}`;
+
+      ['arena-goal-label', 'arena-goal-label-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = goalLabel;
+      });
+      ['arena-goal-value', 'arena-goal-value-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = goalVal;
+      });
+
+      const readout = document.getElementById('timer-digital-readout');
+      const modeLbl = document.getElementById('timer-mode-label');
+      const bar = document.getElementById('timer-progress-bar');
+      const dot = document.getElementById('timer-status-dot');
+
+      if (room.status === 'replay') {
+        modeLbl.textContent = t('pausedTimerLabel');
+        readout.textContent = 'PAUSE';
+        bar.style.width = '100%';
+        bar.className = 'timer-bar-fill h-full rounded-full bg-amber-400 text-amber-400';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        return;
+      }
+
+      const elapsedSec = Math.max(0, (Date.now() - state.localPhaseStartMs) / 1000);
+
+      if (round.phase === 'open') {
+        const total = round.roundDurationSec || 60;
+        const left = Math.max(0, total - elapsedSec);
+        const pct = (left / total) * 100;
+
+        modeLbl.textContent = t('roundTimerLabel');
+        readout.textContent = left.toFixed(1);
+        bar.style.width = `${pct}%`;
+
+        if (left <= 10) {
+          bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        } else if (left <= 25) {
+          bar.className = 'timer-bar-fill h-full rounded-full bg-amber-400 text-amber-400';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        } else {
+          bar.className = 'timer-bar-fill h-full rounded-full bg-sky-400 text-sky-400';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse';
+        }
+
+        // Host handles match time-up or 60s round time-up authoritatively
+        if (state.role === 'host') {
+          const guardKey = `open_${round.roundNum}`;
+          if (isTimed && matchLeft <= 0 && timeoutActionGuard !== `match_${round.roundNum}`) {
+            timeoutActionGuard = `match_${round.roundNum}`;
+            const winCheck = checkWinConditions(room, state.roomPlayers);
+            finalizeMatch(winCheck.winners);
+          } else if (left <= 0 && timeoutActionGuard !== guardKey) {
+            timeoutActionGuard = guardKey;
+            triggerReplayState(room, {
+              playerId: null,
+              playerName: null,
+              tokens: [],
+              expression: '',
+              evaluatedStr: '',
+              result: 'round_timeout',
+              scoreDelta: 0,
+              eliminated: false,
+              sampleSolution: round.solution
+            });
+          }
+        }
+      } else if (round.phase === 'buzzed') {
+        const total = s.inputTimeSec || 20;
+        const left = Math.max(0, total - elapsedSec);
+        const pct = (left / total) * 100;
+
+        modeLbl.textContent = `${t('inputTimerLabel')} • ${round.buzzedByName || ''}`;
+        readout.textContent = left.toFixed(1);
+        bar.style.width = `${pct}%`;
+
+        if (left <= 5) {
+          bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        } else {
+          bar.className = 'timer-bar-fill h-full rounded-full bg-emerald-400 text-emerald-400';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        }
+
+        // Buzzing player triggers timeout at 0s; Host backup triggers at +1.5s if player disconnected
+        const isBuzzer = state.role === 'player' && round.buzzedBy === state.userId;
+        const hostBackup = state.role === 'host' && elapsedSec >= total + 1.5;
+        const guardKey = `buzz_${round.roundNum}_${round.buzzedBy}`;
+
+        if ((isBuzzer && left <= 0) || hostBackup) {
+          if (timeoutActionGuard !== guardKey) {
+            timeoutActionGuard = guardKey;
+            handleBuzzInputTimeout(room);
+          }
+        }
+      }
+    }
+
+    async function handleBuzzInputTimeout(room) {
+      const targetId = room.round?.buzzedBy;
+      const targetName = room.round?.buzzedByName || 'Player';
+      if (!targetId) return;
+
+      const targetPlayer = state.roomPlayers.find(p => p.playerId === targetId);
+      const oldScore = targetPlayer ? (targetPlayer.score || 0) : 1;
+      const newScore = Math.max(0, oldScore - 1);
+      const isEliminated = newScore <= 0;
+
+      try {
+        await updateDoc(playerDocRef(room.id, targetId), {
+          score: newScore,
+          eliminated: isEliminated
+        });
+        await triggerReplayState(room, {
+          playerId: targetId,
+          playerName: targetName,
+          tokens: [],
+          expression: '',
+          evaluatedStr: '',
+          result: 'buzz_timeout',
+          scoreDelta: -1,
+          eliminated: isEliminated,
+          sampleSolution: room.round.solution
+        });
+      } catch (err) {
+        console.error('Buzz timeout error:', err);
+      }
+    }
+
+    /* =========================================================================
+       15. SYNCHRONIZED ACTION REPLAY (精彩重播動態打字機 + 印章動畫)
+       ========================================================================= */
+    function hideActionReplay() {
+      state.replayTimers.forEach(clearTimeout);
+      state.replayTimers = [];
+      document.getElementById('overlay-action-replay').classList.add('hidden');
+    }
+
+    function updateActionReplayHostButton(room) {
+      const isHost = state.role === 'host';
+      const btnNext = document.getElementById('btn-replay-host-next');
+      const waitEl = document.getElementById('replay-player-wait');
+      const btnText = document.getElementById('btn-replay-host-next-text');
+
+      btnNext.classList.toggle('hidden', !isHost);
+      waitEl.classList.toggle('hidden', isHost);
+
+      if (isHost) {
+        const winCheck = checkWinConditions(room, state.roomPlayers);
+        btnText.textContent = winCheck.ended ? t('viewFinalResults') : t('nextQuestion');
+      }
+    }
+
+    function showActionReplay(room) {
+      state.replayTimers.forEach(clearTimeout);
+      state.replayTimers = [];
+
+      const rep = room.replay;
+      const cards = room.round?.cards || [];
+      const overlay = document.getElementById('overlay-action-replay');
+      const headline = document.getElementById('replay-player-headline');
+      const cardsRow = document.getElementById('replay-cards-row');
+      const typeBox = document.getElementById('replay-typewriter-box');
+      const evalEl = document.getElementById('replay-eval-result');
+      const stampContainer = document.getElementById('replay-stamp-container');
+      const stampBadge = document.getElementById('replay-stamp-badge');
+      const deltaWrap = document.getElementById('replay-score-delta');
+      const deltaPill = document.getElementById('replay-score-delta-pill');
+      const teachBox = document.getElementById('replay-teaching-box');
+      const teachFormula = document.getElementById('replay-teaching-formula');
+
+      // Reset replay sub-elements
+      typeBox.innerHTML = '';
+      evalEl.textContent = '';
+      evalEl.style.opacity = '0';
+      stampContainer.classList.add('hidden');
+      deltaWrap.classList.add('hidden');
+      teachBox.classList.add('hidden');
+
+      // Headline
+      if (rep.result === 'round_timeout') {
+        headline.textContent = t('replayTitleRoundTimeout');
+      } else if (rep.result === 'buzz_timeout') {
+        headline.textContent = t('replayTitleBuzzTimeout', { name: rep.playerName || '' });
+      } else {
+        headline.textContent = t('replayTitleSubmit', { name: rep.playerName || '' });
+      }
+
+      // Centered 4 Cards
+      cardsRow.innerHTML = cards.map(num => `
+        <div class="rounded-2xl aspect-[3/4] card-front flex items-center justify-center relative">
+          <span class="absolute top-1 left-2 text-[10px] text-amber-300/75">✦</span>
+          <span class="font-fantasy text-3xl sm:text-4xl font-black gold-text">${num}</span>
+          <span class="absolute bottom-1 right-2 text-[10px] text-amber-300/75">✦</span>
+        </div>
+      `).join('');
+
+      updateActionReplayHostButton(room);
+      overlay.classList.remove('hidden');
+
+      // Typewriter Animation for Formula Tokens
+      const tokens = rep.tokens || [];
+      let totalDelay = 350;
+
+      if (tokens.length > 0) {
+        tokens.forEach((tok, idx) => {
+          const isNum = /^\d+$/.test(tok);
+          const timer = setTimeout(() => {
+            SoundFX.playTick();
+            const span = document.createElement('span');
+            span.className = isNum
+              ? 'replay-token px-3 py-1 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-xl sm:text-2xl font-black shadow'
+              : 'replay-token px-2.5 py-1 rounded-xl bg-sky-500/25 border border-sky-300/50 text-sky-100 font-bold text-xl sm:text-2xl';
+            span.textContent = tok;
+            typeBox.appendChild(span);
+          }, totalDelay + idx * 170);
+          state.replayTimers.push(timer);
+        });
+
+        totalDelay += tokens.length * 170 + 220;
+
+        // Show "= result"
+        state.replayTimers.push(setTimeout(() => {
+          evalEl.textContent = `= ${rep.evaluatedStr}`;
+          evalEl.style.opacity = '1';
+        }, totalDelay));
+
+        totalDelay += 420;
+      } else {
+        typeBox.innerHTML = `<span class="text-rose-300/90 font-bold text-base sm:text-lg">${
+          rep.result === 'round_timeout' ? t('noOneBuzzed') : t('noFormulaSubmitted')
+        }</span>`;
+        totalDelay = 520;
+      }
+
+      // Dramatic Stamp Slam!
+      state.replayTimers.push(setTimeout(() => {
+        stampContainer.classList.remove('hidden');
+        // Restart animation
+        stampBadge.classList.remove('replay-stamp', 'stamp-correct', 'stamp-wrong');
+        void stampBadge.offsetWidth;
+
+        if (rep.result === 'correct') {
+          stampBadge.textContent = t('stampCorrect');
+          stampBadge.classList.add('replay-stamp', 'stamp-correct');
+          SoundFX.playCorrect();
+        } else if (rep.result === 'wrong') {
+          stampBadge.textContent = t('stampWrong');
+          stampBadge.classList.add('replay-stamp', 'stamp-wrong');
+          SoundFX.playWrong();
+        } else {
+          stampBadge.textContent = t('stampTimeout');
+          stampBadge.classList.add('replay-stamp', 'stamp-wrong');
+          SoundFX.playStamp();
+        }
+
+        // Score Delta Pill
+        if (rep.playerName && rep.scoreDelta !== 0) {
+          deltaWrap.classList.remove('hidden');
+          if (rep.scoreDelta > 0) {
+            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm sm:text-base font-extrabold bg-emerald-500/25 border border-emerald-300/60 text-emerald-200';
+            deltaPill.textContent = `✨ ${rep.playerName} +1 ${t('ptsShort')}`;
+          } else {
+            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm sm:text-base font-extrabold bg-rose-500/25 border border-rose-300/60 text-rose-200';
+            deltaPill.textContent = rep.eliminated
+              ? `💀 ${rep.playerName} -1 ${t('ptsShort')} • ${t('eliminatedAlert')}`
+              : `💔 ${rep.playerName} -1 ${t('ptsShort')}`;
+          }
+        }
+
+        // Teaching Solution (ALWAYS shown when Wrong / Timeout / Round Timeout!)
+        if (rep.result !== 'correct' && rep.sampleSolution) {
+          teachFormula.textContent = rep.sampleSolution;
+          teachBox.classList.remove('hidden');
+        }
+      }, totalDelay));
+    }
+
+    /* =========================================================================
+       16. FINISHED PODIUM VIEW & REMATCH / LEAVE ROOM
+       ========================================================================= */
+    function renderFinished() {
+      const room = state.currentRoom;
+      if (!room) return;
+
+      const winners = room.winners || [];
+      const showcase = document.getElementById('winner-showcase');
+
+      if (!winners.length) {
+        showcase.innerHTML = `<div class="text-lg font-bold text-rose-300">${t('noWinnerEliminated')}</div>`;
+      } else {
+        showcase.innerHTML = winners.map(w => `
+          <div class="px-7 py-4 rounded-2xl bg-gradient-to-b from-amber-400/25 to-amber-700/20 border-2 border-amber-300 shadow-[0_0_30px_rgba(245,203,105,0.4)]">
+            <div class="text-2xl mb-1">👑</div>
+            <div class="font-fantasy text-2xl sm:text-3xl font-black text-amber-100">${escapeHtml(w.name)}</div>
+            <div class="font-digital text-lg font-bold text-amber-300 mt-1">${t('scorePts', { n: w.score })}</div>
+          </div>
+        `).join('');
+      }
+
+      const listEl = document.getElementById('final-rankings-list');
+      listEl.innerHTML = state.roomPlayers.map((p, idx) => `
+        <div class="player-card-dark ${idx === 0 ? 'player-card-leader' : ''} ${p.playerId === state.userId ? 'player-card-self' : ''} rounded-xl px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-digital text-sm font-black w-6 text-amber-300">#${idx + 1}</span>
+            <span class="font-bold text-sm text-white truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="font-digital text-base font-extrabold text-sky-200 shrink-0">${p.score || 0}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('btn-host-rematch').classList.toggle('hidden', state.role !== 'host');
+    }
+
+    async function hostRematchToLobby() {
+      if (state.role !== 'host' || !state.currentRoomId) return;
+      const baseScore = state.currentRoom?.settings?.baseScore ?? 5;
+      await Promise.all(state.roomPlayers.map(p =>
+        updateDoc(playerDocRef(state.currentRoomId, p.playerId), {
+          ready: false,
+          score: baseScore,
+          eliminated: false
+        })
+      ));
+      await updateDoc(roomDocRef(state.currentRoomId), {
+        status: 'lobby',
+        round: null,
+        replay: null,
+        winners: [],
+        matchTimerRunning: false,
+        updatedAt: Date.now()
+      });
+    }
+
+    async function leaveCurrentRoom(deleteIfHost = true) {
+      const rId = state.currentRoomId;
+      const role = state.role;
+
+      if (unsubCurrentRoom) { unsubCurrentRoom(); unsubCurrentRoom = null; }
+      hideActionReplay();
+      state.revealTimers.forEach(clearTimeout);
+      state.revealTimers = [];
+
+      state.currentRoomId = null;
+      state.currentRoom = null;
+      state.roomPlayers = [];
+      state.lastRoundNum = -1;
+      state.lastPhase = null;
+      state.lastReplayKey = null;
+      state.formulaTokens = [];
+      timeoutActionGuard = null;
+
+      if (rId && state.userId) {
+        try {
+          if (role === 'host' && deleteIfHost) {
+            await deleteDoc(roomDocRef(rId));
+          } else if (role === 'player') {
+            await deleteDoc(playerDocRef(rId, state.userId));
+          }
+        } catch (err) {
+          console.warn('Leave cleanup note:', err);
+        }
+      }
+
+      state.role = null;
+      setView('landing');
+    }
+
+    /* =========================================================================
+       17. STARFIELD AMBIENT CANVAS & UTILITY HELPERS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function initStarfield() {
+      const canvas = document.getElementById('starfield-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(95, Math.floor((canvas.width * canvas.height) / 14000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.7 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.35
+        }));
+      }
+
+      function animate(ts) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          const a = s.alpha * (0.55 + 0.45 * Math.sin(ts * s.speed * 0.1 + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold ? `rgba(246, 228, 181, ${a})` : `rgba(186, 230, 253, ${a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================================
+       18. EVENT BINDINGS & STRICT ANTI-KEYBOARD PROTECTION DURING ANSWERING
+       ========================================================================= */
+    function bindAllEvents() {
+      // Header Controls
+      document.getElementById('btn-sound').onclick = () => SoundFX.toggle();
+      document.getElementById('btn-lang').onclick = () => {
+        currentLang = currentLang === 'zh' ? 'en' : 'zh';
+        applyTranslations();
+        SoundFX.playKeyTap();
+      };
+      document.getElementById('btn-leave-room').onclick = () => leaveCurrentRoom(true);
+
+      // Landing Role Selection
+      document.getElementById('btn-role-host').onclick = () => {
+        state.role = 'host';
+        updateHostDraftUI();
+        updateHostLangButtons();
+        setView('host-setup');
+        SoundFX.playKeyTap();
+      };
+      document.getElementById('btn-role-player').onclick = () => {
+        state.role = 'player';
+        setView('player-browse');
+        renderRoomBrowser();
+        SoundFX.playKeyTap();
+      };
+
+      // Back Buttons
+      document.getElementById('btn-back-from-host').onclick = () => setView('landing');
+      document.getElementById('btn-back-from-player').onclick = () => setView('landing');
+
+      // Host Setup Controls
+      document.querySelectorAll('.lang-choice-btn').forEach(btn => {
+        btn.onclick = () => {
+          currentLang = btn.dataset.setLang;
+          applyTranslations();
+        };
+      });
+
+      document.getElementById('mode-btn-timed').onclick = () => {
+        state.hostDraft.mode = 'timed';
+        updateHostDraftUI();
+      };
+      document.getElementById('mode-btn-target').onclick = () => {
+        state.hostDraft.mode = 'target';
+        updateHostDraftUI();
+      };
+
+      document.getElementById('slider-time-limit').oninput = (e) => {
+        state.hostDraft.timeLimitMin = parseInt(e.target.value, 10);
+        updateHostDraftUI();
+      };
+      document.getElementById('slider-base-score').oninput = (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.hostDraft.baseScore = val;
+        if (state.hostDraft.targetScore <= val) {
+          state.hostDraft.targetScore = Math.min(20, val + 1);
+          document.getElementById('slider-target-score').value = state.hostDraft.targetScore;
+        }
+        updateHostDraftUI();
+      };
+      document.getElementById('slider-target-score').oninput = (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.hostDraft.targetScore = val;
+        if (state.hostDraft.baseScore >= val) {
+          state.hostDraft.baseScore = Math.max(1, val - 1);
+          document.getElementById('slider-base-score').value = state.hostDraft.baseScore;
+        }
+        updateHostDraftUI();
+      };
+      document.getElementById('slider-input-sec').oninput = (e) => {
+        state.hostDraft.inputTimeSec = parseInt(e.target.value, 10);
+        updateHostDraftUI();
+      };
+
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.hostDraft.difficulty = btn.dataset.diff;
+          updateHostDraftUI();
+        };
+      });
+
+      document.getElementById('form-create-room').onsubmit = handleCreateRoom;
+
+      // Room Search
+      document.getElementById('input-search-room').oninput = () => renderRoomBrowser();
+
+      // Lobby Controls
+      document.getElementById('btn-player-ready').onclick = togglePlayerReady;
+      document.getElementById('btn-host-start').onclick = hostStartMatch;
+
+      // Arena Player Controls
+      document.getElementById('btn-buzz-in').onclick = handlePlayerBuzzIn;
+      document.querySelectorAll('[data-op]').forEach(btn => {
+        btn.onclick = () => handleTapOperator(btn.dataset.op);
+      });
+      document.getElementById('btn-key-backspace').onclick = handleKeypadBackspace;
+      document.getElementById('btn-key-clear').onclick = handleKeypadClear;
+      document.getElementById('btn-key-submit').onclick = handleSubmitFormula;
+
+      // Arena Host Controls
+      document.getElementById('btn-host-next-q').onclick = hostNextQuestion;
+      document.getElementById('btn-replay-host-next').onclick = hostNextQuestion;
+      document.getElementById('btn-host-end-match').onclick = async () => {
+        const ok = await showModal({
+          icon: '🏁',
+          title: t('endMatchConfirmTitle'),
+          message: t('endMatchConfirmMsg'),
+          showCancel: true
+        });
+        if (!ok) return;
+        const players = state.roomPlayers;
+        const alive = players.filter(p => !p.eliminated && (p.score || 0) > 0);
+        const pool = alive.length ? alive : players;
+        const maxScore = pool.length ? Math.max(...pool.map(p => p.score || 0)) : 0;
+        const winners = pool.filter(p => (p.score || 0) === maxScore);
+        await finalizeMatch(winners);
+      };
+
+      // Finished Podium Controls
+      document.getElementById('btn-host-rematch').onclick = hostRematchToLobby;
+      document.getElementById('btn-finished-exit').onclick = () => leaveCurrentRoom(true);
+
+      // Strictly block physical keyboard answering during the active arena match!
+      window.addEventListener('keydown', (e) => {
+        if (state.view === 'arena' && state.role === 'player') {
+          if (['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','Enter','Backspace'].includes(e.key)) {
+            e.preventDefault();
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       19. BOOTSTRAP ON WINDOW LOAD
+       ========================================================================= */
+    window.addEventListener('load', () => {
+      initStarfield();
+      bindAllEvents();
+      applyTranslations();
+      updateHostDraftUI();
+      // Pre-build mathematically verified Level 1 & Level 2 24-point pools (~10ms)
+      setTimeout(buildPuzzlePools, 50);
+      initFirebaseAndAuth();
+
+      // Smooth 100ms digital timer loop
+      tickInterval = setInterval(updateTimersUI, 100);
+    });
+  </script>
+</body>
+</html>
