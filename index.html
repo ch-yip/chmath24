@@ -484,6 +484,69 @@
     .op-key-action:active { transform: translateY(4px) scale(0.97); }
 
     /* =========================================================================
+       MID-EXPRESSION BLINKING CURSOR CARET & CLICKABLE SLOTS/TOKENS
+       ========================================================================= */
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; transform: scaleY(1); }
+      50%, 100% { opacity: 0.12; transform: scaleY(0.9); }
+    }
+    .cursor-caret {
+      display: inline-block;
+      width: 4px;
+      height: 2.35rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fff6d1 0%, #00d8ff 55%, #f5cb69 100%);
+      box-shadow:
+        0 0 12px rgba(0, 216, 255, 0.95),
+        0 0 6px rgba(248, 231, 188, 0.95);
+      animation: caretBlink 0.92s ease-in-out infinite;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+    .expr-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 14px;
+      min-height: 46px;
+      padding: 0 3px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .expr-slot:hover {
+      background-color: rgba(0, 216, 255, 0.18);
+    }
+    .expr-token-pill {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .expr-token-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 14px rgba(0, 216, 255, 0.45);
+    }
+    .expr-token-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* Celebratory Victory Confetti */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      pointer-events: none;
+      z-index: 60;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    /* =========================================================================
        DARK ESPORTS PLAYER CARDS & LEADERBOARD
        ========================================================================= */
     .player-card-dark {
@@ -526,34 +589,35 @@
     }
 
     @keyframes stampSlam {
-      0% { transform: scale(3.2) rotate(-22deg); opacity: 0; }
-      65% { transform: scale(0.92) rotate(-7deg); opacity: 1; }
-      82% { transform: scale(1.06) rotate(-9deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+      0% { transform: scale(2.6) rotate(-14deg); opacity: 0; }
+      65% { transform: scale(0.93) rotate(-3deg); opacity: 1; }
+      82% { transform: scale(1.05) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
     }
     .replay-stamp {
-      animation: stampSlam 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      display: inline-block;
+      animation: stampSlam 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .stamp-correct {
-      border: 5px solid #34d399;
+      border: 4px solid #34d399;
       color: #6ee7b7;
-      background: rgba(6, 78, 59, 0.9);
-      box-shadow: 0 0 40px rgba(52, 211, 153, 0.75), inset 0 0 22px rgba(52, 211, 153, 0.35);
-      text-shadow: 0 0 16px rgba(110, 231, 183, 0.85);
+      background: rgba(6, 78, 59, 0.92);
+      box-shadow: 0 0 32px rgba(52, 211, 153, 0.65), inset 0 0 18px rgba(52, 211, 153, 0.32);
+      text-shadow: 0 0 14px rgba(110, 231, 183, 0.8);
     }
     .stamp-wrong {
-      border: 5px solid #fb7185;
+      border: 4px solid #fb7185;
       color: #fda4af;
-      background: rgba(127, 29, 29, 0.9);
-      box-shadow: 0 0 40px rgba(251, 113, 133, 0.75), inset 0 0 22px rgba(251, 113, 133, 0.35);
-      text-shadow: 0 0 16px rgba(253, 164, 175, 0.85);
+      background: rgba(127, 29, 29, 0.92);
+      box-shadow: 0 0 32px rgba(251, 113, 133, 0.65), inset 0 0 18px rgba(251, 113, 133, 0.32);
+      text-shadow: 0 0 14px rgba(253, 164, 175, 0.8);
     }
     .stamp-timeout {
-      border: 5px solid #fbbf24;
+      border: 4px solid #fbbf24;
       color: #fde68a;
-      background: rgba(120, 53, 15, 0.92);
-      box-shadow: 0 0 40px rgba(251, 191, 36, 0.75), inset 0 0 22px rgba(251, 191, 36, 0.35);
-      text-shadow: 0 0 16px rgba(253, 230, 138, 0.85);
+      background: rgba(120, 53, 15, 0.94);
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), inset 0 0 18px rgba(251, 191, 36, 0.32);
+      text-shadow: 0 0 14px rgba(253, 230, 138, 0.8);
     }
 
     @keyframes spinFast {
@@ -1044,9 +1108,15 @@
               <div id="cards-used-indicator" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-amber-300 border border-amber-300/40">0 / 4</div>
             </div>
 
-            <!-- Non-Editable Expression Builder Display -->
-            <div id="formula-display-box" aria-live="polite" class="min-h-[76px] p-3 sm:p-4 rounded-2xl bg-slate-950/92 border-2 border-cyan-400/65 shadow-[inset_0_0_24px_rgba(0,216,255,0.18)] flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span class="text-slate-400 text-sm sm:text-base italic" data-i18n="formulaPlaceholder">點選上方卡牌與下方運算符號...</span>
+            <!-- Subtle Bilingual Cursor Editing Hint -->
+            <div class="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold text-cyan-200/85">
+              <span>👆</span>
+              <span data-i18n="cursorEditHint">點擊算式任意位置移動浮標以插入或修改</span>
+            </div>
+
+            <!-- Non-Editable Interactive Cursor Expression Builder Display (Zero Keyboard) -->
+            <div id="formula-display-box" contenteditable="false" aria-live="polite"
+              class="min-h-[82px] px-3 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-slate-950/92 border-2 border-cyan-400/65 shadow-[inset_0_0_24px_rgba(0,216,255,0.18)] flex flex-wrap items-center justify-center gap-y-1.5 select-none cursor-pointer">
             </div>
 
             <div id="formula-error-msg" class="hidden text-center text-xs sm:text-sm font-bold text-rose-300 bg-rose-950/65 border border-rose-400/45 rounded-xl py-2 px-3"></div>
@@ -1064,18 +1134,26 @@
               <button type="button" data-op=")" class="op-key-3d">)</button>
             </div>
 
-            <!-- Backspace, Clear, Submit -->
+            <!-- Cursor Nudge (◀ ▶), Backspace (⌫), Clear (清空) -->
             <div class="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+              <button type="button" id="btn-cursor-left" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_5px_0_#0f172a] text-sm sm:text-base flex items-center justify-center gap-1">
+                <span class="text-lg leading-none">◀</span><span data-i18n="cursorLeft">左移</span>
+              </button>
+              <button type="button" id="btn-cursor-right" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_5px_0_#0f172a] text-sm sm:text-base flex items-center justify-center gap-1">
+                <span data-i18n="cursorRight">右移</span><span class="text-lg leading-none">▶</span>
+              </button>
               <button type="button" id="btn-key-backspace" class="op-key-action bg-slate-800 hover:bg-slate-700 text-amber-100 border-2 border-slate-500/60 shadow-[0_5px_0_#0f172a] text-sm sm:text-base flex items-center justify-center gap-1">
                 <span>⌫</span><span data-i18n="keyDelete">退格</span>
               </button>
               <button type="button" id="btn-key-clear" class="op-key-action bg-rose-950/90 hover:bg-rose-900 text-rose-200 border-2 border-rose-400/50 shadow-[0_5px_0_#4c0519] text-sm sm:text-base flex items-center justify-center gap-1">
-                <span>C</span><span data-i18n="keyClear">清除</span>
-              </button>
-              <button type="button" id="btn-key-submit" class="col-span-2 op-key-action btn-gold text-base sm:text-xl font-black tracking-wider flex items-center justify-center gap-2">
-                <span>✓</span><span data-i18n="keySubmit">提交答案</span>
+                <span>C</span><span data-i18n="keyClear">清空</span>
               </button>
             </div>
+
+            <!-- Prominent Full-Width Submit CTA -->
+            <button type="button" id="btn-key-submit" class="w-full op-key-action btn-gold py-4 text-lg sm:text-xl font-black tracking-wider flex items-center justify-center gap-2">
+              <span>✓</span><span data-i18n="keySubmit">提交答案</span>
+            </button>
           </div>
         </div>
 
@@ -1148,56 +1226,59 @@
 
   <!-- =========================================================================
        PAGE 6 / SYNCHRONIZED OVERLAY: "精彩重播 (ACTION REPLAY)"
+       Clean Non-Overlapping Vertical Layout (Equation Box 100% Unobstructed!)
        ========================================================================= -->
   <div id="overlay-action-replay" class="hidden fixed inset-0 z-40 bg-[#040714]/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="genshin-panel rounded-3xl w-full max-w-3xl p-5 sm:p-8 relative my-auto border-2 border-amber-300/65 shadow-[0_0_64px_rgba(221,180,96,0.3)]">
-      <div class="text-center mb-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-cyan-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
+    <div class="genshin-panel rounded-3xl w-full max-w-3xl p-5 sm:p-7 relative my-auto border-2 border-amber-300/65 shadow-[0_0_64px_rgba(221,180,96,0.3)] space-y-4">
+
+      <!-- (a) Header Row: Title + Buzzing Player Name Pill -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-3 border-b border-amber-300/20">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-cyan-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
           <span class="animate-pulse text-rose-400">●</span>
           <span data-i18n="actionReplayBanner">精彩重播 • ACTION REPLAY</span>
         </div>
-        <h3 id="replay-player-headline" class="mt-2.5 text-lg sm:text-2xl font-extrabold text-white">--</h3>
+        <div id="replay-player-headline" class="px-4 py-1.5 rounded-full bg-slate-900/95 border border-cyan-300/45 text-sm sm:text-base font-extrabold text-cyan-100 shadow-inner">--</div>
       </div>
 
-      <!-- Spotlight 4 Cards -->
-      <div id="replay-cards-row" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-5"></div>
+      <!-- (b) 4 Large, Clear Number Cards Centered in a Row -->
+      <div id="replay-cards-row" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto"></div>
 
-      <!-- Typewriter Equation Stage -->
-      <div class="relative rounded-2xl bg-slate-950/92 border border-cyan-400/40 p-4 sm:p-6 min-h-[120px] flex flex-col items-center justify-center mb-5 overflow-visible">
-        <div class="text-[11px] uppercase tracking-widest text-cyan-300/80 mb-2 font-bold" data-i18n="submittedFormulaLabel">提交算式</div>
+      <!-- (c) Submitted Equation Box (100% Unobstructed — NO overlay stamps here!) -->
+      <div id="replay-equation-box" class="rounded-2xl bg-slate-950/95 border-2 border-cyan-400/45 p-4 sm:p-5 min-h-[112px] flex flex-col items-center justify-center shadow-[inset_0_0_24px_rgba(0,216,255,0.12)]">
+        <div class="text-[11px] uppercase tracking-widest text-cyan-300/80 mb-2.5 font-bold" data-i18n="submittedFormulaLabel">提交算式</div>
         <div id="replay-typewriter-box" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[48px]"></div>
-        <div id="replay-eval-result" class="mt-2 font-digital text-lg sm:text-xl font-bold text-slate-300 opacity-0 transition-opacity duration-300"></div>
+        <div id="replay-eval-result" class="mt-2.5 font-digital text-lg sm:text-xl font-bold text-amber-200 opacity-0 transition-opacity duration-300"></div>
+      </div>
 
-        <!-- Dramatic Animated Slam Stamp -->
-        <div id="replay-stamp-container" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div id="replay-stamp-badge" class="replay-stamp px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl font-digital text-xl sm:text-3xl font-black tracking-widest uppercase">
+      <!-- (d) Dedicated Stamp & Verdict Row (BELOW Equation Box, Completely Separate) -->
+      <div id="replay-verdict-row" class="hidden min-h-[76px] py-2 px-3 rounded-2xl bg-slate-900/65 border border-slate-700/60 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+        <div id="replay-stamp-container" class="hidden flex items-center justify-center py-1">
+          <div id="replay-stamp-badge" class="replay-stamp px-5 py-2 sm:px-7 sm:py-2.5 rounded-2xl font-digital text-lg sm:text-2xl font-black tracking-widest uppercase">
             ANSWER CORRECT
           </div>
         </div>
+        <div id="replay-score-delta" class="hidden flex items-center justify-center">
+          <span id="replay-score-delta-pill" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-extrabold"></span>
+        </div>
       </div>
 
-      <!-- Score Change Pill -->
-      <div id="replay-score-delta" class="hidden text-center mb-4">
-        <span id="replay-score-delta-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold"></span>
-      </div>
-
-      <!-- Teaching Solution Box (Shown on WRONG or TIME'S UP) -->
-      <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/75 via-slate-900/92 to-amber-950/75 border border-amber-300/60 p-4 text-center mb-5">
+      <!-- (e) Teaching Reference Solution Box (Displayed below Verdict Row on WRONG / TIME UP / ROUND ENDED) -->
+      <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-amber-950/80 border-2 border-amber-300/65 p-4 text-center shadow-[0_0_22px_rgba(245,203,105,0.18)]">
         <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
           <span>💡</span>
-          <span data-i18n="teachingSolutionTitle">參考解法（教學示範）</span>
+          <span data-i18n="teachingSolutionTitle">參考解法 / Reference Solution</span>
         </div>
         <div id="replay-teaching-formula" class="font-digital text-xl sm:text-2xl font-black text-amber-100 tracking-wide">--</div>
       </div>
 
-      <!-- Host Next Question / Player Waiting -->
-      <div class="flex flex-col items-center justify-center gap-2 pt-2">
+      <!-- (f) Footer Control: Host Next Round / Player Waiting Status -->
+      <div class="flex flex-col items-center justify-center gap-2 pt-1">
         <button id="btn-replay-host-next" type="button" class="hidden btn-gold w-full sm:w-auto px-10 py-4 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
           ⏭️ <span id="btn-replay-host-next-text" data-i18n="nextQuestion">下一題</span>
         </button>
         <div id="replay-player-wait" class="hidden text-xs sm:text-sm text-cyan-200/90 flex items-center gap-2 py-2">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
-          <span data-i18n="waitingHostNext">等待主持開啟下一題...</span>
+          <span data-i18n="waitingHostNext">等待主持按下「下一題」...</span>
         </div>
       </div>
     </div>
@@ -1470,12 +1551,15 @@ service cloud.firestore {
         youAreEliminated: "已出局（扣至 0 分）",
         spectatingHint: "你仍可同步觀看比賽與精彩重播。",
         yourTurnPrompt: "搶答成功！點選數字卡牌與下方符號組成 24",
+        cursorEditHint: "點擊算式任意位置移動浮標以插入或修改",
+        cursorLeft: "左移",
+        cursorRight: "右移",
         formulaPlaceholder: "點選上方卡牌與下方運算符號...",
         keyDelete: "退格",
-        keyClear: "清除",
+        keyClear: "清空",
         keySubmit: "提交答案",
         nextQuestion: "下一題",
-        viewFinalResults: "查看最終賽果",
+        viewFinalResults: "查看最終排名",
         endMatch: "結束比賽",
         demoSimBuzz: "模擬玩家搶答",
         scoreboardTitle: "實時積分榜",
@@ -1486,8 +1570,8 @@ service cloud.firestore {
         aliveCount: "存活",
         actionReplayBanner: "精彩重播 • ACTION REPLAY",
         submittedFormulaLabel: "提交算式",
-        teachingSolutionTitle: "參考解法（教學示範）",
-        waitingHostNext: "等待主持開啟下一題...",
+        teachingSolutionTitle: "參考解法 / Reference Solution",
+        waitingHostNext: "等待主持按下「下一題」...",
         matchComplete: "比賽圓滿結束",
         championTitle: "本場冠軍",
         finalStandings: "最終名次排行榜",
@@ -1517,7 +1601,10 @@ service cloud.firestore {
         replayTitleRoundTimeout: "本回合時間到（無人搶答）",
         stampCorrect: "ANSWER CORRECT",
         stampWrong: "WRONG",
-        stampTimeout: "TIME'S UP",
+        stampTimeout: "TIME UP",
+        stampRoundEnded: "ROUND ENDED",
+        scoreDeltaCorrect: "✓ 得分 +1 分！",
+        scoreDeltaWrong: "✕ 扣 1 分",
         noFormulaSubmitted: "未能在限時內提交算式",
         noOneBuzzed: "無人按下搶答",
         hostStatusOpen: "等待玩家搶答中...",
@@ -1544,7 +1631,7 @@ service cloud.firestore {
         roleHostDesc: "Up to 36 players per room",
         createRoomCta: "Create Room",
         rolePlayerTitle: "Player",
-        rolePlayerDesc: "Players can join using iPad, phone, or computer",
+        rolePlayerDesc: "Join via iPad, mobile, or computer",
         joinRoomCta: "Join Room",
         hostSetupTitle: "Create Tournament Room",
         back: "Back",
@@ -1616,11 +1703,14 @@ service cloud.firestore {
         youAreEliminated: "Eliminated (0 pts)",
         spectatingHint: "You can continue watching the live match and Action Replays.",
         yourTurnPrompt: "Buzz Won! Tap cards & operators below to make 24",
+        cursorEditHint: "Tap anywhere in the formula to move cursor & edit",
+        cursorLeft: "Left",
+        cursorRight: "Right",
         formulaPlaceholder: "Tap cards & operators to build 24...",
         keyDelete: "Del",
         keyClear: "Clear",
         keySubmit: "SUBMIT",
-        nextQuestion: "Next Question",
+        nextQuestion: "Next Round",
         viewFinalResults: "Final Results",
         endMatch: "End Match",
         demoSimBuzz: "Simulate Player Buzz",
@@ -1632,8 +1722,8 @@ service cloud.firestore {
         aliveCount: "Alive",
         actionReplayBanner: "ACTION REPLAY • 精彩重播",
         submittedFormulaLabel: "Submitted Formula",
-        teachingSolutionTitle: "Sample Solution",
-        waitingHostNext: "Waiting for Host to open Next Question...",
+        teachingSolutionTitle: "Reference Solution / 參考解法",
+        waitingHostNext: "Waiting for Host to press Next Round...",
         matchComplete: "MATCH COMPLETE",
         championTitle: "CHAMPION",
         finalStandings: "Final Standings",
@@ -1663,12 +1753,15 @@ service cloud.firestore {
         replayTitleRoundTimeout: "Round Time Up (No Buzz)",
         stampCorrect: "ANSWER CORRECT",
         stampWrong: "WRONG",
-        stampTimeout: "TIME'S UP",
+        stampTimeout: "TIME UP",
+        stampRoundEnded: "ROUND ENDED",
+        scoreDeltaCorrect: "✓ +1 Point!",
+        scoreDeltaWrong: "✕ -1 Point",
         noFormulaSubmitted: "No formula submitted in time",
         noOneBuzzed: "Nobody buzzed in",
         hostStatusOpen: "Waiting for a player to buzz in...",
         hostStatusBuzzed: "Timer paused: {name} is answering...",
-        hostStatusReplay: "Action Replay active. Press Next Question to continue.",
+        hostStatusReplay: "Action Replay active. Press Next Round to continue.",
         eliminatedAlert: "0 Points • ELIMINATED!",
         noWinnerEliminated: "All players eliminated — No winner",
         scorePts: "{n} pts",
@@ -2105,7 +2198,8 @@ service cloud.firestore {
       lastReplayKey: null,
       replayTimers: [],
       isBusyAction: false,
-      formulaTokens: []
+      formulaTokens: [],
+      cursorIndex: 0
     };
 
     let unsubRooms = null;
@@ -3032,6 +3126,7 @@ service cloud.firestore {
         setView('finished');
         renderFinished();
         SoundFX.playVictory();
+        launchVictoryConfetti();
         return;
       }
 
@@ -3046,6 +3141,7 @@ service cloud.firestore {
           state.lastRoundNum = round.roundNum;
           state.lastPhase = round.phase;
           state.formulaTokens = [];
+          state.cursorIndex = 0;
           timeoutActionGuard = null;
           state.localPhaseStartMs = Date.now();
           state.localMatchStartMs = Date.now();
@@ -3056,6 +3152,7 @@ service cloud.firestore {
           state.localPhaseStartMs = Date.now();
           if (round.phase === 'buzzed') {
             state.formulaTokens = [];
+            state.cursorIndex = 0;
             SoundFX.playBuzz();
           } else if (round.phase === 'open') {
             state.localMatchStartMs = Date.now();
@@ -3288,7 +3385,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       13. ATOMIC BUZZ-IN TRANSACTION & NO-KEYBOARD TACTILE EQUATION BUILDER
+       13. ATOMIC BUZZ-IN TRANSACTION & CURSOR-ENABLED FORMULA BUILDER
        ========================================================================= */
     async function handlePlayerBuzzIn() {
       if (state.role !== 'player' || !state.currentRoomId || state.isBusyAction) return;
@@ -3329,13 +3426,14 @@ service cloud.firestore {
       }
     }
 
+    // Demo Mode: lets the Host simulate an AI player buzzing & answering right away
     function simulateDemoBotAnswer() {
       if (!state.localDemoMode || !state.currentRoom?.round) return;
       const alive = state.roomPlayers.filter(p => !p.eliminated && p.score > 0);
       if (!alive.length) return;
       const bot = alive[Math.floor(Math.random() * alive.length)];
       const round = state.currentRoom.round;
-      const isCorrect = Math.random() < 0.62;
+      const isCorrect = Math.random() < 0.65;
       const delta = isCorrect ? 1 : -1;
       bot.score = Math.max(0, bot.score + delta);
       bot.eliminated = bot.score <= 0;
@@ -3365,19 +3463,53 @@ service cloud.firestore {
       });
     }
 
+    function clampCursorIndex() {
+      if (state.cursorIndex < 0) state.cursorIndex = 0;
+      if (state.cursorIndex > state.formulaTokens.length) state.cursorIndex = state.formulaTokens.length;
+    }
+
+    function setCursorIndex(pos, withSound = true) {
+      const clamped = Math.max(0, Math.min(state.formulaTokens.length, pos));
+      if (clamped !== state.cursorIndex) {
+        state.cursorIndex = clamped;
+        if (withSound) SoundFX.playKeyTap();
+        renderFormulaDisplay();
+      }
+    }
+
+    function handleCursorLeft() {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
+      if (state.cursorIndex > 0) {
+        state.cursorIndex--;
+        SoundFX.playKeyTap();
+        renderFormulaDisplay();
+      }
+    }
+
+    function handleCursorRight() {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
+      if (state.cursorIndex < state.formulaTokens.length) {
+        state.cursorIndex++;
+        SoundFX.playKeyTap();
+        renderFormulaDisplay();
+      }
+    }
+
     function handleTapCard(cardIdx) {
       const room = state.currentRoom;
       if (!room || room.round?.buzzedBy !== state.clientId) return;
       if (state.formulaTokens.some(tk => tk.type === 'card' && tk.cardIdx === cardIdx)) return;
 
-      const last = state.formulaTokens[state.formulaTokens.length - 1];
-      if (last && (last.type === 'card' || last.value === ')')) {
-        showFormulaInlineError(t('errInvalidSyntax'));
-        return;
-      }
-
       clearFormulaInlineError();
-      state.formulaTokens.push({ type: 'card', value: String(room.round.cards[cardIdx]), cardIdx });
+      clampCursorIndex();
+      state.formulaTokens.splice(state.cursorIndex, 0, {
+        type: 'card',
+        value: String(room.round.cards[cardIdx]),
+        cardIdx
+      });
+      state.cursorIndex++;
       SoundFX.playKeyTap();
       renderCardsGrid();
       renderFormulaDisplay();
@@ -3387,23 +3519,32 @@ service cloud.firestore {
       const room = state.currentRoom;
       if (!room || room.round?.buzzedBy !== state.clientId) return;
       clearFormulaInlineError();
-      state.formulaTokens.push({ type: 'op', value: op });
+      clampCursorIndex();
+      state.formulaTokens.splice(state.cursorIndex, 0, { type: 'op', value: op });
+      state.cursorIndex++;
       SoundFX.playKeyTap();
       renderFormulaDisplay();
     }
 
     function handleKeypadBackspace() {
-      if (!state.formulaTokens.length) return;
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
+      clampCursorIndex();
+      if (state.cursorIndex <= 0) return;
       clearFormulaInlineError();
-      state.formulaTokens.pop();
+      state.formulaTokens.splice(state.cursorIndex - 1, 1);
+      state.cursorIndex--;
       SoundFX.playKeyTap();
       renderCardsGrid();
       renderFormulaDisplay();
     }
 
     function handleKeypadClear() {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
       clearFormulaInlineError();
       state.formulaTokens = [];
+      state.cursorIndex = 0;
       SoundFX.playKeyTap();
       renderCardsGrid();
       renderFormulaDisplay();
@@ -3420,7 +3561,9 @@ service cloud.firestore {
 
     function renderFormulaDisplay() {
       const box = document.getElementById('formula-display-box');
-      const usedCount = state.formulaTokens.filter(tk => tk.type === 'card').length;
+      clampCursorIndex();
+      const tokens = state.formulaTokens;
+      const usedCount = tokens.filter(tk => tk.type === 'card').length;
       const badge = document.getElementById('cards-used-indicator');
       badge.textContent = `${usedCount} / 4`;
       badge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
@@ -3429,17 +3572,80 @@ service cloud.firestore {
           : 'bg-slate-900 text-amber-300 border-amber-300/40'
       }`;
 
-      if (!state.formulaTokens.length) {
-        box.innerHTML = `<span class="text-slate-400 text-sm sm:text-base italic">${t('formulaPlaceholder')}</span>`;
+      if (!tokens.length) {
+        box.innerHTML = `
+          <span class="expr-slot" data-pos="0"><span class="cursor-caret"></span></span>
+          <span class="text-slate-400 text-sm sm:text-base italic ml-1 pointer-events-none">${t('formulaPlaceholder')}</span>
+        `;
         return;
       }
 
-      box.innerHTML = state.formulaTokens.map(tk => {
-        if (tk.type === 'card') {
-          return `<span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-xl sm:text-2xl font-black shadow-md">${tk.value}</span>`;
-        }
-        return `<span class="px-3 py-1.5 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-xl sm:text-2xl">${displaySymbol(tk.value)}</span>`;
-      }).join('');
+      const parts = [];
+      const renderSlot = (pos) =>
+        `<span class="expr-slot" data-pos="${pos}">${state.cursorIndex === pos ? '<span class="cursor-caret"></span>' : ''}</span>`;
+
+      parts.push(renderSlot(0));
+      tokens.forEach((tk, idx) => {
+        const pillCls = tk.type === 'card'
+          ? 'expr-token-pill px-3.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-xl sm:text-2xl font-black shadow-md'
+          : 'expr-token-pill px-3 py-1.5 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-xl sm:text-2xl';
+        const label = tk.type === 'card' ? tk.value : displaySymbol(tk.value);
+        parts.push(`<span class="${pillCls}" data-token-idx="${idx}">${label}</span>`);
+        parts.push(renderSlot(idx + 1));
+      });
+
+      box.innerHTML = parts.join('');
+    }
+
+    function handleFormulaBoxClick(e) {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
+      const box = document.getElementById('formula-display-box');
+
+      // 1. Direct tap on an insertion slot
+      const slotEl = e.target.closest('[data-pos]');
+      if (slotEl && box.contains(slotEl)) {
+        setCursorIndex(parseInt(slotEl.dataset.pos, 10));
+        return;
+      }
+
+      // 2. Direct tap on a token pill -> left half moves cursor before token, right half after token
+      const tokenEl = e.target.closest('[data-token-idx]');
+      if (tokenEl && box.contains(tokenEl)) {
+        const idx = parseInt(tokenEl.dataset.tokenIdx, 10);
+        const rect = tokenEl.getBoundingClientRect();
+        const isLeftHalf = (e.clientX - rect.left) < (rect.width / 2);
+        setCursorIndex(isLeftHalf ? idx : idx + 1);
+        return;
+      }
+
+      // 3. Tap on empty space inside the expression container
+      const tokenEls = Array.from(box.querySelectorAll('[data-token-idx]'));
+      if (!tokenEls.length) {
+        setCursorIndex(0, false);
+        return;
+      }
+      const firstRect = tokenEls[0].getBoundingClientRect();
+      const lastRect = tokenEls[tokenEls.length - 1].getBoundingClientRect();
+
+      if (e.clientY < firstRect.top || (e.clientY <= firstRect.bottom && e.clientX < firstRect.left)) {
+        setCursorIndex(0);
+      } else if (e.clientY > lastRect.bottom || (e.clientY >= lastRect.top && e.clientX > lastRect.right)) {
+        setCursorIndex(state.formulaTokens.length);
+      } else {
+        // Multi-line fallback: pick closest token boundary
+        let bestPos = state.formulaTokens.length;
+        let bestDist = Infinity;
+        tokenEls.forEach((el, idx) => {
+          const r = el.getBoundingClientRect();
+          const dy = Math.abs(e.clientY - (r.top + r.height / 2));
+          const dLeft = Math.hypot(e.clientX - r.left, dy * 1.8);
+          const dRight = Math.hypot(e.clientX - r.right, dy * 1.8);
+          if (dLeft < bestDist) { bestDist = dLeft; bestPos = idx; }
+          if (dRight < bestDist) { bestDist = dRight; bestPos = idx + 1; }
+        });
+        setCursorIndex(bestPos);
+      }
     }
 
     async function handleSubmitFormula() {
@@ -3701,6 +3907,7 @@ service cloud.firestore {
       const cardsRow = document.getElementById('replay-cards-row');
       const typeBox = document.getElementById('replay-typewriter-box');
       const evalEl = document.getElementById('replay-eval-result');
+      const verdictRow = document.getElementById('replay-verdict-row');
       const stampContainer = document.getElementById('replay-stamp-container');
       const stampBadge = document.getElementById('replay-stamp-badge');
       const deltaWrap = document.getElementById('replay-score-delta');
@@ -3711,6 +3918,7 @@ service cloud.firestore {
       typeBox.innerHTML = '';
       evalEl.textContent = '';
       evalEl.style.opacity = '0';
+      verdictRow.classList.add('hidden');
       stampContainer.classList.add('hidden');
       deltaWrap.classList.add('hidden');
       teachBox.classList.add('hidden');
@@ -3730,7 +3938,7 @@ service cloud.firestore {
       overlay.classList.remove('hidden');
 
       const tokens = rep.tokens || [];
-      let totalDelay = 320;
+      let totalDelay = 300;
 
       if (tokens.length > 0) {
         tokens.forEach((tok, idx) => {
@@ -3743,23 +3951,25 @@ service cloud.firestore {
               : 'replay-token px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-xl sm:text-2xl';
             span.textContent = tok;
             typeBox.appendChild(span);
-          }, totalDelay + idx * 160));
+          }, totalDelay + idx * 150));
         });
 
-        totalDelay += tokens.length * 160 + 220;
+        totalDelay += tokens.length * 150 + 200;
         state.replayTimers.push(setTimeout(() => {
           evalEl.textContent = `= ${rep.evaluatedStr}`;
           evalEl.style.opacity = '1';
         }, totalDelay));
-        totalDelay += 380;
+        totalDelay += 340;
       } else {
         typeBox.innerHTML = `<span class="text-rose-300/90 font-bold text-base sm:text-lg">${
           rep.result === 'round_timeout' ? t('noOneBuzzed') : t('noFormulaSubmitted')
         }</span>`;
-        totalDelay = 480;
+        totalDelay = 420;
       }
 
+      // Dedicated Stamp & Verdict Row BELOW the Equation Box (never blocks formula!)
       state.replayTimers.push(setTimeout(() => {
+        verdictRow.classList.remove('hidden');
         stampContainer.classList.remove('hidden');
         stampBadge.classList.remove('replay-stamp', 'stamp-correct', 'stamp-wrong', 'stamp-timeout');
         void stampBadge.offsetWidth;
@@ -3772,6 +3982,10 @@ service cloud.firestore {
           stampBadge.textContent = t('stampWrong');
           stampBadge.classList.add('replay-stamp', 'stamp-wrong');
           SoundFX.playWrong();
+        } else if (rep.result === 'round_timeout') {
+          stampBadge.textContent = t('stampRoundEnded');
+          stampBadge.classList.add('replay-stamp', 'stamp-timeout');
+          SoundFX.playStamp();
         } else {
           stampBadge.textContent = t('stampTimeout');
           stampBadge.classList.add('replay-stamp', 'stamp-timeout');
@@ -3781,17 +3995,17 @@ service cloud.firestore {
         if (rep.playerName && rep.scoreDelta !== 0) {
           deltaWrap.classList.remove('hidden');
           if (rep.scoreDelta > 0) {
-            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm sm:text-base font-extrabold bg-emerald-500/25 border border-emerald-300/60 text-emerald-200';
-            deltaPill.textContent = `✨ ${rep.playerName} +1 ${t('ptsShort')}`;
+            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm sm:text-base font-extrabold bg-emerald-500/25 border border-emerald-300/65 text-emerald-200 shadow-[0_0_16px_rgba(52,211,153,0.3)]';
+            deltaPill.textContent = `${rep.playerName} • ${t('scoreDeltaCorrect')}`;
           } else {
-            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm sm:text-base font-extrabold bg-rose-500/25 border border-rose-300/60 text-rose-200';
+            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm sm:text-base font-extrabold bg-rose-500/25 border border-rose-300/65 text-rose-200 shadow-[0_0_16px_rgba(251,113,133,0.3)]';
             deltaPill.textContent = rep.eliminated
-              ? `💀 ${rep.playerName} -1 ${t('ptsShort')} • ${t('eliminatedAlert')}`
-              : `💔 ${rep.playerName} -1 ${t('ptsShort')}`;
+              ? `💀 ${rep.playerName} • ${t('scoreDeltaWrong')} • ${t('eliminatedAlert')}`
+              : `${rep.playerName} • ${t('scoreDeltaWrong')}`;
           }
         }
 
-        // Teaching Solution shown whenever WRONG or TIME'S UP
+        // Teaching Reference Solution Box displayed cleanly below Verdict Row on WRONG / TIME UP / ROUND ENDED
         if (rep.result !== 'correct' && rep.sampleSolution) {
           teachFormula.textContent = rep.sampleSolution;
           teachBox.classList.remove('hidden');
@@ -3800,8 +4014,25 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       16. FINISHED VICTORY PODIUM, REMATCH & LEAVE ROOM
+       16. FINISHED VICTORY PODIUM, CONFETTI, REMATCH & LEAVE ROOM
        ========================================================================= */
+    function launchVictoryConfetti() {
+      const colors = ['#f8e7bc', '#ddb460', '#00d8ff', '#34d399', '#fb7185', '#a78bfa'];
+      for (let i = 0; i < 64; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = 6 + Math.random() * 8;
+        el.style.width = `${size}px`;
+        el.style.height = `${size * (Math.random() > 0.5 ? 1.5 : 0.75)}px`;
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDuration = `${2.2 + Math.random() * 2.4}s`;
+        el.style.animationDelay = `${Math.random() * 0.7}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+
     function renderFinished() {
       const room = state.currentRoom;
       if (!room) return;
@@ -3873,6 +4104,7 @@ service cloud.firestore {
       state.lastPhase = null;
       state.lastReplayKey = null;
       state.formulaTokens = [];
+      state.cursorIndex = 0;
       state.localDemoMode = false;
       timeoutActionGuard = null;
 
@@ -4037,9 +4269,12 @@ service cloud.firestore {
 
       // Arena Player Controls
       document.getElementById('btn-buzz-in').addEventListener('click', handlePlayerBuzzIn);
+      document.getElementById('formula-display-box').addEventListener('click', handleFormulaBoxClick);
       document.querySelectorAll('[data-op]').forEach(btn => {
         btn.addEventListener('click', () => handleTapOperator(btn.dataset.op));
       });
+      document.getElementById('btn-cursor-left').addEventListener('click', handleCursorLeft);
+      document.getElementById('btn-cursor-right').addEventListener('click', handleCursorRight);
       document.getElementById('btn-key-backspace').addEventListener('click', handleKeypadBackspace);
       document.getElementById('btn-key-clear').addEventListener('click', handleKeypadClear);
       document.getElementById('btn-key-submit').addEventListener('click', handleSubmitFormula);
@@ -4070,7 +4305,7 @@ service cloud.firestore {
       // Strict Physical Keyboard Prevention during Arena Play
       window.addEventListener('keydown', (e) => {
         if (state.view === 'arena' && state.role === 'player') {
-          if (['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','Enter','Backspace','Delete',' '].includes(e.key)) {
+          if (e.key.length === 1 || ['Enter', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Tab', ' '].includes(e.key)) {
             e.preventDefault();
           }
         }
