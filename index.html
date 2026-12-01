@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>彩天合24 • Choi Hung Math 24</title>
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <!-- Google Fonts: Cinzel, Orbitron, Noto Sans/Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
-
   <style>
     /* =========================================================================
        GENSHIN-INSPIRED CELESTIAL ESPORTS DESIGN SYSTEM
@@ -26,12 +23,10 @@
       --emerald-neon: #34d399;
       --crimson-neon: #fb7185;
     }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -47,15 +42,12 @@
       overflow-x: hidden;
       user-select: none;
     }
-
     .font-fantasy {
       font-family: 'Cinzel', 'Noto Serif TC', serif;
     }
-
     .font-digital {
       font-family: 'Orbitron', monospace;
     }
-
     /* Ambient Starfield Canvas */
     #starfield-canvas {
       position: fixed;
@@ -65,7 +57,6 @@
       pointer-events: none;
       z-index: 0;
     }
-
     /* Rotating Celestial Halo */
     .arcane-ring {
       position: fixed;
@@ -96,7 +87,6 @@
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
-
     /* Glassmorphic Celestial Panel */
     .genshin-panel {
       background: linear-gradient(160deg, rgba(21, 33, 72, 0.91) 0%, rgba(9, 15, 36, 0.96) 100%);
@@ -116,7 +106,6 @@
       border-radius: inherit;
       pointer-events: none;
     }
-
     /* Luminous Gold Gradient Typography */
     .gold-text {
       background: linear-gradient(180deg, #fff7dd 0%, #ebd089 54%, #ba8934 100%);
@@ -124,7 +113,6 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 10px rgba(221, 180, 96, 0.36));
     }
-
     /* 3D Gold Primary Button */
     .btn-gold {
       background: linear-gradient(180deg, #fae2a7 0%, #d8a649 52%, #a57722 100%);
@@ -155,7 +143,6 @@
       filter: grayscale(0.6);
       cursor: not-allowed;
     }
-
     /* 3D Cyan/Blue Player Action Button */
     .btn-cyan {
       background: linear-gradient(135deg, #00d8ff 0%, #2563eb 100%);
@@ -187,7 +174,6 @@
       filter: grayscale(0.6);
       cursor: not-allowed;
     }
-
     /* Secondary Dark Celestial Button */
     .btn-celestial {
       background: linear-gradient(180deg, rgba(35, 55, 110, 0.92) 0%, rgba(15, 26, 58, 0.96) 100%);
@@ -204,7 +190,6 @@
     .btn-celestial:active:not(:disabled) {
       transform: scale(0.97);
     }
-
     /* Styled Gold-Rimmed Select Dropdown */
     select.genshin-select {
       width: 100%;
@@ -229,7 +214,6 @@
       background-color: #0b132b;
       color: #f3f6ff;
     }
-
     /* =========================================================================
        GLOWING DIGITAL TIMER DASHBOARD
        ========================================================================= */
@@ -250,7 +234,6 @@
       transition: width 0.15s linear, background-color 0.25s ease;
       box-shadow: 0 0 16px currentColor;
     }
-
     /* =========================================================================
        EXTRA-LARGE 3D SEQUENTIAL REVEAL NUMBER CARDS
        ========================================================================= */
@@ -286,7 +269,6 @@
       transform: scale(0.93);
       cursor: not-allowed;
     }
-
     .card-face {
       position: absolute;
       inset: 0;
@@ -340,7 +322,6 @@
     .compact-card-mode .card-number {
       font-size: clamp(2.1rem, 4.4vw, 3.6rem);
     }
-
     /* =========================================================================
        MASSIVE 3D PULSING BUZZ-IN BUTTON
        ========================================================================= */
@@ -417,7 +398,6 @@
       animation: none;
       cursor: not-allowed;
     }
-
     /* =========================================================================
        3D OVERSIZED TACTILE CARD & OPERATOR KEYPAD (ZERO VIRTUAL KEYBOARD)
        ========================================================================= */
@@ -443,7 +423,6 @@
       transform: translateY(3px);
       cursor: not-allowed;
     }
-
     .op-key-3d {
       min-height: 64px;
       border-radius: 16px;
@@ -476,7 +455,6 @@
       transform: translateY(4px) scale(0.97);
       box-shadow: 0 2px 0 #091026;
     }
-
     .op-key-action {
       min-height: 54px;
       border-radius: 14px;
@@ -485,7 +463,6 @@
       cursor: pointer;
     }
     .op-key-action:active { transform: translateY(4px) scale(0.97); }
-
     /* =========================================================================
        MID-EXPRESSION BLINKING CURSOR CARET & CLICKABLE SLOTS/TOKENS
        ========================================================================= */
@@ -533,7 +510,6 @@
     .expr-token-pill:active {
       transform: scale(0.95);
     }
-
     /* Celebratory Victory Confetti */
     @keyframes confettiFall {
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
@@ -548,7 +524,6 @@
       border-radius: 3px;
       animation: confettiFall linear forwards;
     }
-
     /* =========================================================================
        DARK ESPORTS PLAYER CARDS & LEADERBOARD
        ========================================================================= */
@@ -578,7 +553,6 @@
       filter: grayscale(0.85);
       border-color: rgba(251, 113, 133, 0.4) !important;
     }
-
     /* =========================================================================
        ACTION REPLAY TYPEWRITER & SLAM STAMP ANIMATIONS
        ========================================================================= */
@@ -590,7 +564,6 @@
     .replay-token {
       animation: tokenPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
     @keyframes stampSlam {
       0% { transform: scale(2.6) rotate(-14deg); opacity: 0; }
       65% { transform: scale(0.93) rotate(-3deg); opacity: 1; }
@@ -622,7 +595,6 @@
       box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), inset 0 0 18px rgba(251, 191, 36, 0.32);
       text-shadow: 0 0 14px rgba(253, 230, 138, 0.8);
     }
-
     @keyframes spinFast {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -636,7 +608,6 @@
       animation: spinFast 0.7s linear infinite;
       display: inline-block;
     }
-
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: rgba(10, 16, 36, 0.5); border-radius: 99px; }
     ::-webkit-scrollbar-thumb { background: rgba(221, 180, 96, 0.45); border-radius: 99px; }
@@ -644,11 +615,9 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
   <!-- Ambient Starfield & Subtle Celestial Ring -->
   <canvas id="starfield-canvas"></canvas>
   <div class="arcane-ring"></div>
-
   <!-- =========================================================================
        PERSISTENT TOP HEADER BAR (Title + Connection + Audio + 中文 | EN + Leave)
        ========================================================================= -->
@@ -661,36 +630,30 @@
         </div>
         <h1 class="font-fantasy text-lg sm:text-2xl font-extrabold tracking-wider gold-text truncate" data-i18n="appTitle">彩天合24</h1>
       </div>
-
       <!-- Right: Connection Badge, Audio Toggle, Language Toggle ("中文" | "EN"), Leave Room -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <div id="conn-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-amber-400/25 text-xs text-slate-200">
           <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="conn-text" data-i18n="connected">線上連線</span>
         </div>
-
         <button id="btn-sound" type="button" class="btn-celestial px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center cursor-pointer" title="Toggle Audio">
           <span id="sound-icon">🔊</span>
         </button>
-
         <!-- Independent Bilingual Toggle ("中文" | "EN") -->
         <div class="flex items-center rounded-xl bg-slate-950/90 border border-amber-300/40 p-0.5">
           <button id="btn-lang-zh" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">中文</button>
           <button id="btn-lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">EN</button>
         </div>
-
         <button id="btn-leave-room" type="button" class="hidden px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-950/85 hover:bg-rose-900 text-rose-200 border border-rose-400/45 transition cursor-pointer">
           <span data-i18n="leaveRoom">離開房間</span>
         </button>
       </div>
     </div>
   </header>
-
   <!-- =========================================================================
        MAIN APPLICATION STAGE
        ========================================================================= -->
   <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col">
-
     <!-- -----------------------------------------------------------------------
          PAGE 1: ROLE SELECTION HOME SCREEN (Clean & Minimalist)
          ----------------------------------------------------------------------- -->
@@ -699,7 +662,6 @@
         <h2 class="font-fantasy text-4xl sm:text-6xl font-black gold-text tracking-wide" data-i18n="appTitle">彩天合24</h2>
         <p class="font-fantasy text-sm sm:text-lg text-sky-200/85 tracking-widest mt-1.5">Choi Hung Math 24</p>
       </div>
-
       <!-- Two Sleek Side-by-Side Esports Role Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full max-w-3xl">
         <!-- Host Card -->
@@ -719,7 +681,6 @@
             <span>➔</span>
           </button>
         </div>
-
         <!-- Player Card -->
         <div class="genshin-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-cyan-300 transition-all duration-300">
           <div>
@@ -739,7 +700,6 @@
         </div>
       </div>
     </section>
-
     <!-- -----------------------------------------------------------------------
          PAGE 2: HOST CREATE ROOM SCREEN (iPad Landscape Horizontal Layout)
          ----------------------------------------------------------------------- -->
@@ -752,7 +712,6 @@
           </div>
           <button id="btn-back-from-host" type="button" class="btn-celestial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
-
         <form id="form-create-room" class="space-y-5" novalidate>
           <!-- Compact 2-Column iPad Landscape Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -772,7 +731,6 @@
                     data-i18n-placeholder="roomPasswordPlaceholder" placeholder="留空則公開加入" />
                 </div>
               </div>
-
               <!-- Difficulty Segmented Cards -->
               <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 flex-1 flex flex-col justify-center">
                 <h3 class="text-sm font-bold text-amber-200 mb-2.5" data-i18n="settingDiffTitle">題目難度</h3>
@@ -792,7 +750,6 @@
                 </div>
               </div>
             </div>
-
             <!-- RIGHT COLUMN: Mode Tabs + Styled Dropdowns (No Sliders) + Buzz Input Limit Dropdown -->
             <div class="space-y-4 flex flex-col justify-between">
               <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-3.5">
@@ -805,7 +762,6 @@
                     <span>🏆</span><span data-i18n="modeTarget">目標分數模式</span>
                   </button>
                 </div>
-
                 <!-- Timed Mode Dropdowns (Duration 1-20 min + Starting Score 1-20) -->
                 <div id="panel-timed-settings" class="grid grid-cols-2 gap-3 pt-1">
                   <div>
@@ -823,7 +779,6 @@
                     </div>
                   </div>
                 </div>
-
                 <!-- Target Score Mode Dropdowns (Base 1-20 & Target 1-20) -->
                 <div id="panel-target-settings" class="hidden grid grid-cols-2 gap-3 pt-1">
                   <div>
@@ -842,7 +797,6 @@
                   </div>
                 </div>
               </div>
-
               <!-- Buzz-In Answer Time Limit ("限時輸入": 10-40 seconds) -->
               <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-2.5 flex-1 flex flex-col justify-center">
                 <div>
@@ -856,7 +810,6 @@
               </div>
             </div>
           </div>
-
           <!-- Full-Width Gold Submit CTA -->
           <button type="submit" id="btn-submit-create" class="btn-gold w-full py-4 rounded-2xl text-lg sm:text-xl font-black tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
             <span id="create-btn-spinner" class="hidden spinner"></span>
@@ -865,7 +818,6 @@
         </form>
       </div>
     </section>
-
     <!-- -----------------------------------------------------------------------
          PAGE 3: PLAYER JOIN ROOM SCREEN (2-Column Landscape Layout)
          ----------------------------------------------------------------------- -->
@@ -878,7 +830,6 @@
           </div>
           <button id="btn-back-from-player" type="button" class="btn-celestial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
           <!-- LEFT COLUMN: Player Join Form -->
           <form id="form-join-room" class="md:col-span-5 p-5 rounded-2xl bg-slate-950/60 border border-cyan-400/25 flex flex-col justify-between gap-4" novalidate>
@@ -889,14 +840,12 @@
                   class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-cyan-300/45 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30"
                   data-i18n-placeholder="playerNamePlaceholder" placeholder="輸入你的參賽暱稱" />
               </div>
-
               <div>
                 <label for="input-join-room-name" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="joinRoomNameLabel">房間名稱 *</label>
                 <input id="input-join-room-name" type="text" maxlength="28"
                   class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-amber-300/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
                   data-i18n-placeholder="joinRoomNamePlaceholder" placeholder="輸入房間名稱或點選右側房間" />
               </div>
-
               <div>
                 <label for="input-join-password" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="joinPasswordLabel">房間密碼（選填）</label>
                 <input id="input-join-password" type="password" maxlength="16" autocomplete="off"
@@ -904,13 +853,11 @@
                   data-i18n-placeholder="joinPasswordPlaceholder" placeholder="如有密碼請在此輸入" />
               </div>
             </div>
-
             <button type="submit" id="btn-submit-join" class="btn-cyan w-full py-4 rounded-2xl text-lg font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer mt-2">
               <span id="join-btn-text" data-i18n="joinRoomCta">加入房間</span>
               <span>➔</span>
             </button>
           </form>
-
           <!-- RIGHT COLUMN: Live Waiting Rooms List -->
           <div class="md:col-span-7 p-5 rounded-2xl bg-slate-950/50 border border-amber-300/20 flex flex-col">
             <div class="flex items-center justify-between mb-3">
@@ -920,7 +867,6 @@
               </h3>
               <span id="room-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/30">0</span>
             </div>
-
             <div id="rooms-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[48vh] overflow-y-auto pr-1 flex-1 content-start">
               <!-- Populated dynamically -->
             </div>
@@ -928,7 +874,6 @@
         </div>
       </div>
     </section>
-
     <!-- -----------------------------------------------------------------------
          PAGE 4: WAITING LOBBY (Max 36 Players)
          ----------------------------------------------------------------------- -->
@@ -943,10 +888,8 @@
             </div>
             <h2 id="lobby-room-name" class="font-fantasy text-2xl sm:text-4xl font-extrabold gold-text mt-1.5">--</h2>
           </div>
-
           <div id="lobby-settings-pills" class="flex flex-wrap gap-2 text-xs sm:text-sm"></div>
         </div>
-
         <!-- Ready Counters & Host/Player Controls -->
         <div class="mt-5 pt-5 border-t border-amber-300/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -959,7 +902,6 @@
               <span class="font-digital text-xl font-bold text-emerald-300"><span id="lobby-ready-count">0</span> / <span id="lobby-ready-total">0</span></span>
             </div>
           </div>
-
           <!-- Host Controls -->
           <div id="lobby-host-controls" class="hidden w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2.5">
             <span id="lobby-host-hint" class="text-xs sm:text-sm text-amber-200/90 text-center"></span>
@@ -975,7 +917,6 @@
               🚀 <span data-i18n="startMatch">開始遊戲</span>
             </button>
           </div>
-
           <!-- Player Controls -->
           <div id="lobby-player-controls" class="hidden w-full sm:w-auto">
             <button id="btn-player-ready" type="button" class="btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
@@ -984,7 +925,6 @@
           </div>
         </div>
       </div>
-
       <!-- Player Roster Grid (Supports up to 36 players neatly) -->
       <div class="genshin-panel rounded-3xl p-5">
         <div class="flex items-center justify-between mb-4">
@@ -997,14 +937,12 @@
         <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
       </div>
     </section>
-
     <!-- -----------------------------------------------------------------------
          PAGE 5: LIVE COMPETITION ARENA (iPad Landscape Side-by-Side Layout!)
          Left Sidebar: Live Leaderboard (Always visible without scrolling!)
          Main Stage: Timer Dashboard + Cards + Buzz / Keypad without scrolling!
          ----------------------------------------------------------------------- -->
     <section id="view-arena" class="hidden w-full flex-1 flex flex-col gap-3 sm:gap-4">
-
       <!-- 1. Glowing Digital Dashboard -->
       <div class="timer-dashboard rounded-2xl sm:rounded-3xl p-3 sm:p-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-center">
@@ -1025,7 +963,6 @@
               <span id="arena-goal-value-m" class="font-digital text-base font-extrabold text-amber-300">--</span>
             </div>
           </div>
-
           <!-- Center: Glowing Digital Countdown + Animated Neon Progress Bar -->
           <div class="flex flex-col items-center">
             <div class="flex items-center gap-2 mb-0.5">
@@ -1039,7 +976,6 @@
               <div id="timer-progress-bar" class="timer-bar-fill h-full rounded-full bg-cyan-400 text-cyan-400" style="width: 100%;"></div>
             </div>
           </div>
-
           <!-- Right: Desktop Match Timer / Target Score -->
           <div class="hidden md:flex items-center justify-end gap-3">
             <div class="px-4 py-1.5 rounded-2xl bg-slate-900/85 border border-amber-300/40 text-right min-w-[144px]">
@@ -1049,10 +985,8 @@
           </div>
         </div>
       </div>
-
       <!-- 2. Main Split Arena Grid (Left: Live Leaderboard | Right: Cards + Buzz/Keypad) -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 flex-1 items-start">
-
         <!-- LEFT SIDEBAR (md:col-span-4 lg:col-span-3): Live Esports Leaderboard -->
         <aside class="md:col-span-4 lg:col-span-3 genshin-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex flex-col order-2 md:order-1">
           <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-300/20">
@@ -1062,16 +996,13 @@
             </h3>
             <span id="arena-alive-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-cyan-300 border border-cyan-400/30">0</span>
           </div>
-
           <!-- Compact Legend -->
           <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5 px-1">
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-400 inline-block"></span><span data-i18n="legendLeader">領先者</span></span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-cyan-400 inline-block"></span><span data-i18n="legendSelf">你自己</span></span>
           </div>
-
           <div id="arena-leaderboard-grid" class="grid grid-cols-2 md:grid-cols-1 gap-2 max-h-[58vh] overflow-y-auto pr-0.5"></div>
         </aside>
-
         <!-- MAIN STAGE (md:col-span-8 lg:col-span-9): 4 Number Cards + Controls -->
         <div id="arena-main-stage" class="md:col-span-8 lg:col-span-9 genshin-panel rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between order-1 md:order-2">
           <div>
@@ -1082,11 +1013,9 @@
               </div>
               <div id="arena-phase-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/20 border border-cyan-300/40 text-cyan-200">--</div>
             </div>
-
             <!-- 4 Large Sequential Reveal Cards (Automatically scales compactly during active keypad entry so iPad needs zero scrolling!) -->
             <div id="cards-container" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-2xl mx-auto py-1"></div>
           </div>
-
           <!-- 3A. PLAYER CONTROLS (Hidden from Host!) -->
           <div id="player-arena-controls" class="hidden mt-4 pt-4 border-t border-amber-300/20">
             <!-- Massive Pulsing 3D Buzz-In Button -->
@@ -1103,7 +1032,6 @@
                 答對 +1 分，答錯或超時 -1 分，扣至 0 分判負出局！
               </p>
             </div>
-
             <!-- Another Player Buzzed In -->
             <div id="player-locked-zone" class="hidden text-center py-4">
               <div class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-amber-500/15 border border-amber-300/50 shadow-lg">
@@ -1117,7 +1045,6 @@
                 </div>
               </div>
             </div>
-
             <!-- Eliminated Spectator Notice -->
             <div id="player-eliminated-zone" class="hidden text-center py-4">
               <div class="inline-flex flex-col items-center gap-1 px-6 py-3.5 rounded-2xl bg-rose-950/65 border border-rose-400/45">
@@ -1126,7 +1053,6 @@
                 <span class="text-xs text-rose-200/75" data-i18n="spectatingHint">你仍可同步觀看比賽與精彩重播。</span>
               </div>
             </div>
-
             <!-- Active Answering Player: NO <input> FIELD! Fits cleanly on iPad without scrolling -->
             <div id="player-keypad-zone" class="hidden max-w-2xl mx-auto space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40">
@@ -1139,17 +1065,13 @@
                   <div id="cards-used-indicator" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-amber-300 border border-amber-300/40">0 / 4</div>
                 </div>
               </div>
-
               <!-- Non-Editable Interactive Cursor Expression Builder Display (Zero Keyboard) -->
               <div id="formula-display-box" contenteditable="false" aria-live="polite"
                 class="min-h-[68px] px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-slate-950/92 border-2 border-cyan-400/65 shadow-[inset_0_0_24px_rgba(0,216,255,0.18)] flex flex-wrap items-center justify-center gap-y-1 select-none cursor-pointer">
               </div>
-
               <div id="formula-error-msg" class="hidden text-center text-xs sm:text-sm font-bold text-rose-300 bg-rose-950/65 border border-rose-400/45 rounded-xl py-1.5 px-3"></div>
-
               <!-- Synced Quick 4-Card Tactile Buttons -->
               <div id="keypad-cards-row" class="grid grid-cols-4 gap-2 sm:gap-2.5"></div>
-
               <!-- 6 Massive 3D Pulsing Operator Buttons -->
               <div class="grid grid-cols-6 gap-2 sm:gap-2.5">
                 <button type="button" data-op="+" class="op-key-3d">+</button>
@@ -1159,7 +1081,6 @@
                 <button type="button" data-op="(" class="op-key-3d">(</button>
                 <button type="button" data-op=")" class="op-key-3d">)</button>
               </div>
-
               <!-- Cursor Nudge (◀ ▶), Backspace (⌫), Clear (清空) -->
               <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
                 <button type="button" id="btn-cursor-left" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_4px_0_#0f172a] text-xs sm:text-sm flex items-center justify-center gap-1">
@@ -1175,14 +1096,12 @@
                   <span>C</span><span data-i18n="keyClear">清空</span>
                 </button>
               </div>
-
               <!-- Prominent Full-Width Submit CTA -->
               <button type="button" id="btn-key-submit" class="w-full op-key-action btn-gold py-3 text-base sm:text-lg font-black tracking-wider flex items-center justify-center gap-2">
                 <span>✓</span><span data-i18n="keySubmit">提交答案</span>
               </button>
             </div>
           </div>
-
           <!-- 3B. HOST CONTROLS (NO Buzz Button & NO Math Keypad!) -->
           <div id="host-arena-controls" class="hidden mt-4 pt-4 border-t border-amber-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="text-sm sm:text-base font-bold text-cyan-200 flex items-center gap-2">
@@ -1204,7 +1123,6 @@
         </div>
       </div>
     </section>
-
     <!-- -----------------------------------------------------------------------
          PAGE 7: FINAL VICTORY PODIUM
          ----------------------------------------------------------------------- -->
@@ -1216,12 +1134,10 @@
         </div>
         <h2 class="font-fantasy text-3xl sm:text-5xl font-black gold-text mb-2" data-i18n="championTitle">本場冠軍</h2>
         <div id="winner-showcase" class="my-5 flex flex-wrap justify-center gap-4"></div>
-
         <div class="mt-6 text-left">
           <h3 class="text-sm font-bold text-amber-200 mb-3 text-center" data-i18n="finalStandings">最終名次排行榜</h3>
           <div id="final-rankings-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[38vh] overflow-y-auto pr-1"></div>
         </div>
-
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <button id="btn-host-rematch" type="button" class="hidden btn-gold px-8 py-3.5 rounded-2xl text-base font-black cursor-pointer">
             🔄 <span data-i18n="backToLobbyRematch">返回大廳再戰一局</span>
@@ -1232,16 +1148,13 @@
         </div>
       </div>
     </section>
-
   </main>
-
   <!-- =========================================================================
        PAGE 6 / SYNCHRONIZED OVERLAY: "精彩重播 (ACTION REPLAY)"
        Clean Non-Overlapping Vertical Layout + Large Score Change Display
        ========================================================================= -->
   <div id="overlay-action-replay" class="hidden fixed inset-0 z-40 bg-[#040714]/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="genshin-panel rounded-3xl w-full max-w-3xl p-5 sm:p-7 relative my-auto border-2 border-amber-300/65 shadow-[0_0_64px_rgba(221,180,96,0.3)] space-y-4">
-
       <!-- (a) Header Row: Title + Buzzing Player Name Pill -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-3 border-b border-amber-300/20">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-cyan-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
@@ -1250,17 +1163,14 @@
         </div>
         <div id="replay-player-headline" class="px-4 py-1.5 rounded-full bg-slate-900/95 border border-cyan-300/45 text-sm sm:text-base font-extrabold text-cyan-100 shadow-inner">--</div>
       </div>
-
       <!-- (b) 4 Large, Clear Number Cards Centered in a Row -->
       <div id="replay-cards-row" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto"></div>
-
       <!-- (c) Submitted Equation Box (100% Unobstructed — NO overlay stamps here!) -->
       <div id="replay-equation-box" class="rounded-2xl bg-slate-950/95 border-2 border-cyan-400/45 p-4 sm:p-5 min-h-[108px] flex flex-col items-center justify-center shadow-[inset_0_0_24px_rgba(0,216,255,0.12)]">
         <div class="text-[11px] uppercase tracking-widest text-cyan-300/80 mb-2 font-bold" data-i18n="submittedFormulaLabel">提交算式</div>
         <div id="replay-typewriter-box" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[46px]"></div>
         <div id="replay-eval-result" class="mt-2 font-digital text-lg sm:text-xl font-bold text-amber-200 opacity-0 transition-opacity duration-300"></div>
       </div>
-
       <!-- (d) Dedicated Stamp & Large Score Delta Row (BELOW Equation Box) -->
       <div id="replay-verdict-row" class="hidden py-3 px-4 rounded-2xl bg-slate-900/75 border border-slate-700/70 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
         <div id="replay-stamp-container" class="hidden flex items-center justify-center">
@@ -1272,7 +1182,6 @@
           <span id="replay-score-delta-pill" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-lg sm:text-2xl font-black tracking-wide shadow-lg"></span>
         </div>
       </div>
-
       <!-- (e) Teaching Reference Solution Box (Displayed below Verdict Row on WRONG / TIME UP / ROUND ENDED) -->
       <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-amber-950/80 border-2 border-amber-300/65 p-4 text-center shadow-[0_0_22px_rgba(245,203,105,0.18)]">
         <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
@@ -1281,7 +1190,6 @@
         </div>
         <div id="replay-teaching-formula" class="font-digital text-xl sm:text-2xl font-black text-amber-100 tracking-wide">--</div>
       </div>
-
       <!-- (f) Footer Control: Host Next Round / Player Waiting Status -->
       <div class="flex flex-col items-center justify-center gap-2 pt-1">
         <button id="btn-replay-host-next" type="button" class="hidden btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
@@ -1294,7 +1202,6 @@
       </div>
     </div>
   </div>
-
   <!-- =========================================================================
        FIRESTORE DIAGNOSTIC & ONE-CLICK RULES / DEMO MODAL
        ========================================================================= -->
@@ -1310,9 +1217,7 @@
         </div>
         <button id="btn-diag-close" type="button" class="btn-celestial px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✕</button>
       </div>
-
       <p id="diag-explain" class="text-sm text-slate-200 leading-relaxed">--</p>
-
       <!-- Copyable Firestore Security Rules Box -->
       <div class="rounded-2xl bg-slate-950/95 border border-amber-300/35 p-3.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
@@ -1323,7 +1228,6 @@
         </div>
         <pre id="diag-rules-code" class="text-xs text-cyan-200 font-mono overflow-x-auto leading-relaxed p-2.5 rounded-xl bg-slate-900/90 select-text"></pre>
       </div>
-
       <!-- One-Click Offline Demo Mode CTA -->
       <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
         <button id="btn-diag-demo" type="button" class="btn-cyan w-full sm:flex-1 py-3.5 rounded-2xl text-sm sm:text-base font-black tracking-wide flex items-center justify-center gap-2 cursor-pointer">
@@ -1333,7 +1237,6 @@
       </div>
     </div>
   </div>
-
   <!-- =========================================================================
        CUSTOM CONFIRMATION / NOTICE MODAL (Zero browser alert/confirm)
        ========================================================================= -->
@@ -1348,10 +1251,8 @@
       </div>
     </div>
   </div>
-
   <!-- Floating Toast Notifications -->
   <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[92vw] max-w-md"></div>
-
   <!-- =========================================================================
        APPLICATION MODULE: FIREBASE v13.4.0 + EXACT 24 SOLVER + WEB AUDIO API
        ========================================================================= -->
@@ -1363,7 +1264,6 @@
       getFirestore, doc, getDocs, setDoc, updateDoc, deleteDoc,
       onSnapshot, collection, runTransaction
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
     /* =========================================================================
        1. FIREBASE v13.4.0 CONFIGURATION & NON-BLOCKING PER-TAB CLIENT ID
        ========================================================================= */
@@ -1376,24 +1276,19 @@
       appId: "1:192464281032:web:bb5dc7f3efcdc3095934fd",
       measurementId: "G-WFETTQB26T"
     };
-
     const injectedConfigRaw = (typeof window.__firebase_config !== 'undefined' && window.__firebase_config)
       ? window.__firebase_config
       : (typeof __firebase_config !== 'undefined' && __firebase_config ? __firebase_config : null);
-
     const isSandboxEnv = Boolean(injectedConfigRaw);
     const firebaseConfig = injectedConfigRaw
       ? (typeof injectedConfigRaw === 'string' ? JSON.parse(injectedConfigRaw) : injectedConfigRaw)
       : defaultFirebaseConfig;
-
     const sandboxAppId = (typeof window.__app_id !== 'undefined' && window.__app_id)
       ? window.__app_id
       : (typeof __app_id !== 'undefined' && __app_id ? __app_id : 'default-app-id');
-
     const fbApp = initializeApp(firebaseConfig);
     const auth = getAuth(fbApp);
     const db = getFirestore(fbApp);
-
     // Safely initialize Analytics so sandboxed / file:// environments never crash
     try {
       if (firebaseConfig.measurementId && window.location.protocol !== 'file:') {
@@ -1402,26 +1297,21 @@
     } catch (_) {
       // Ignore analytics init warnings in restricted environments
     }
-
     // Collection Path Strategy:
     // - Standalone (chmath24): top-level `chmath24_rooms`
     // - Sandbox preview: `artifacts/{appId}/public/data/chmath24_rooms`
     const roomsColRef = () => isSandboxEnv
       ? collection(db, 'artifacts', sandboxAppId, 'public', 'data', 'chmath24_rooms')
       : collection(db, 'chmath24_rooms');
-
     const roomDocRef = (roomId) => isSandboxEnv
       ? doc(db, 'artifacts', sandboxAppId, 'public', 'data', 'chmath24_rooms', roomId)
       : doc(db, 'chmath24_rooms', roomId);
-
     const roomPlayersColRef = (roomId) => isSandboxEnv
       ? collection(db, 'artifacts', sandboxAppId, 'public', 'data', 'chmath24_rooms', roomId, 'players')
       : collection(db, 'chmath24_rooms', roomId, 'players');
-
     const roomPlayerDocRef = (roomId, cid) => isSandboxEnv
       ? doc(db, 'artifacts', sandboxAppId, 'public', 'data', 'chmath24_rooms', roomId, 'players', cid)
       : doc(db, 'chmath24_rooms', roomId, 'players', cid);
-
     const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -1430,7 +1320,6 @@ service cloud.firestore {
     }
   }
 }`;
-
     // Stable Per-Tab Client ID stored in sessionStorage (supports Host + Player in separate tabs on same PC!)
     function getOrCreateTabClientId() {
       try {
@@ -1444,14 +1333,12 @@ service cloud.firestore {
         return 'C_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
       }
     }
-
     function withTimeout(promise, ms = 8000, label = 'TIMEOUT') {
       return Promise.race([
         promise,
         new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))
       ]);
     }
-
     // Soft background auth: awaits anonymous sign-in before Firestore requests so request.auth != null succeeds!
     let softAuthDonePromise = Promise.resolve();
     let lastAuthError = null;
@@ -1459,7 +1346,6 @@ service cloud.firestore {
       const initialToken = (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token)
         ? window.__initial_auth_token
         : (typeof __initial_auth_token !== 'undefined' && __initial_auth_token ? __initial_auth_token : null);
-
       softAuthDonePromise = (async () => {
         try {
           if (initialToken) {
@@ -1474,7 +1360,6 @@ service cloud.firestore {
         }
       })();
     }
-
     /* =========================================================================
        2. INDEPENDENT BILINGUAL I18N (ZH / EN)
        ========================================================================= */
@@ -1516,6 +1401,10 @@ service cloud.firestore {
         createAndEnterLobby: "建立房間並進入大廳",
         creatingRoom: "正在建立房間...",
         localDemoCta: "進入離線演示模式 (Offline Demo Mode)",
+        duplicateRoomTitle: "房間名稱已存在",
+        duplicateRoomMsg: "房間名稱「{name}」已存在！\n為避免混亂，請主持另設其他房間名稱。",
+        duplicatePlayerTitle: "玩家名稱已被使用",
+        duplicatePlayerMsg: "你想進入的房間「{room}」內已有玩家使用「{name}」此名稱！\n請另設其他玩家名稱。",
         joinArenaTitle: "加入房間",
         joinArenaSub: "輸入玩家名稱與房間資訊，或點選右側即時開放房間",
         playerNameLabel: "玩家名稱 *",
@@ -1665,6 +1554,10 @@ service cloud.firestore {
         createAndEnterLobby: "Create Room & Enter Lobby",
         creatingRoom: "Creating Room...",
         localDemoCta: "Launch Offline Demo Mode",
+        duplicateRoomTitle: "Room Name Already Exists",
+        duplicateRoomMsg: "The room name \"{name}\" already exists!\nTo avoid confusion, please choose a different room name.",
+        duplicatePlayerTitle: "Player Name Already Taken",
+        duplicatePlayerMsg: "The player name \"{name}\" is already in use inside room \"{room}\"!\nPlease choose a different player name.",
         joinArenaTitle: "Join Room",
         joinArenaSub: "Enter your name and room details, or click an open room on the right",
         playerNameLabel: "Player Name *",
@@ -1778,9 +1671,7 @@ service cloud.firestore {
         rulesCopied: "Copied Firestore Rules!"
       }
     };
-
     let currentLang = 'zh';
-
     function t(key, vars = {}) {
       let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
       for (const [k, v] of Object.entries(vars)) {
@@ -1788,7 +1679,6 @@ service cloud.firestore {
       }
       return str;
     }
-
     function updateLangToggleButtons() {
       const zhBtn = document.getElementById('btn-lang-zh');
       const enBtn = document.getElementById('btn-lang-en');
@@ -1797,7 +1687,6 @@ service cloud.firestore {
       zhBtn.className = `px-2.5 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${currentLang === 'zh' ? activeCls : idleCls}`;
       enBtn.className = `px-2.5 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${currentLang === 'en' ? activeCls : idleCls}`;
     }
-
     function applyTranslations() {
       document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
       updateLangToggleButtons();
@@ -1813,14 +1702,12 @@ service cloud.firestore {
       if (state.view === 'arena' && state.currentRoom) renderArena();
       if (state.view === 'finished' && state.currentRoom) renderFinished();
     }
-
     /* =========================================================================
        3. PURE WEB AUDIO API SYNTHESIZER (Zero External Sound URLs)
        ========================================================================= */
     const SoundFX = (() => {
       let enabled = true;
       let ctx = null;
-
       function getCtx() {
         if (!enabled) return null;
         try {
@@ -1834,7 +1721,6 @@ service cloud.firestore {
           return null;
         }
       }
-
       function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.14, delay = 0) {
         const c = getCtx();
         if (!c) return;
@@ -1851,7 +1737,6 @@ service cloud.firestore {
         osc.start(start);
         osc.stop(start + duration + 0.02);
       }
-
       return {
         toggle() {
           enabled = !enabled;
@@ -1889,7 +1774,6 @@ service cloud.firestore {
         }
       };
     })();
-
     /* =========================================================================
        4. EXACT RATIONAL 24-POINT SOLVER, CANONICAL DEDUPLICATION & EVALUATOR
        ========================================================================= */
@@ -1899,7 +1783,6 @@ service cloud.firestore {
       while (b !== 0) { const r = a % b; a = b; b = r; }
       return a || 1;
     }
-
     class Frac {
       constructor(n, d = 1) {
         if (d === 0) throw new Error('DIV_ZERO');
@@ -1923,25 +1806,20 @@ service cloud.firestore {
         return Number.isInteger(dec) ? String(dec) : `${this.n}/${this.d} (≈${dec.toFixed(2)})`;
       }
     }
-
     function formatNode(node) {
       if (node.op === 'num') return String(node.val.n);
       const prec = (op) => (op === '+' || op === '-') ? 1 : (op === '*' || op === '/') ? 2 : 3;
       const myP = prec(node.op);
       const lp = prec(node.left.op);
       const rp = prec(node.right.op);
-
       let leftStr = formatNode(node.left);
       if (lp < myP) leftStr = `(${leftStr})`;
-
       let rightStr = formatNode(node.right);
       const needRightParen = rp < myP || (rp === myP && (node.op === '-' || node.op === '/'));
       if (needRightParen) rightStr = `(${rightStr})`;
-
       const symMap = { '+': '+', '-': '−', '*': '×', '/': '÷' };
       return `${leftStr} ${symMap[node.op]} ${rightStr}`;
     }
-
     function canonicalKey(node) {
       if (node.op === 'num') return String(node.val.n);
       if (node.op === '+' || node.op === '-') {
@@ -1982,12 +1860,10 @@ service cloud.firestore {
       }
       return '';
     }
-
     function analyzeCombo(nums) {
       const distinctKeys = new Set();
       let sampleSolution = null;
       const initNodes = nums.map(n => ({ op: 'num', val: new Frac(n, 1) }));
-
       function dfs(nodes) {
         if (distinctKeys.size >= 2) return;
         if (nodes.length === 1) {
@@ -2019,7 +1895,6 @@ service cloud.firestore {
             if (divAB) cands.push({ op: '/', val: divAB, left: a, right: b });
             const divBA = b.val.div(a.val);
             if (divBA) cands.push({ op: '/', val: divBA, left: b, right: a });
-
             for (const c of cands) {
               if (distinctKeys.size >= 2) return;
               rest.push(c);
@@ -2029,7 +1904,6 @@ service cloud.firestore {
           }
         }
       }
-
       dfs(initNodes);
       return {
         solvable: distinctKeys.size > 0,
@@ -2037,9 +1911,7 @@ service cloud.firestore {
         solution: sampleSolution
       };
     }
-
     const PUZZLE_POOLS = { level1: [], level2: [], ready: false };
-
     function buildPuzzlePools() {
       if (PUZZLE_POOLS.ready) return;
       for (let a = 1; a <= 10; a++) {
@@ -2058,7 +1930,6 @@ service cloud.firestore {
       }
       PUZZLE_POOLS.ready = true;
     }
-
     function generatePuzzle(difficulty, recentKeys = []) {
       buildPuzzlePools();
       let tag = 'L1';
@@ -2090,12 +1961,10 @@ service cloud.firestore {
         comboKey: pick.nums.join(',')
       };
     }
-
     function evaluateFormulaTokens(tokens) {
       let pos = 0;
       const peek = () => tokens[pos];
       const consume = () => tokens[pos++];
-
       function parseExpr() {
         let left = parseTerm();
         while (peek() === '+' || peek() === '-') {
@@ -2133,31 +2002,26 @@ service cloud.firestore {
         }
         throw new Error('SYNTAX');
       }
-
       if (!tokens.length) throw new Error('SYNTAX');
       const result = parseExpr();
       if (pos !== tokens.length) throw new Error('SYNTAX');
       return result;
     }
-
     function displaySymbol(tok) {
       if (tok === '-') return '−';
       if (tok === '*') return '×';
       if (tok === '/') return '÷';
       return tok;
     }
-
     /* =========================================================================
        5. APPLICATION STATE
        ========================================================================= */
     const state = {
       clientId: getOrCreateTabClientId(),
       localDemoMode: false,
-
       role: null, // 'host' | 'player'
       playerName: '',
       view: 'landing',
-
       hostDraft: {
         mode: 'timed',
         timeLimitMin: 10,
@@ -2167,14 +2031,12 @@ service cloud.firestore {
         inputTimeSec: 20,
         difficulty: 'mixed'
       },
-
       allRooms: [],
       selectedJoinRoomId: null,
       currentRoomId: null,
       currentRoom: null,
       roomPlayers: [],
       recentPuzzleKeys: [],
-
       lastRoundNum: -1,
       lastPhase: null,
       cardsRevealedCount: 0,
@@ -2187,13 +2049,11 @@ service cloud.firestore {
       formulaTokens: [],
       cursorIndex: 0
     };
-
     let unsubRooms = null;
     let unsubCurrentRoom = null;
     let unsubRoomPlayers = null;
     let tickInterval = null;
     let timeoutActionGuard = null;
-
     /* =========================================================================
        6. VIEW NAVIGATION, MODALS & DIAGNOSTIC OVERLAY
        ========================================================================= */
@@ -2206,7 +2066,6 @@ service cloud.firestore {
       });
       document.getElementById('btn-leave-room').classList.toggle('hidden', !['lobby', 'arena', 'finished'].includes(viewName));
     }
-
     function updateConnBadge(status) {
       const dot = document.getElementById('conn-dot');
       const txt = document.getElementById('conn-text');
@@ -2224,7 +2083,6 @@ service cloud.firestore {
         txt.textContent = t('connected');
       }
     }
-
     function showDiagnosticModal(reasonStr) {
       const fullReason = lastAuthError ? `${reasonStr} (Auth: ${lastAuthError})` : reasonStr;
       document.getElementById('diag-title').textContent = t('diagTitle');
@@ -2234,11 +2092,9 @@ service cloud.firestore {
       document.getElementById('diag-modal-backdrop').classList.remove('hidden');
       updateConnBadge('error');
     }
-
     function hideDiagnosticModal() {
       document.getElementById('diag-modal-backdrop').classList.add('hidden');
     }
-
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toast-container');
       const div = document.createElement('div');
@@ -2256,7 +2112,6 @@ service cloud.firestore {
         setTimeout(() => div.remove(), 300);
       }, 2800);
     }
-
     function showModal({ icon = '✦', title, message, showCancel = false }) {
       return new Promise(resolve => {
         const backdrop = document.getElementById('custom-modal-backdrop');
@@ -2267,7 +2122,6 @@ service cloud.firestore {
         const btnConfirm = document.getElementById('modal-btn-confirm');
         btnCancel.classList.toggle('hidden', !showCancel);
         backdrop.classList.remove('hidden');
-
         const cleanup = () => {
           backdrop.classList.add('hidden');
           btnConfirm.onclick = null;
@@ -2277,7 +2131,6 @@ service cloud.firestore {
         btnCancel.onclick = () => { cleanup(); resolve(false); };
       });
     }
-
     /* =========================================================================
        7. FIRESTORE LISTENERS (Awaits Anonymous Auth before attaching)
        ========================================================================= */
@@ -2301,16 +2154,13 @@ service cloud.firestore {
         console.warn('Could not attach rooms listener:', err);
       }
     }
-
     function subscribeToRoom(roomId) {
       unsubscribeFromRoom();
       state.currentRoomId = roomId;
-
       if (state.localDemoMode) {
         handleRoomStateTransition(null, state.currentRoom);
         return;
       }
-
       unsubCurrentRoom = onSnapshot(roomDocRef(roomId), (snap) => {
         if (!snap.exists()) {
           if (state.role === 'player' && state.currentRoomId === roomId) {
@@ -2327,7 +2177,6 @@ service cloud.firestore {
       }, (err) => {
         console.error('Room listener error:', err);
       });
-
       unsubRoomPlayers = onSnapshot(roomPlayersColRef(roomId), (snap) => {
         const list = [];
         let amKicked = false;
@@ -2340,24 +2189,20 @@ service cloud.firestore {
           }
           if (!p.kicked) list.push(p);
         });
-
         if (state.role === 'player' && state.currentRoomId === roomId) {
           if (amKicked || (!foundSelf && state.roomPlayers.some(p => p.playerId === state.clientId))) {
             handleBeingKicked();
             return;
           }
         }
-
         list.sort((a, b) => {
           if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
           return (a.joinedAt || 0) - (b.joinedAt || 0);
         });
         state.roomPlayers = list;
-
         if (state.role === 'host' && state.currentRoom && state.currentRoom.playerCount !== list.length) {
           updateDoc(roomDocRef(roomId), { playerCount: list.length }).catch(() => {});
         }
-
         if (state.view === 'lobby') renderLobby();
         else if (state.view === 'arena') {
           renderLeaderboard();
@@ -2367,14 +2212,12 @@ service cloud.firestore {
         console.error('Players subcollection error:', err);
       });
     }
-
     function unsubscribeFromRoom() {
       if (unsubCurrentRoom) { unsubCurrentRoom(); unsubCurrentRoom = null; }
       if (unsubRoomPlayers) { unsubRoomPlayers(); unsubRoomPlayers = null; }
     }
-
     /* =========================================================================
-       8. HOST SETUP DROPDOWNS & CREATE ROOM (With Offline Demo Mode Fallback)
+       8. HOST SETUP DROPDOWNS & CREATE ROOM (With Duplicate Name Check & Demo Fallback)
        ========================================================================= */
     function populateHostSelectOptions() {
       const d = state.hostDraft;
@@ -2384,56 +2227,45 @@ service cloud.firestore {
       const targetSel = document.getElementById('select-target-score');
       const inputSel = document.getElementById('select-input-sec');
       if (!timeSel || !timedBaseSel || !baseSel || !targetSel || !inputSel) return;
-
       timeSel.innerHTML = Array.from({ length: 20 }, (_, i) => {
         const v = i + 1;
         return `<option value="${v}" ${v === d.timeLimitMin ? 'selected' : ''}>${v} ${t('unitMinutes')}</option>`;
       }).join('');
-
       timedBaseSel.innerHTML = Array.from({ length: 20 }, (_, i) => {
         const v = i + 1;
         return `<option value="${v}" ${v === d.timedBaseScore ? 'selected' : ''}>${v} ${t('unitPoints')}</option>`;
       }).join('');
-
       baseSel.innerHTML = Array.from({ length: 20 }, (_, i) => {
         const v = i + 1;
         return `<option value="${v}" ${v === d.baseScore ? 'selected' : ''}>${v} ${t('unitPoints')}</option>`;
       }).join('');
-
       targetSel.innerHTML = Array.from({ length: 20 }, (_, i) => {
         const v = i + 1;
         return `<option value="${v}" ${v === d.targetScore ? 'selected' : ''}>${v} ${t('unitPoints')}</option>`;
       }).join('');
-
       inputSel.innerHTML = Array.from({ length: 31 }, (_, i) => {
         const v = i + 10;
         return `<option value="${v}" ${v === d.inputTimeSec ? 'selected' : ''}>${v} ${t('unitSeconds')}</option>`;
       }).join('');
     }
-
     function updateHostDraftUI() {
       const d = state.hostDraft;
       const activeCls = 'bg-amber-500/20 border-amber-300 text-amber-100 shadow-[0_0_14px_rgba(245,203,105,0.3)]';
       const idleCls = 'bg-slate-900/75 border-slate-700 text-slate-300 hover:border-slate-500';
-
       document.getElementById('mode-btn-timed').className = `px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
       document.getElementById('mode-btn-target').className = `px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
-
       document.getElementById('panel-timed-settings').classList.toggle('hidden', d.mode !== 'timed');
       document.getElementById('panel-target-settings').classList.toggle('hidden', d.mode !== 'target');
-
       document.getElementById('select-time-limit').value = String(d.timeLimitMin);
       document.getElementById('select-timed-base').value = String(d.timedBaseScore);
       document.getElementById('select-base-score').value = String(d.baseScore);
       document.getElementById('select-target-score').value = String(d.targetScore);
       document.getElementById('select-input-sec').value = String(d.inputTimeSec);
-
       document.querySelectorAll('.diff-btn').forEach(btn => {
         const isSel = btn.dataset.diff === d.difficulty;
         btn.className = `diff-btn p-3 rounded-xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
       });
     }
-
     function buildRoomObjectFromDraft(roomId, roomName, password) {
       const s = state.hostDraft;
       const baseScore = s.mode === 'target' ? s.baseScore : s.timedBaseScore;
@@ -2465,36 +2297,53 @@ service cloud.firestore {
         updatedAt: Date.now()
       };
     }
-
     async function handleCreateRoom(e) {
       e.preventDefault();
       const nameInput = document.getElementById('input-room-name');
       const roomName = nameInput.value.trim();
       const password = document.getElementById('input-room-password').value.trim();
-
       if (!roomName) {
         showToast(t('enterRoomNameFirst'), 'error');
         nameInput.focus();
         return;
       }
-
       const btn = document.getElementById('btn-submit-create');
       const spinner = document.getElementById('create-btn-spinner');
       const btnText = document.getElementById('create-btn-text');
-
       btn.disabled = true;
       spinner.classList.remove('hidden');
       btnText.textContent = t('creatingRoom');
-
       try {
         await softAuthDonePromise;
-
+        // Prevent duplicate active room names (case-insensitive)
+        const normalizedRoomName = roomName.toLowerCase();
+        let roomNameExists = state.allRooms.some(
+          r => r.status !== 'finished' && (r.name || '').trim().toLowerCase() === normalizedRoomName
+        );
+        if (!roomNameExists) {
+          const existingRoomsSnap = await withTimeout(getDocs(roomsColRef()), 7000, 'CHECK_ROOM_NAME_TIMEOUT');
+          existingRoomsSnap.forEach(d => {
+            const data = d.data();
+            if (data.status !== 'finished' && (data.name || '').trim().toLowerCase() === normalizedRoomName) {
+              roomNameExists = true;
+            }
+          });
+        }
+        if (roomNameExists) {
+          SoundFX.playWrong();
+          await showModal({
+            icon: '⚠️',
+            title: t('duplicateRoomTitle'),
+            message: t('duplicateRoomMsg', { name: roomName })
+          });
+          nameInput.focus();
+          nameInput.select();
+          return;
+        }
         buildPuzzlePools();
         const roomId = 'R_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
         const roomData = buildRoomObjectFromDraft(roomId, roomName, password);
-
         await withTimeout(setDoc(roomDocRef(roomId), roomData), 8000, 'FIRESTORE_WRITE_TIMEOUT');
-
         state.localDemoMode = false;
         state.role = 'host';
         state.recentPuzzleKeys = [];
@@ -2515,19 +2364,16 @@ service cloud.firestore {
         btnText.textContent = t('createAndEnterLobby');
       }
     }
-
     function launchLocalDemoMode() {
       hideDiagnosticModal();
       const roomName = document.getElementById('input-room-name').value.trim() || (currentLang === 'zh' ? '演示房間 1' : 'Demo Room 1');
       const password = document.getElementById('input-room-password').value.trim();
       buildPuzzlePools();
-
       state.localDemoMode = true;
       state.role = 'host';
       const roomId = 'DEMO_' + Date.now().toString(36);
       const roomData = buildRoomObjectFromDraft(roomId, roomName, password);
       const baseScore = roomData.settings.baseScore;
-
       state.currentRoomId = roomId;
       state.currentRoom = { id: roomId, ...roomData, playerCount: 3 };
       state.roomPlayers = [
@@ -2541,7 +2387,6 @@ service cloud.firestore {
       renderLobby();
       SoundFX.playBuzz();
     }
-
     function demoAddBotPlayer() {
       if (!state.localDemoMode || state.roomPlayers.length >= 36) return;
       const idx = state.roomPlayers.length + 1;
@@ -2558,24 +2403,20 @@ service cloud.firestore {
       SoundFX.playKeyTap();
       renderLobby();
     }
-
     function demoReadyAllBots() {
       if (!state.localDemoMode) return;
       state.roomPlayers.forEach(p => { p.ready = true; });
       SoundFX.playKeyTap();
       renderLobby();
     }
-
     /* =========================================================================
-       9. PLAYER JOIN PAGE (2-Column: Form + Live Open Rooms List)
+       9. PLAYER JOIN PAGE (2-Column: Form + Live Open Rooms + Duplicate Player Check)
        ========================================================================= */
     function renderRoomBrowser() {
       const container = document.getElementById('rooms-list-container');
       const cutoff = Date.now() - 8 * 60 * 60 * 1000;
       const visibleRooms = state.allRooms.filter(r => (r.createdAt || 0) >= cutoff && r.status === 'lobby');
-
       document.getElementById('room-count-badge').textContent = String(visibleRooms.length);
-
       if (!visibleRooms.length) {
         container.innerHTML = `
           <div class="col-span-full py-12 text-center text-slate-400 border border-dashed border-amber-300/25 rounded-2xl bg-slate-950/40">
@@ -2584,9 +2425,7 @@ service cloud.firestore {
           </div>`;
         return;
       }
-
       const typedName = (document.getElementById('input-join-room-name').value || '').trim().toLowerCase();
-
       container.innerHTML = visibleRooms.map(room => {
         const count = room.playerCount ?? 0;
         const isFull = count >= 36;
@@ -2595,7 +2434,6 @@ service cloud.firestore {
           ? `⏱️ ${room.settings.timeLimitMin}${t('unitMinutes')}`
           : `🏆 ${room.settings?.baseScore}➔${room.settings?.targetScore}${t('unitPoints')}`;
         const diffText = room.settings?.difficulty === 'level1' ? 'Level 1' : room.settings?.difficulty === 'level2' ? 'Level 2' : t('diffMixed');
-
         return `
           <button type="button" data-pick-room="${room.id}" data-pick-name="${escapeAttr(room.name)}"
             class="text-left player-card-dark rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 cursor-pointer transition hover:border-cyan-300/70 ${isSelected ? 'player-card-self' : ''}">
@@ -2622,7 +2460,6 @@ service cloud.firestore {
             </div>
           </button>`;
       }).join('');
-
       container.querySelectorAll('[data-pick-room]').forEach(card => {
         card.addEventListener('click', () => {
           state.selectedJoinRoomId = card.dataset.pickRoom;
@@ -2632,17 +2469,14 @@ service cloud.firestore {
         });
       });
     }
-
     async function handlePlayerJoinSubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('input-player-name');
       const roomNameInput = document.getElementById('input-join-room-name');
       const passInput = document.getElementById('input-join-password');
-
       const playerName = nameInput.value.trim();
       const targetRoomName = roomNameInput.value.trim();
       const enteredPass = passInput.value.trim();
-
       if (!playerName) {
         showToast(t('enterNameFirst'), 'error');
         nameInput.focus();
@@ -2653,13 +2487,10 @@ service cloud.firestore {
         roomNameInput.focus();
         return;
       }
-
       const btn = document.getElementById('btn-submit-join');
       btn.disabled = true;
-
       try {
         await softAuthDonePromise;
-
         let room = state.allRooms.find(r => r.id === state.selectedJoinRoomId && (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase());
         if (!room) {
           room = state.allRooms.find(r => (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase() && r.status !== 'finished');
@@ -2673,7 +2504,6 @@ service cloud.firestore {
             }
           });
         }
-
         if (!room) {
           showToast(t('roomNotFound'), 'error');
           return;
@@ -2687,17 +2517,35 @@ service cloud.firestore {
           passInput.focus();
           return;
         }
-
         const playersSnap = await withTimeout(getDocs(roomPlayersColRef(room.id)), 7000, 'FETCH_PLAYERS_TIMEOUT');
         let activeCount = 0;
+        let duplicatePlayerName = false;
+        const normalizedPlayerName = playerName.toLowerCase();
         playersSnap.forEach(d => {
-          if (!d.data().kicked && d.id !== state.clientId) activeCount++;
+          const pData = d.data();
+          if (!pData.kicked && d.id !== state.clientId) {
+            activeCount++;
+            if ((pData.name || '').trim().toLowerCase() === normalizedPlayerName) {
+              duplicatePlayerName = true;
+            }
+          }
         });
+        // Prevent duplicate player names in the target room
+        if (duplicatePlayerName) {
+          SoundFX.playWrong();
+          await showModal({
+            icon: '⚠️',
+            title: t('duplicatePlayerTitle'),
+            message: t('duplicatePlayerMsg', { room: room.name, name: playerName })
+          });
+          nameInput.focus();
+          nameInput.select();
+          return;
+        }
         if (activeCount >= 36) {
           showToast(t('roomFullMsg'), 'error');
           return;
         }
-
         const baseScore = room.settings?.baseScore ?? 5;
         await withTimeout(setDoc(roomPlayerDocRef(room.id, state.clientId), {
           playerId: state.clientId,
@@ -2708,9 +2556,7 @@ service cloud.firestore {
           kicked: false,
           joinedAt: Date.now()
         }), 7000, 'JOIN_WRITE_TIMEOUT');
-
         updateDoc(roomDocRef(room.id), { playerCount: activeCount + 1 }).catch(() => {});
-
         state.localDemoMode = false;
         state.role = 'player';
         state.playerName = playerName;
@@ -2727,7 +2573,6 @@ service cloud.firestore {
         btn.disabled = false;
       }
     }
-
     /* =========================================================================
        10. LOBBY RENDERING, READY TOGGLE, KICK PLAYER & START MATCH
        ========================================================================= */
@@ -2737,10 +2582,8 @@ service cloud.firestore {
       const s = room.settings;
       const players = state.roomPlayers;
       const isHost = state.role === 'host';
-
       document.getElementById('lobby-room-name').textContent = room.name;
       document.getElementById('lobby-demo-tag').classList.toggle('hidden', !state.localDemoMode);
-
       const lockTag = document.getElementById('lobby-lock-tag');
       lockTag.classList.toggle('hidden', !room.hasPassword);
       if (room.hasPassword) {
@@ -2748,7 +2591,6 @@ service cloud.firestore {
           ? `${t('passwordProtected')}: ${room.password}`
           : t('passwordProtected');
       }
-
       const modePill = s.mode === 'timed'
         ? `⏱️ ${t('modeTimed')} (${s.timeLimitMin} ${t('unitMinutes')} • ${t('baseScoreLabel')} ${s.baseScore})`
         : `🏆 ${t('modeTarget')} (${s.baseScore}➔${s.targetScore} ${t('unitPoints')})`;
@@ -2758,16 +2600,13 @@ service cloud.firestore {
         <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-cyan-300/35 text-cyan-200 font-bold">⚡ ${s.inputTimeSec} ${t('unitSeconds')}</span>
         <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-emerald-300/35 text-emerald-200 font-bold">🎯 ${diffPill}</span>
       `;
-
       const readyCount = players.filter(p => p.ready).length;
       document.getElementById('lobby-player-count').textContent = String(players.length);
       document.getElementById('lobby-ready-count').textContent = String(readyCount);
       document.getElementById('lobby-ready-total').textContent = String(players.length);
-
       document.getElementById('lobby-host-controls').classList.toggle('hidden', !isHost);
       document.getElementById('lobby-demo-actions').classList.toggle('hidden', !(isHost && state.localDemoMode));
       document.getElementById('lobby-player-controls').classList.toggle('hidden', isHost);
-
       if (isHost) {
         const canStart = players.length >= 1 && readyCount === players.length;
         const startBtn = document.getElementById('btn-host-start');
@@ -2785,13 +2624,11 @@ service cloud.firestore {
           ? 'w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-200 shadow-[0_5px_0_#065f46] transition'
           : 'btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer';
       }
-
       const grid = document.getElementById('lobby-players-grid');
       if (!players.length) {
         grid.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-sm">${t('needPlayersHint')}</div>`;
         return;
       }
-
       grid.innerHTML = players.map(p => {
         const isSelf = p.playerId === state.clientId;
         return `
@@ -2815,14 +2652,12 @@ service cloud.firestore {
             </div>
           </div>`;
       }).join('');
-
       if (isHost) {
         grid.querySelectorAll('[data-kick-id]').forEach(btn => {
           btn.addEventListener('click', () => hostKickPlayer(btn.dataset.kickId, btn.dataset.kickName));
         });
       }
     }
-
     async function togglePlayerReady() {
       if (state.role !== 'player' || !state.currentRoomId) return;
       const me = state.roomPlayers.find(p => p.playerId === state.clientId);
@@ -2834,7 +2669,6 @@ service cloud.firestore {
         console.error('Ready toggle error:', err);
       }
     }
-
     async function hostKickPlayer(targetUid, targetName) {
       if (state.role !== 'host' || !state.currentRoomId) return;
       const ok = await showModal({
@@ -2844,14 +2678,12 @@ service cloud.firestore {
         showCancel: true
       });
       if (!ok) return;
-
       if (state.localDemoMode) {
         state.roomPlayers = state.roomPlayers.filter(p => p.playerId !== targetUid);
         if (state.view === 'lobby') renderLobby();
         else if (state.view === 'arena') renderLeaderboard();
         return;
       }
-
       try {
         await updateDoc(roomPlayerDocRef(state.currentRoomId, targetUid), { kicked: true });
         if (state.currentRoom?.round?.phase === 'buzzed' && state.currentRoom.round.buzzedBy === targetUid) {
@@ -2868,12 +2700,10 @@ service cloud.firestore {
         console.error('Kick error:', err);
       }
     }
-
     async function handleBeingKicked() {
       await leaveCurrentRoom(false);
       await showModal({ icon: '🚫', title: t('kickedNoticeTitle'), message: t('kickedNoticeMsg') });
     }
-
     /* =========================================================================
        11. MATCH START, NEXT QUESTION, WIN CONDITIONS & ROOM TRANSITIONS
        ========================================================================= */
@@ -2881,7 +2711,6 @@ service cloud.firestore {
       const s = room.settings;
       const active = players.filter(p => !p.kicked);
       const alive = active.filter(p => !p.eliminated && (p.score || 0) > 0);
-
       if (s.mode === 'target') {
         const reached = alive.filter(p => (p.score || 0) >= s.targetScore);
         if (reached.length > 0) {
@@ -2889,7 +2718,6 @@ service cloud.firestore {
           return { ended: true, winners: reached.filter(p => (p.score || 0) === max) };
         }
       }
-
       if (s.mode === 'timed') {
         const left = getEffectiveMatchTimeSec(room);
         if (left <= 0) {
@@ -2898,27 +2726,22 @@ service cloud.firestore {
           return { ended: true, winners: pool.filter(p => (p.score || 0) === max) };
         }
       }
-
       if (alive.length === 0 && active.length > 0) {
         return { ended: true, winners: [] };
       }
       if ((room.initialPlayerCount || active.length) > 1 && alive.length === 1) {
         return { ended: true, winners: alive };
       }
-
       return { ended: false, winners: [] };
     }
-
     async function hostStartMatch() {
       if (state.role !== 'host' || !state.currentRoom) return;
       const players = state.roomPlayers;
       if (!players.length || !players.every(p => p.ready)) return;
-
       const s = state.currentRoom.settings;
       const puzzle = generatePuzzle(s.difficulty, state.recentPuzzleKeys);
       state.recentPuzzleKeys.push(puzzle.comboKey);
       if (state.recentPuzzleKeys.length > 15) state.recentPuzzleKeys.shift();
-
       const now = Date.now();
       const roundObj = {
         roundNum: 1,
@@ -2932,7 +2755,6 @@ service cloud.firestore {
         buzzedByName: null,
         buzzedAt: null
       };
-
       if (state.localDemoMode) {
         state.roomPlayers.forEach(p => { p.score = s.baseScore; p.eliminated = false; });
         const prev = state.currentRoom;
@@ -2951,7 +2773,6 @@ service cloud.firestore {
         handleRoomStateTransition(prev, state.currentRoom);
         return;
       }
-
       try {
         await Promise.all(players.map(p =>
           updateDoc(roomPlayerDocRef(state.currentRoomId, p.playerId), {
@@ -2959,7 +2780,6 @@ service cloud.firestore {
             eliminated: false
           })
         ));
-
         await updateDoc(roomDocRef(state.currentRoomId), {
           status: 'playing',
           initialPlayerCount: players.length,
@@ -2976,28 +2796,23 @@ service cloud.firestore {
         showToast('Failed to start match', 'error');
       }
     }
-
     async function hostNextQuestion() {
       if (state.role !== 'host' || !state.currentRoom) return;
       const room = state.currentRoom;
-
       const winCheck = checkWinConditions(room, state.roomPlayers);
       if (winCheck.ended) {
         await finalizeMatch(winCheck.winners);
         return;
       }
-
       const s = room.settings;
       const nextRoundNum = (room.round?.roundNum || 0) + 1;
       const puzzle = generatePuzzle(s.difficulty, state.recentPuzzleKeys);
       state.recentPuzzleKeys.push(puzzle.comboKey);
       if (state.recentPuzzleKeys.length > 15) state.recentPuzzleKeys.shift();
-
       let remMatch = room.matchTimeRemainingSec ?? (s.timeLimitMin * 60);
       if (room.matchTimerRunning && room.matchTimerStartedAt) {
         remMatch = Math.max(0, remMatch - (Date.now() - state.localMatchStartMs) / 1000);
       }
-
       const now = Date.now();
       const roundObj = {
         roundNum: nextRoundNum,
@@ -3011,7 +2826,6 @@ service cloud.firestore {
         buzzedByName: null,
         buzzedAt: null
       };
-
       if (state.localDemoMode) {
         const prev = state.currentRoom;
         state.currentRoom = {
@@ -3027,7 +2841,6 @@ service cloud.firestore {
         handleRoomStateTransition(prev, state.currentRoom);
         return;
       }
-
       try {
         await updateDoc(roomDocRef(state.currentRoomId), {
           status: 'playing',
@@ -3042,11 +2855,9 @@ service cloud.firestore {
         console.error('Next question error:', err);
       }
     }
-
     async function finalizeMatch(winners) {
       if (state.role !== 'host' || !state.currentRoom) return;
       const winList = (winners || []).map(w => ({ playerId: w.playerId, name: w.name, score: w.score || 0 }));
-
       if (state.localDemoMode) {
         const prev = state.currentRoom;
         state.currentRoom = {
@@ -3060,7 +2871,6 @@ service cloud.firestore {
         handleRoomStateTransition(prev, state.currentRoom);
         return;
       }
-
       try {
         await updateDoc(roomDocRef(state.currentRoomId), {
           status: 'finished',
@@ -3073,10 +2883,8 @@ service cloud.firestore {
         console.error('Finalize match error:', err);
       }
     }
-
     function handleRoomStateTransition(prevRoom, room) {
       if (!room) return;
-
       if (room.status === 'lobby') {
         hideActionReplay();
         state.lastRoundNum = -1;
@@ -3086,7 +2894,6 @@ service cloud.firestore {
         renderLobby();
         return;
       }
-
       if (room.status === 'finished') {
         hideActionReplay();
         setView('finished');
@@ -3095,14 +2902,11 @@ service cloud.firestore {
         SoundFX.playVictory();
         return;
       }
-
       if (state.view !== 'arena') setView('arena');
-
       const round = room.round;
       if (round) {
         const isNewRound = round.roundNum !== state.lastRoundNum;
         const phaseChanged = round.phase !== state.lastPhase;
-
         if (isNewRound) {
           state.lastRoundNum = round.roundNum;
           state.lastPhase = round.phase;
@@ -3125,9 +2929,7 @@ service cloud.firestore {
           }
         }
       }
-
       renderArena();
-
       if (room.status === 'replay' && room.replay) {
         const repKey = `${round?.roundNum}_${room.replay.timestamp}`;
         if (state.lastReplayKey !== repKey) {
@@ -3140,7 +2942,6 @@ service cloud.firestore {
         hideActionReplay();
       }
     }
-
     /* =========================================================================
        12. DYNAMIC 4-CARD REVEAL & ARENA RENDERING (iPad No-Scroll Responsive)
        ========================================================================= */
@@ -3149,7 +2950,6 @@ service cloud.firestore {
       state.revealTimers = [];
       state.cardsRevealedCount = 0;
       renderCardsGrid();
-
       cards.forEach((_, idx) => {
         const timer = setTimeout(() => {
           state.cardsRevealedCount = idx + 1;
@@ -3163,15 +2963,12 @@ service cloud.firestore {
         state.revealTimers.push(timer);
       });
     }
-
     function renderArena() {
       const room = state.currentRoom;
       if (!room || !room.round) return;
       const round = room.round;
-
       document.getElementById('arena-round-num').textContent = round.roundNum;
       document.getElementById('arena-room-title').textContent = room.name;
-
       const diffEl = document.getElementById('arena-diff-pill');
       diffEl.textContent = round.difficultyTag === 'L2' ? 'Level 2' : 'Level 1';
       diffEl.className = `px-2 py-0.5 rounded-md text-xs font-bold border ${
@@ -3179,19 +2976,15 @@ service cloud.firestore {
           ? 'bg-rose-500/20 border-rose-300/40 text-rose-200'
           : 'bg-emerald-500/20 border-emerald-300/40 text-emerald-200'
       }`;
-
       const phaseBadge = document.getElementById('arena-phase-badge');
       if (room.status === 'replay') phaseBadge.textContent = t('phaseReplay');
       else if (round.phase === 'buzzed') phaseBadge.textContent = `⚡ ${round.buzzedByName}`;
       else phaseBadge.textContent = t('phaseOpen');
-
       renderCardsGrid();
       renderLeaderboard();
-
       const isHost = state.role === 'host';
       document.getElementById('host-arena-controls').classList.toggle('hidden', !isHost);
       document.getElementById('player-arena-controls').classList.toggle('hidden', isHost);
-
       if (isHost) {
         document.getElementById('btn-host-demo-sim').classList.toggle('hidden', !(state.localDemoMode && room.status === 'playing' && round.phase === 'open'));
         const statusTxt = document.getElementById('host-live-status-text');
@@ -3201,10 +2994,8 @@ service cloud.firestore {
       } else {
         renderPlayerControlZones(room);
       }
-
       updateTimersUI();
     }
-
     function renderCardsGrid() {
       const room = state.currentRoom;
       if (!room || !room.round) return;
@@ -3213,15 +3004,12 @@ service cloud.firestore {
         && room.status === 'playing'
         && room.round.phase === 'buzzed'
         && room.round.buzzedBy === state.clientId;
-
       const usedIndices = new Set(state.formulaTokens.filter(tk => tk.type === 'card').map(tk => tk.cardIdx));
       const container = document.getElementById('cards-container');
-
       // Compact cards automatically when player is actively typing on the keypad so iPad needs ZERO scrolling!
       container.className = isMyTurn
         ? 'grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto compact-card-mode'
         : 'grid grid-cols-4 gap-2.5 sm:gap-4 max-w-2xl mx-auto py-1';
-
       container.innerHTML = cards.map((num, idx) => {
         const isRevealed = idx < state.cardsRevealedCount;
         const isUsed = isMyTurn && usedIndices.has(idx);
@@ -3245,12 +3033,10 @@ service cloud.firestore {
             </div>
           </div>`;
       }).join('');
-
       if (isMyTurn) {
         container.querySelectorAll('[data-card-idx]').forEach(el => {
           el.addEventListener('click', () => handleTapCard(parseInt(el.dataset.cardIdx, 10)));
         });
-
         const quickRow = document.getElementById('keypad-cards-row');
         quickRow.innerHTML = cards.map((num, idx) => {
           const used = usedIndices.has(idx);
@@ -3261,26 +3047,21 @@ service cloud.firestore {
         });
       }
     }
-
     function renderPlayerControlZones(room) {
       const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       const isEliminated = me?.eliminated || (me && (me.score || 0) <= 0);
-
       const buzzZone = document.getElementById('player-buzz-zone');
       const lockedZone = document.getElementById('player-locked-zone');
       const elimZone = document.getElementById('player-eliminated-zone');
       const keypadZone = document.getElementById('player-keypad-zone');
-
       buzzZone.classList.add('hidden');
       lockedZone.classList.add('hidden');
       elimZone.classList.add('hidden');
       keypadZone.classList.add('hidden');
-
       if (isEliminated) {
         elimZone.classList.remove('hidden');
         return;
       }
-
       const round = room.round;
       if (room.status === 'playing' && round.phase === 'open') {
         buzzZone.classList.remove('hidden');
@@ -3295,26 +3076,21 @@ service cloud.firestore {
         }
       }
     }
-
     function renderLeaderboard() {
       const grid = document.getElementById('arena-leaderboard-grid');
       const players = state.roomPlayers;
       const isHost = state.role === 'host';
       const aliveCount = players.filter(p => !p.eliminated && (p.score || 0) > 0).length;
-
       document.getElementById('arena-alive-badge').textContent = `${t('aliveCount')}: ${aliveCount}/${players.length}`;
       if (!players.length) { grid.innerHTML = ''; return; }
-
       const maxScore = Math.max(...players.map(p => p.score || 0));
       const buzzedBy = state.currentRoom?.round?.phase === 'buzzed' ? state.currentRoom.round.buzzedBy : null;
-
       grid.innerHTML = players.map(p => {
         const score = p.score || 0;
         const isElim = p.eliminated || score <= 0;
         const isLeader = !isElim && score === maxScore && maxScore > 0;
         const isSelf = p.playerId === state.clientId;
         const isBuzzing = buzzedBy === p.playerId;
-
         return `
           <div class="player-card-dark rounded-xl p-2.5 flex items-center justify-between gap-2
             ${isLeader ? 'player-card-leader' : ''}
@@ -3344,14 +3120,12 @@ service cloud.firestore {
             <div class="font-digital text-xl sm:text-2xl font-black shrink-0 ${isLeader ? 'text-amber-300' : isElim ? 'text-rose-400' : 'text-cyan-200'}">${score}</div>
           </div>`;
       }).join('');
-
       if (isHost) {
         grid.querySelectorAll('[data-arena-kick]').forEach(btn => {
           btn.addEventListener('click', () => hostKickPlayer(btn.dataset.arenaKick, btn.dataset.arenaKickName));
         });
       }
     }
-
     /* =========================================================================
        13. ATOMIC BUZZ-IN TRANSACTION & MID-EXPRESSION CURSOR FORMULA BUILDER
        ========================================================================= */
@@ -3359,10 +3133,8 @@ service cloud.firestore {
       if (state.role !== 'player' || !state.currentRoomId || state.isBusyAction) return;
       const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       if (!me || me.eliminated || (me.score || 0) <= 0) return;
-
       state.isBusyAction = true;
       document.getElementById('btn-buzz-in').disabled = true;
-
       try {
         await runTransaction(db, async (tx) => {
           const ref = roomDocRef(state.currentRoomId);
@@ -3370,12 +3142,10 @@ service cloud.firestore {
           if (!snap.exists()) return;
           const room = snap.data();
           if (room.status !== 'playing' || !room.round || room.round.phase !== 'open' || room.round.buzzedBy) return;
-
           let remMatch = room.matchTimeRemainingSec ?? (room.settings.timeLimitMin * 60);
           if (room.matchTimerRunning && room.matchTimerStartedAt) {
             remMatch = Math.max(0, remMatch - (Date.now() - room.matchTimerStartedAt) / 1000);
           }
-
           tx.update(ref, {
             matchTimeRemainingSec: remMatch,
             matchTimerRunning: false,
@@ -3393,7 +3163,6 @@ service cloud.firestore {
         state.isBusyAction = false;
       }
     }
-
     function simulateDemoBotAnswer() {
       if (!state.localDemoMode || !state.currentRoom?.round) return;
       const alive = state.roomPlayers.filter(p => !p.eliminated && p.score > 0);
@@ -3404,7 +3173,6 @@ service cloud.firestore {
       const delta = isCorrect ? 1 : -1;
       bot.score = Math.max(0, bot.score + delta);
       bot.eliminated = bot.score <= 0;
-
       let tokens;
       let evalStr;
       if (isCorrect) {
@@ -3416,7 +3184,6 @@ service cloud.firestore {
         tokens = [String(c[0]), '+', String(c[1]), '+', String(c[2]), '+', String(c[3])];
         evalStr = String(c[0] + c[1] + c[2] + c[3]);
       }
-
       triggerReplayState(state.currentRoom, {
         playerId: bot.playerId,
         playerName: bot.name,
@@ -3429,17 +3196,14 @@ service cloud.firestore {
         sampleSolution: round.solution
       });
     }
-
     function clampCursorIndex() {
       state.cursorIndex = Math.max(0, Math.min(state.cursorIndex, state.formulaTokens.length));
     }
-
     function setCursorIndex(idx) {
       state.cursorIndex = Math.max(0, Math.min(idx, state.formulaTokens.length));
       SoundFX.playKeyTap();
       renderFormulaDisplay();
     }
-
     function handleCursorMove(delta) {
       const room = state.currentRoom;
       if (!room || room.round?.buzzedBy !== state.clientId) return;
@@ -3451,23 +3215,19 @@ service cloud.firestore {
         renderFormulaDisplay();
       }
     }
-
     function handleTapCard(cardIdx) {
       const room = state.currentRoom;
       if (!room || room.round?.buzzedBy !== state.clientId) return;
       if (state.formulaTokens.some(tk => tk.type === 'card' && tk.cardIdx === cardIdx)) return;
-
       clampCursorIndex();
       const prevTok = state.formulaTokens[state.cursorIndex - 1];
       const nextTok = state.formulaTokens[state.cursorIndex];
-
       // Prevent adjacent numbers without an operator or invalid ')' before a number
       if ((prevTok && (prevTok.type === 'card' || prevTok.value === ')')) ||
           (nextTok && (nextTok.type === 'card' || nextTok.value === '('))) {
         showFormulaInlineError(t('errInvalidSyntax'));
         return;
       }
-
       clearFormulaInlineError();
       state.formulaTokens.splice(state.cursorIndex, 0, {
         type: 'card',
@@ -3479,7 +3239,6 @@ service cloud.firestore {
       renderCardsGrid();
       renderFormulaDisplay();
     }
-
     function handleTapOperator(op) {
       const room = state.currentRoom;
       if (!room || room.round?.buzzedBy !== state.clientId) return;
@@ -3490,7 +3249,6 @@ service cloud.firestore {
       SoundFX.playKeyTap();
       renderFormulaDisplay();
     }
-
     function handleKeypadBackspace() {
       if (!state.formulaTokens.length) return;
       clampCursorIndex();
@@ -3502,7 +3260,6 @@ service cloud.firestore {
       renderCardsGrid();
       renderFormulaDisplay();
     }
-
     function handleKeypadClear() {
       clearFormulaInlineError();
       state.formulaTokens = [];
@@ -3511,7 +3268,6 @@ service cloud.firestore {
       renderCardsGrid();
       renderFormulaDisplay();
     }
-
     function showFormulaInlineError(msg) {
       const el = document.getElementById('formula-error-msg');
       el.textContent = msg;
@@ -3520,7 +3276,6 @@ service cloud.firestore {
     function clearFormulaInlineError() {
       document.getElementById('formula-error-msg').classList.add('hidden');
     }
-
     function renderFormulaDisplay() {
       const box = document.getElementById('formula-display-box');
       const usedCount = state.formulaTokens.filter(tk => tk.type === 'card').length;
@@ -3531,9 +3286,7 @@ service cloud.firestore {
           ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/60'
           : 'bg-slate-900 text-amber-300 border-amber-300/40'
       }`;
-
       clampCursorIndex();
-
       if (!state.formulaTokens.length) {
         box.innerHTML = `
           <div class="flex items-center justify-center gap-2 pointer-events-none">
@@ -3542,7 +3295,6 @@ service cloud.firestore {
           </div>`;
         return;
       }
-
       const pieces = [];
       for (let i = 0; i <= state.formulaTokens.length; i++) {
         const hasCaret = i === state.cursorIndex;
@@ -3551,7 +3303,6 @@ service cloud.firestore {
             ${hasCaret ? '<span class="cursor-caret"></span>' : ''}
           </span>
         `);
-
         if (i < state.formulaTokens.length) {
           const tk = state.formulaTokens[i];
           if (tk.type === 'card') {
@@ -3569,16 +3320,13 @@ service cloud.firestore {
           }
         }
       }
-
       box.innerHTML = pieces.join('');
-
       box.querySelectorAll('[data-slot-idx]').forEach(slotEl => {
         slotEl.addEventListener('click', (e) => {
           e.stopPropagation();
           setCursorIndex(parseInt(slotEl.dataset.slotIdx, 10));
         });
       });
-
       box.querySelectorAll('[data-token-idx]').forEach(tokEl => {
         tokEl.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3589,17 +3337,14 @@ service cloud.firestore {
         });
       });
     }
-
     async function handleSubmitFormula() {
       const room = state.currentRoom;
       if (!room || room.status !== 'playing' || room.round?.phase !== 'buzzed' || room.round?.buzzedBy !== state.clientId) return;
-
       if (state.formulaTokens.filter(tk => tk.type === 'card').length !== 4) {
         showFormulaInlineError(t('errUseAll4'));
         SoundFX.playWrong();
         return;
       }
-
       const rawTokens = state.formulaTokens.map(tk => tk.value);
       let evaluated = null;
       try {
@@ -3609,7 +3354,6 @@ service cloud.firestore {
         SoundFX.playWrong();
         return;
       }
-
       clearFormulaInlineError();
       const isCorrect = evaluated.is24();
       const me = state.roomPlayers.find(p => p.playerId === state.clientId);
@@ -3617,13 +3361,11 @@ service cloud.firestore {
       const delta = isCorrect ? 1 : -1;
       const newScore = Math.max(0, oldScore + delta);
       const isEliminated = newScore <= 0;
-
       try {
         await updateDoc(roomPlayerDocRef(state.currentRoomId, state.clientId), {
           score: newScore,
           eliminated: isEliminated
         });
-
         await triggerReplayState(room, {
           playerId: state.clientId,
           playerName: me?.name || state.playerName,
@@ -3639,7 +3381,6 @@ service cloud.firestore {
         console.error('Submit formula error:', err);
       }
     }
-
     async function triggerReplayState(room, replayPayload) {
       const now = Date.now();
       if (state.localDemoMode) {
@@ -3655,7 +3396,6 @@ service cloud.firestore {
         handleRoomStateTransition(prev, state.currentRoom);
         return;
       }
-
       await updateDoc(roomDocRef(room.id), {
         status: 'replay',
         matchTimerRunning: false,
@@ -3664,7 +3404,6 @@ service cloud.firestore {
         updatedAt: now
       });
     }
-
     /* =========================================================================
        14. DIGITAL TIMERS LOOP (Round 60s, Buzz Input 10-40s, Match Timer)
        ========================================================================= */
@@ -3677,23 +3416,19 @@ service cloud.firestore {
       }
       return base;
     }
-
     function formatMMSS(sec) {
       const s = Math.max(0, Math.ceil(sec));
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
-
     function updateTimersUI() {
       const room = state.currentRoom;
       if (!room || (room.status !== 'playing' && room.status !== 'replay') || !room.round) return;
-
       const s = room.settings;
       const round = room.round;
       const isTimed = s.mode === 'timed';
       const matchLeft = isTimed ? getEffectiveMatchTimeSec(room) : s.targetScore;
       const goalLabel = isTimed ? t('matchTimeRemaining') : t('targetGoalLabel');
       const goalVal = isTimed ? formatMMSS(matchLeft) : `${s.targetScore} ${t('ptsShort')}`;
-
       ['arena-goal-label', 'arena-goal-label-m'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = goalLabel;
@@ -3702,12 +3437,10 @@ service cloud.firestore {
         const el = document.getElementById(id);
         if (el) el.textContent = goalVal;
       });
-
       const readout = document.getElementById('timer-digital-readout');
       const modeLbl = document.getElementById('timer-mode-label');
       const bar = document.getElementById('timer-progress-bar');
       const dot = document.getElementById('timer-status-dot');
-
       if (room.status === 'replay') {
         modeLbl.textContent = t('pausedTimerLabel');
         readout.textContent = 'PAUSE';
@@ -3716,16 +3449,13 @@ service cloud.firestore {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
         return;
       }
-
       const elapsedSec = Math.max(0, (Date.now() - state.localPhaseStartMs) / 1000);
-
       if (round.phase === 'open') {
         const total = round.roundDurationSec || 60;
         const left = Math.max(0, total - elapsedSec);
         modeLbl.textContent = t('roundTimerLabel');
         readout.textContent = left.toFixed(1);
         bar.style.width = `${(left / total) * 100}%`;
-
         if (left <= 10) {
           bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
           dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
@@ -3736,7 +3466,6 @@ service cloud.firestore {
           bar.className = 'timer-bar-fill h-full rounded-full bg-cyan-400 text-cyan-400';
           dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
         }
-
         if (state.role === 'host') {
           if (isTimed && matchLeft <= 0 && timeoutActionGuard !== `match_${round.roundNum}`) {
             timeoutActionGuard = `match_${round.roundNum}`;
@@ -3763,7 +3492,6 @@ service cloud.firestore {
         modeLbl.textContent = `${t('inputTimerLabel')} • ${round.buzzedByName || ''}`;
         readout.textContent = left.toFixed(1);
         bar.style.width = `${(left / total) * 100}%`;
-
         if (left <= 5) {
           bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
           dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
@@ -3771,11 +3499,9 @@ service cloud.firestore {
           bar.className = 'timer-bar-fill h-full rounded-full bg-emerald-400 text-emerald-400';
           dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
         }
-
         const isBuzzer = state.role === 'player' && round.buzzedBy === state.clientId;
         const hostBackup = state.role === 'host' && elapsedSec >= total + 1.5;
         const guardKey = `buzz_${round.roundNum}_${round.buzzedBy}`;
-
         if ((isBuzzer && left <= 0) || hostBackup) {
           if (timeoutActionGuard !== guardKey) {
             timeoutActionGuard = guardKey;
@@ -3784,17 +3510,14 @@ service cloud.firestore {
         }
       }
     }
-
     async function handleBuzzInputTimeout(room) {
       const targetId = room.round?.buzzedBy;
       const targetName = room.round?.buzzedByName || 'Player';
       if (!targetId) return;
-
       const targetPlayer = state.roomPlayers.find(p => p.playerId === targetId);
       const oldScore = targetPlayer ? (targetPlayer.score || 0) : 1;
       const newScore = Math.max(0, oldScore - 1);
       const isEliminated = newScore <= 0;
-
       try {
         if (!state.localDemoMode) {
           await updateDoc(roomPlayerDocRef(room.id, targetId), { score: newScore, eliminated: isEliminated });
@@ -3817,7 +3540,6 @@ service cloud.firestore {
         console.error('Buzz timeout error:', err);
       }
     }
-
     /* =========================================================================
        15. SYNCHRONIZED ACTION REPLAY ("精彩重播") — NON-OVERLAPPING & LARGE DELTA
        ========================================================================= */
@@ -3826,22 +3548,18 @@ service cloud.firestore {
       state.replayTimers = [];
       document.getElementById('overlay-action-replay').classList.add('hidden');
     }
-
     function updateActionReplayHostButton(room) {
       const isHost = state.role === 'host';
       document.getElementById('btn-replay-host-next').classList.toggle('hidden', !isHost);
       document.getElementById('replay-player-wait').classList.toggle('hidden', isHost);
-
       if (isHost) {
         const winCheck = checkWinConditions(room, state.roomPlayers);
         document.getElementById('btn-replay-host-next-text').textContent = winCheck.ended ? t('viewFinalResults') : t('nextQuestion');
       }
     }
-
     function showActionReplay(room) {
       state.replayTimers.forEach(clearTimeout);
       state.replayTimers = [];
-
       const rep = room.replay;
       const cards = room.round?.cards || [];
       const overlay = document.getElementById('overlay-action-replay');
@@ -3856,7 +3574,6 @@ service cloud.firestore {
       const deltaPill = document.getElementById('replay-score-delta-pill');
       const teachBox = document.getElementById('replay-teaching-box');
       const teachFormula = document.getElementById('replay-teaching-formula');
-
       typeBox.innerHTML = '';
       evalEl.textContent = '';
       evalEl.style.opacity = '0';
@@ -3864,24 +3581,19 @@ service cloud.firestore {
       stampContainer.classList.add('hidden');
       deltaWrap.classList.add('hidden');
       teachBox.classList.add('hidden');
-
       if (rep.result === 'round_timeout') headline.textContent = t('replayTitleRoundTimeout');
       else if (rep.result === 'buzz_timeout') headline.textContent = t('replayTitleBuzzTimeout', { name: rep.playerName || '' });
       else headline.textContent = t('replayTitleSubmit', { name: rep.playerName || '' });
-
       cardsRow.innerHTML = cards.map(num => `
         <div class="rounded-2xl aspect-[3/4] card-front flex items-center justify-center relative">
           <span class="absolute top-1 left-2 text-[10px] text-amber-300/75">✦</span>
           <span class="font-fantasy text-3xl sm:text-4xl font-black gold-text">${num}</span>
           <span class="absolute bottom-1 right-2 text-[10px] text-amber-300/75">✦</span>
         </div>`).join('');
-
       updateActionReplayHostButton(room);
       overlay.classList.remove('hidden');
-
       const tokens = rep.tokens || [];
       let totalDelay = 300;
-
       if (tokens.length > 0) {
         tokens.forEach((tok, idx) => {
           const isNum = /^\d+$/.test(tok);
@@ -3895,7 +3607,6 @@ service cloud.firestore {
             typeBox.appendChild(span);
           }, totalDelay + idx * 155));
         });
-
         totalDelay += tokens.length * 155 + 200;
         state.replayTimers.push(setTimeout(() => {
           evalEl.textContent = `= ${rep.evaluatedStr}`;
@@ -3908,13 +3619,11 @@ service cloud.firestore {
         }</span>`;
         totalDelay = 450;
       }
-
       state.replayTimers.push(setTimeout(() => {
         verdictRow.classList.remove('hidden');
         stampContainer.classList.remove('hidden');
         stampBadge.classList.remove('replay-stamp', 'stamp-correct', 'stamp-wrong', 'stamp-timeout');
         void stampBadge.offsetWidth;
-
         if (rep.result === 'correct') {
           stampBadge.textContent = t('stampCorrect');
           stampBadge.classList.add('replay-stamp', 'stamp-correct');
@@ -3928,7 +3637,6 @@ service cloud.firestore {
           stampBadge.classList.add('replay-stamp', 'stamp-timeout');
           SoundFX.playStamp();
         }
-
         if (rep.playerName && rep.scoreDelta !== 0) {
           deltaWrap.classList.remove('hidden');
           if (rep.scoreDelta > 0) {
@@ -3941,14 +3649,12 @@ service cloud.firestore {
               : `💔 ${rep.playerName} −1 ${t('ptsShort')}`;
           }
         }
-
         if (rep.result !== 'correct' && rep.sampleSolution) {
           teachFormula.textContent = rep.sampleSolution;
           teachBox.classList.remove('hidden');
         }
       }, totalDelay));
     }
-
     /* =========================================================================
        16. FINISHED PODIUM, CONFETTI, REMATCH & LEAVE ROOM
        ========================================================================= */
@@ -3968,13 +3674,11 @@ service cloud.firestore {
         setTimeout(() => piece.remove(), 5200);
       }
     }
-
     function renderFinished() {
       const room = state.currentRoom;
       if (!room) return;
       const winners = room.winners || [];
       const showcase = document.getElementById('winner-showcase');
-
       if (!winners.length) {
         showcase.innerHTML = `<div class="text-lg font-bold text-rose-300">${t('noWinnerEliminated')}</div>`;
       } else {
@@ -3985,7 +3689,6 @@ service cloud.firestore {
             <div class="font-digital text-lg font-bold text-amber-300 mt-1">${t('scorePts', { n: w.score })}</div>
           </div>`).join('');
       }
-
       document.getElementById('final-rankings-list').innerHTML = state.roomPlayers.map((p, idx) => `
         <div class="player-card-dark ${idx === 0 ? 'player-card-leader' : ''} ${p.playerId === state.clientId ? 'player-card-self' : ''} rounded-xl px-4 py-2.5 flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -3994,14 +3697,11 @@ service cloud.firestore {
           </div>
           <span class="font-digital text-base font-extrabold text-cyan-200 shrink-0">${p.score || 0}</span>
         </div>`).join('');
-
       document.getElementById('btn-host-rematch').classList.toggle('hidden', state.role !== 'host');
     }
-
     async function hostRematchToLobby() {
       if (state.role !== 'host' || !state.currentRoomId) return;
       const baseScore = state.currentRoom?.settings?.baseScore ?? 5;
-
       if (state.localDemoMode) {
         state.roomPlayers.forEach(p => { p.ready = true; p.score = baseScore; p.eliminated = false; });
         const prev = state.currentRoom;
@@ -4009,7 +3709,6 @@ service cloud.firestore {
         handleRoomStateTransition(prev, state.currentRoom);
         return;
       }
-
       await Promise.all(state.roomPlayers.map(p =>
         updateDoc(roomPlayerDocRef(state.currentRoomId, p.playerId), { ready: false, score: baseScore, eliminated: false })
       ));
@@ -4022,17 +3721,14 @@ service cloud.firestore {
         updatedAt: Date.now()
       });
     }
-
     async function leaveCurrentRoom(deleteIfHost = true) {
       const rId = state.currentRoomId;
       const role = state.role;
       const wasDemo = state.localDemoMode;
-
       unsubscribeFromRoom();
       hideActionReplay();
       state.revealTimers.forEach(clearTimeout);
       state.revealTimers = [];
-
       state.currentRoomId = null;
       state.currentRoom = null;
       state.roomPlayers = [];
@@ -4043,7 +3739,6 @@ service cloud.firestore {
       state.cursorIndex = 0;
       state.localDemoMode = false;
       timeoutActionGuard = null;
-
       if (!wasDemo && rId && state.clientId) {
         try {
           if (role === 'host' && deleteIfHost) {
@@ -4055,12 +3750,10 @@ service cloud.firestore {
           console.warn('Leave cleanup note:', err);
         }
       }
-
       state.role = null;
       updateConnBadge('connected');
       setView('landing');
     }
-
     /* =========================================================================
        17. STARFIELD CANVAS & HTML ESCAPING UTILITIES
        ========================================================================= */
@@ -4068,12 +3761,10 @@ service cloud.firestore {
       return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     function escapeAttr(str) { return escapeHtml(str); }
-
     function initStarfield() {
       const canvas = document.getElementById('starfield-canvas');
       const ctx = canvas.getContext('2d');
       let stars = [];
-
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -4088,7 +3779,6 @@ service cloud.firestore {
           gold: Math.random() < 0.35
         }));
       }
-
       function animate(ts) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const s of stars) {
@@ -4100,12 +3790,10 @@ service cloud.firestore {
         }
         requestAnimationFrame(animate);
       }
-
       window.addEventListener('resize', resize);
       resize();
       requestAnimationFrame(animate);
     }
-
     /* =========================================================================
        18. EVENT BINDING & PHYSICAL KEYBOARD LOCK DURING ARENA PLAY
        ========================================================================= */
@@ -4127,7 +3815,6 @@ service cloud.firestore {
         }
       });
       document.getElementById('btn-leave-room').addEventListener('click', () => leaveCurrentRoom(true));
-
       // Diagnostic Modal Controls
       document.getElementById('btn-diag-close').addEventListener('click', hideDiagnosticModal);
       document.getElementById('btn-diag-demo').addEventListener('click', launchLocalDemoMode);
@@ -4144,7 +3831,6 @@ service cloud.firestore {
         }
         ta.remove();
       });
-
       // Home Role Selection
       document.getElementById('btn-role-host').addEventListener('click', () => {
         state.role = 'host';
@@ -4159,11 +3845,9 @@ service cloud.firestore {
         renderRoomBrowser();
         SoundFX.playKeyTap();
       });
-
       // Back Buttons
       document.getElementById('btn-back-from-host').addEventListener('click', () => setView('landing'));
       document.getElementById('btn-back-from-player').addEventListener('click', () => setView('landing'));
-
       // Host Setup Controls
       document.getElementById('mode-btn-timed').addEventListener('click', () => {
         state.hostDraft.mode = 'timed';
@@ -4204,22 +3888,18 @@ service cloud.firestore {
           updateHostDraftUI();
         });
       });
-
       document.getElementById('form-create-room').addEventListener('submit', handleCreateRoom);
-
       // Player Join Form
       document.getElementById('form-join-room').addEventListener('submit', handlePlayerJoinSubmit);
       document.getElementById('input-join-room-name').addEventListener('input', () => {
         state.selectedJoinRoomId = null;
         renderRoomBrowser();
       });
-
       // Lobby Controls
       document.getElementById('btn-player-ready').addEventListener('click', togglePlayerReady);
       document.getElementById('btn-demo-add-bot').addEventListener('click', demoAddBotPlayer);
       document.getElementById('btn-demo-ready-all').addEventListener('click', demoReadyAllBots);
       document.getElementById('btn-host-start').addEventListener('click', hostStartMatch);
-
       // Arena Player Controls & Mid-Expression Cursor Editing
       document.getElementById('btn-buzz-in').addEventListener('click', handlePlayerBuzzIn);
       document.querySelectorAll('[data-op]').forEach(btn => {
@@ -4237,7 +3917,6 @@ service cloud.firestore {
       document.getElementById('btn-key-backspace').addEventListener('click', handleKeypadBackspace);
       document.getElementById('btn-key-clear').addEventListener('click', handleKeypadClear);
       document.getElementById('btn-key-submit').addEventListener('click', handleSubmitFormula);
-
       // Arena Host Controls
       document.getElementById('btn-host-demo-sim').addEventListener('click', simulateDemoBotAnswer);
       document.getElementById('btn-host-next-q').addEventListener('click', hostNextQuestion);
@@ -4256,11 +3935,9 @@ service cloud.firestore {
         const maxScore = pool.length ? Math.max(...pool.map(p => p.score || 0)) : 0;
         await finalizeMatch(pool.filter(p => (p.score || 0) === maxScore));
       });
-
       // Finished Podium Controls
       document.getElementById('btn-host-rematch').addEventListener('click', hostRematchToLobby);
       document.getElementById('btn-finished-exit').addEventListener('click', () => leaveCurrentRoom(true));
-
       // Block physical keyboard entry during active player arena play
       window.addEventListener('keydown', (e) => {
         if (state.view === 'arena' && state.role === 'player') {
@@ -4270,7 +3947,6 @@ service cloud.firestore {
         }
       });
     }
-
     /* =========================================================================
        19. BOOTSTRAP
        ========================================================================= */
@@ -4287,3 +3963,4 @@ service cloud.firestore {
   </script>
 </body>
 </html>
+```[cite: 1]
