@@ -252,7 +252,7 @@
     }
 
     /* =========================================================================
-       EXTRA-LARGE 3D SEQUENTIAL REVEAL NUMBER CARDS (10-INCH IPAD TUNED)
+       EXTRA-LARGE 3D SEQUENTIAL REVEAL NUMBER CARDS
        ========================================================================= */
     .card-scene {
       perspective: 1100px;
@@ -260,13 +260,10 @@
     .math-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 3.55;
+      aspect-ratio: 3 / 4;
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, opacity 0.2s ease;
       cursor: default;
-    }
-    .compact-card-mode .math-card {
-      aspect-ratio: 1 / 1.02;
     }
     .math-card.face-down {
       transform: rotateY(180deg) scale(0.92);
@@ -333,7 +330,7 @@
     .card-number {
       font-family: 'Cinzel', 'Orbitron', serif;
       font-weight: 800;
-      font-size: clamp(2.2rem, 5.2vw, 4.3rem);
+      font-size: clamp(2.6rem, 6.2vw, 5.2rem);
       line-height: 1;
       background: linear-gradient(180deg, #ffffff 0%, #fff3ca 45%, #d8a649 100%);
       -webkit-background-clip: text;
@@ -341,11 +338,11 @@
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 14px rgba(248, 231, 188, 0.45));
     }
     .compact-card-mode .card-number {
-      font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
     }
 
     /* =========================================================================
-       MASSIVE 3D PULSING BUZZ-IN BUTTON (10-INCH IPAD COMPACT)
+       MASSIVE 3D PULSING BUZZ-IN BUTTON
        ========================================================================= */
     .buzz-btn-wrapper {
       position: relative;
@@ -375,8 +372,8 @@
     }
     .btn-buzz-giant {
       position: relative;
-      min-width: min(76vw, 290px);
-      min-height: 68px;
+      min-width: min(82vw, 330px);
+      min-height: 86px;
       border-radius: 9999px;
       background: linear-gradient(180deg, #ffeba6 0%, #f5b942 35%, #d97706 72%, #9a3412 100%);
       color: #1c0f02;
@@ -422,23 +419,23 @@
     }
 
     /* =========================================================================
-       3D OVERSIZED TACTILE CARD & OPERATOR KEYPAD (10-INCH IPAD COMPACT)
+       3D OVERSIZED TACTILE CARD & OPERATOR KEYPAD (ZERO VIRTUAL KEYBOARD)
        ========================================================================= */
     .card-key-3d {
-      min-height: 44px;
-      border-radius: 11px;
+      min-height: 58px;
+      border-radius: 14px;
       background: linear-gradient(180deg, #ffe9ab 0%, #e0ab48 56%, #a8751d 100%);
       border: 2px solid #fff7dc;
       color: #191003;
       font-family: 'Orbitron', 'Cinzel', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.75rem;
       font-weight: 900;
-      box-shadow: 0 4px 0 #68440a, 0 6px 14px rgba(221, 180, 96, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.72);
+      box-shadow: 0 5px 0 #68440a, 0 8px 18px rgba(221, 180, 96, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.72);
       transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease, filter 0.2s ease;
       cursor: pointer;
     }
     .card-key-3d:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
-    .card-key-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #68440a; }
+    .card-key-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #68440a; }
     .card-key-3d:disabled {
       opacity: 0.3;
       filter: grayscale(0.85);
@@ -448,16 +445,16 @@
     }
 
     .op-key-3d {
-      min-height: 48px;
-      border-radius: 12px;
+      min-height: 64px;
+      border-radius: 16px;
       background: linear-gradient(180deg, #2d478b 0%, #192a59 58%, #0f1b3d 100%);
       border: 2px solid #e7c478;
       color: #fff7dc;
-      font-size: 1.65rem;
+      font-size: 2.1rem;
       font-weight: 900;
       box-shadow:
-        0 4px 0 #091026,
-        0 6px 16px rgba(0, 216, 255, 0.24),
+        0 6px 0 #091026,
+        0 8px 20px rgba(0, 216, 255, 0.26),
         inset 0 2px 1px rgba(255, 255, 255, 0.36);
       transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.2s ease;
       cursor: pointer;
@@ -467,8 +464,8 @@
       animation: keyPulseGlow 2.4s ease-in-out infinite;
     }
     @keyframes keyPulseGlow {
-      0%, 100% { box-shadow: 0 4px 0 #091026, 0 6px 14px rgba(0, 216, 255, 0.22), inset 0 2px 1px rgba(255, 255, 255, 0.35); }
-      50% { box-shadow: 0 4px 0 #091026, 0 8px 20px rgba(231, 196, 120, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.52); }
+      0%, 100% { box-shadow: 0 6px 0 #091026, 0 8px 16px rgba(0, 216, 255, 0.22), inset 0 2px 1px rgba(255, 255, 255, 0.35); }
+      50% { box-shadow: 0 6px 0 #091026, 0 10px 24px rgba(231, 196, 120, 0.48), inset 0 2px 2px rgba(255, 255, 255, 0.52); }
     }
     .op-key-3d:hover {
       border-color: #fff4c8;
@@ -476,18 +473,18 @@
       transform: translateY(-2px);
     }
     .op-key-3d:active {
-      transform: translateY(3px) scale(0.97);
+      transform: translateY(4px) scale(0.97);
       box-shadow: 0 2px 0 #091026;
     }
 
     .op-key-action {
-      min-height: 42px;
-      border-radius: 11px;
+      min-height: 54px;
+      border-radius: 14px;
       font-weight: 800;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
       cursor: pointer;
     }
-    .op-key-action:active { transform: translateY(3px) scale(0.97); }
+    .op-key-action:active { transform: translateY(4px) scale(0.97); }
 
     /* =========================================================================
        MID-EXPRESSION BLINKING CURSOR CARET & CLICKABLE SLOTS/TOKENS
@@ -653,16 +650,16 @@
   <div class="arcane-ring"></div>
 
   <!-- =========================================================================
-       PERSISTENT TOP HEADER BAR (Compact 10-Inch iPad Scale)
+       PERSISTENT TOP HEADER BAR (Title + Connection + Audio + 中文 | EN + Leave)
        ========================================================================= -->
   <header class="relative z-20 w-full border-b border-amber-300/25 bg-[#080e24]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
       <!-- Left: Emblem + App Title ONLY -->
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/30 border border-amber-100/75 shrink-0">
-          <span class="font-fantasy text-base sm:text-lg font-black text-slate-950">24</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/30 border border-amber-100/75 shrink-0">
+          <span class="font-fantasy text-lg sm:text-xl font-black text-slate-950">24</span>
         </div>
-        <h1 class="font-fantasy text-base sm:text-xl font-extrabold tracking-wider gold-text truncate" data-i18n="appTitle">彩天合24</h1>
+        <h1 class="font-fantasy text-lg sm:text-2xl font-extrabold tracking-wider gold-text truncate" data-i18n="appTitle">彩天合24</h1>
       </div>
 
       <!-- Right: Connection Badge, Audio Toggle, Language Toggle ("中文" | "EN"), Leave Room -->
@@ -690,67 +687,52 @@
   </header>
 
   <!-- =========================================================================
-       MAIN APPLICATION STAGE (Compact 10-Inch iPad Viewport Fit)
+       MAIN APPLICATION STAGE
        ========================================================================= -->
-  <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col">
+  <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col">
 
     <!-- -----------------------------------------------------------------------
-         PAGE 1: ROLE SELECTION HOME SCREEN (Clean & Minimalist + Auto-Resume Banner)
+         PAGE 1: ROLE SELECTION HOME SCREEN (Clean & Minimalist)
          ----------------------------------------------------------------------- -->
-    <section id="view-landing" class="my-auto flex flex-col items-center justify-center py-2 sm:py-4">
-      <div class="text-center mb-5 sm:mb-7">
-        <h2 class="font-fantasy text-3xl sm:text-5xl font-black gold-text tracking-wide" data-i18n="appTitle">彩天合24</h2>
-        <p class="font-fantasy text-xs sm:text-base text-sky-200/85 tracking-widest mt-1">Choi Hung Math 24</p>
-      </div>
-
-      <!-- Optional One-Tap Session Recovery Banner (Shown if user had an active session before refresh/disconnect) -->
-      <div id="resume-session-banner" class="hidden w-full max-w-3xl mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-cyan-500/20 to-amber-500/20 border border-amber-300/60 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-        <div class="flex items-center gap-2.5 text-left">
-          <span class="text-2xl animate-pulse">⚡</span>
-          <div>
-            <div class="text-xs font-extrabold text-amber-200 uppercase tracking-wider" data-i18n="resumeBannerTitle">偵測到未結束的比賽連線</div>
-            <div id="resume-session-desc" class="text-sm font-bold text-white">--</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-          <button id="btn-resume-dismiss" type="button" class="btn-celestial px-3 py-2 rounded-xl text-xs font-bold cursor-pointer" data-i18n="dismissBtn">忽略</button>
-          <button id="btn-resume-now" type="button" class="btn-gold flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer" data-i18n="resumeNowBtn">立即重連繼續</button>
-        </div>
+    <section id="view-landing" class="my-auto flex flex-col items-center justify-center py-4 sm:py-8">
+      <div class="text-center mb-8 sm:mb-10">
+        <h2 class="font-fantasy text-4xl sm:text-6xl font-black gold-text tracking-wide" data-i18n="appTitle">彩天合24</h2>
+        <p class="font-fantasy text-sm sm:text-lg text-sky-200/85 tracking-widest mt-1.5">Choi Hung Math 24</p>
       </div>
 
       <!-- Two Sleek Side-by-Side Esports Role Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full max-w-3xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full max-w-3xl">
         <!-- Host Card -->
-        <div class="genshin-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-left hover:border-amber-300 transition-all duration-300">
+        <div class="genshin-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-amber-300 transition-all duration-300">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-amber-300/60 flex items-center justify-center text-2xl sm:text-3xl">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-amber-300/60 flex items-center justify-center text-3xl">
                 👑
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 text-xs font-bold tracking-wider uppercase" data-i18n="roleHostTitle">主持</span>
             </div>
-            <h3 class="font-fantasy text-xl sm:text-2xl font-extrabold text-amber-100 mb-2" data-i18n="roleHostTitle">主持</h3>
-            <p class="text-slate-200/90 text-xs sm:text-sm mb-5" data-i18n="roleHostDesc">每個房間上限為36名參賽者</p>
+            <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-amber-100 mb-2.5" data-i18n="roleHostTitle">主持</h3>
+            <p class="text-slate-200/90 text-sm sm:text-base mb-7" data-i18n="roleHostDesc">每個房間上限為36名參賽者</p>
           </div>
-          <button id="btn-role-host" type="button" class="btn-gold w-full py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+          <button id="btn-role-host" type="button" class="btn-gold w-full py-4 rounded-2xl text-lg sm:text-xl font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer">
             <span data-i18n="createRoomCta">建立房間</span>
             <span>➔</span>
           </button>
         </div>
 
         <!-- Player Card -->
-        <div class="genshin-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-left hover:border-cyan-300 transition-all duration-300">
+        <div class="genshin-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-cyan-300 transition-all duration-300">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-cyan-300/30 to-blue-600/25 border border-cyan-300/60 flex items-center justify-center text-2xl sm:text-3xl">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-cyan-300/30 to-blue-600/25 border border-cyan-300/60 flex items-center justify-center text-3xl">
                 ⚔️
               </div>
               <span class="px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/45 text-cyan-200 text-xs font-bold tracking-wider uppercase" data-i18n="rolePlayerTitle">玩家</span>
             </div>
-            <h3 class="font-fantasy text-xl sm:text-2xl font-extrabold text-cyan-100 mb-2" data-i18n="rolePlayerTitle">玩家</h3>
-            <p class="text-slate-200/90 text-xs sm:text-sm mb-5" data-i18n="rolePlayerDesc">玩家可使用iPad、手機或電腦加入房間</p>
+            <h3 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-cyan-100 mb-2.5" data-i18n="rolePlayerTitle">玩家</h3>
+            <p class="text-slate-200/90 text-sm sm:text-base mb-7" data-i18n="rolePlayerDesc">玩家可使用iPad、手機或電腦加入房間</p>
           </div>
-          <button id="btn-role-player" type="button" class="btn-cyan w-full py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+          <button id="btn-role-player" type="button" class="btn-cyan w-full py-4 rounded-2xl text-lg sm:text-xl font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer">
             <span data-i18n="joinRoomCta">加入房間</span>
             <span>➔</span>
           </button>
@@ -759,105 +741,73 @@
     </section>
 
     <!-- -----------------------------------------------------------------------
-         PAGE 2: HOST CREATE / RECONNECT ROOM SCREEN (10-Inch iPad Landscape)
+         PAGE 2: HOST CREATE ROOM SCREEN (iPad Landscape Horizontal Layout)
          ----------------------------------------------------------------------- -->
     <section id="view-host-setup" class="hidden max-w-6xl w-full mx-auto my-auto">
-      <div class="genshin-panel rounded-3xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/20 pb-3 mb-4">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-7">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-3.5 mb-5">
           <div>
-            <h2 class="font-fantasy text-xl sm:text-2xl font-extrabold gold-text" data-i18n="hostSetupTitle">建立比賽房間</h2>
-            <p class="text-xs text-slate-300 mt-0.5" data-i18n="roleHostDesc">每個房間上限為36名參賽者</p>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="hostSetupTitle">建立比賽房間</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5" data-i18n="roleHostDesc">每個房間上限為36名參賽者</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-host-reconnect-toggle" type="button" class="btn-cyan px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
-              🔄 <span data-i18n="hostReconnectBtn">主持斷線重連</span>
-            </button>
-            <button id="btn-clean-ghosts-host" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
-              🧹 <span data-i18n="cleanGhostRoomsBtn">清除幽靈房間</span>
-            </button>
-            <button id="btn-back-from-host" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer" data-i18n="back">返回</button>
-          </div>
+          <button id="btn-back-from-host" type="button" class="btn-celestial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
 
-        <!-- Collapsible Host Reconnect Drawer (Allows Host to reclaim an active room by Room Name + Password) -->
-        <div id="host-reconnect-drawer" class="hidden mb-4 p-4 rounded-2xl bg-cyan-950/45 border border-cyan-300/45 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-cyan-200 flex items-center gap-1.5">
-              <span>🔄</span>
-              <span data-i18n="hostReconnectTitle">主持人斷線重連現有房間</span>
-            </h3>
-            <button id="btn-close-reconnect-drawer" type="button" class="text-xs text-slate-300 hover:text-white px-2 py-1 cursor-pointer">✕</button>
-          </div>
-          <p class="text-xs text-slate-300" data-i18n="hostReconnectDesc">輸入原房間名稱（及密碼）即可接管並繼續當前比賽進度，或直接點選下方活躍房間：</p>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <input id="input-reconnect-room-name" type="text" maxlength="28"
-              class="sm:col-span-5 px-3.5 py-2 rounded-xl bg-slate-950/90 border border-cyan-300/45 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300"
-              data-i18n-placeholder="joinRoomNamePlaceholder" placeholder="輸入原房間名稱" />
-            <input id="input-reconnect-room-pass" type="password" maxlength="16"
-              class="sm:col-span-4 px-3.5 py-2 rounded-xl bg-slate-950/90 border border-amber-300/35 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300"
-              data-i18n-placeholder="joinPasswordPlaceholder" placeholder="房間密碼（如有）" />
-            <button id="btn-do-host-reconnect" type="button" class="sm:col-span-3 btn-gold py-2 px-4 rounded-xl text-xs sm:text-sm font-black cursor-pointer" data-i18n="reconnectRoomSubmit">
-              重連進入房間
-            </button>
-          </div>
-          <div id="host-active-rooms-pills" class="flex flex-wrap gap-2 pt-1"></div>
-        </div>
-
-        <form id="form-create-room" class="space-y-4" novalidate>
+        <form id="form-create-room" class="space-y-5" novalidate>
           <!-- Compact 2-Column iPad Landscape Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- LEFT COLUMN: Room Name, Password, Difficulty -->
-            <div class="space-y-3.5 flex flex-col justify-between">
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-3">
+            <div class="space-y-4 flex flex-col justify-between">
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-3.5">
                 <div>
-                  <label for="input-room-name" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1" data-i18n="roomNameLabel">房間名稱 *</label>
+                  <label for="input-room-name" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="roomNameLabel">房間名稱 *</label>
                   <input id="input-room-name" type="text" maxlength="28"
-                    class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-amber-300/45 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/30"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-amber-300/45 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/30"
                     data-i18n-placeholder="roomNamePlaceholder" placeholder="例如：比賽房間 1" />
                 </div>
                 <div>
-                  <label for="input-room-password" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1" data-i18n="roomPasswordLabel">房間密碼（選填）</label>
+                  <label for="input-room-password" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="roomPasswordLabel">房間密碼（選填）</label>
                   <input id="input-room-password" type="text" maxlength="16"
-                    class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-amber-300/30 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-amber-300/30 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30"
                     data-i18n-placeholder="roomPasswordPlaceholder" placeholder="留空則公開加入" />
                 </div>
               </div>
 
               <!-- Difficulty Segmented Cards -->
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-amber-300/20 flex-1 flex flex-col justify-center">
-                <h3 class="text-xs sm:text-sm font-bold text-amber-200 mb-2" data-i18n="settingDiffTitle">題目難度</h3>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-diff="level1" class="diff-btn p-2.5 rounded-xl border-2 text-left transition cursor-pointer">
-                    <div class="font-extrabold text-xs sm:text-sm text-emerald-300">Level 1</div>
-                    <div class="text-[11px] text-slate-300 mt-0.5 leading-snug" data-i18n="diffL1Desc">有 2 個或以上方法計算出 24</div>
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 flex-1 flex flex-col justify-center">
+                <h3 class="text-sm font-bold text-amber-200 mb-2.5" data-i18n="settingDiffTitle">題目難度</h3>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" data-diff="level1" class="diff-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                    <div class="font-extrabold text-sm sm:text-base text-emerald-300">Level 1</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug" data-i18n="diffL1Desc">有 2 個或以上方法計算出 24</div>
                   </button>
-                  <button type="button" data-diff="level2" class="diff-btn p-2.5 rounded-xl border-2 text-left transition cursor-pointer">
-                    <div class="font-extrabold text-xs sm:text-sm text-rose-300">Level 2</div>
-                    <div class="text-[11px] text-slate-300 mt-0.5 leading-snug" data-i18n="diffL2Desc">只有 1 個唯一方法計算出 24</div>
+                  <button type="button" data-diff="level2" class="diff-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                    <div class="font-extrabold text-sm sm:text-base text-rose-300">Level 2</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug" data-i18n="diffL2Desc">只有 1 個唯一方法計算出 24</div>
                   </button>
-                  <button type="button" data-diff="mixed" class="diff-btn p-2.5 rounded-xl border-2 text-left transition cursor-pointer">
-                    <div class="font-extrabold text-xs sm:text-sm text-amber-300" data-i18n="diffMixed">混合</div>
-                    <div class="text-[11px] text-slate-300 mt-0.5 leading-snug" data-i18n="diffMixedDesc">Level 1 及 Level 2 隨機混合</div>
+                  <button type="button" data-diff="mixed" class="diff-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+                    <div class="font-extrabold text-sm sm:text-base text-amber-300" data-i18n="diffMixed">混合</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug" data-i18n="diffMixedDesc">Level 1 及 Level 2 隨機混合</div>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: Mode Tabs + Styled Dropdowns + Buzz Input Limit Dropdown -->
-            <div class="space-y-3.5 flex flex-col justify-between">
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-3">
-                <h3 class="text-xs sm:text-sm font-bold text-amber-200" data-i18n="settingModeTitle">比賽模式</h3>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="mode-btn-timed" class="px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <!-- RIGHT COLUMN: Mode Tabs + Styled Dropdowns (No Sliders) + Buzz Input Limit Dropdown -->
+            <div class="space-y-4 flex flex-col justify-between">
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-3.5">
+                <h3 class="text-sm font-bold text-amber-200" data-i18n="settingModeTitle">比賽模式</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" id="mode-btn-timed" class="px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
                     <span>⏱️</span><span data-i18n="modeTimed">限時模式</span>
                   </button>
-                  <button type="button" id="mode-btn-target" class="px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <button type="button" id="mode-btn-target" class="px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
                     <span>🏆</span><span data-i18n="modeTarget">目標分數模式</span>
                   </button>
                 </div>
 
-                <!-- Timed Mode Dropdowns -->
-                <div id="panel-timed-settings" class="grid grid-cols-2 gap-2.5 pt-0.5">
+                <!-- Timed Mode Dropdowns (Duration 1-20 min + Starting Score 1-20) -->
+                <div id="panel-timed-settings" class="grid grid-cols-2 gap-3 pt-1">
                   <div>
                     <label for="select-time-limit" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="matchDurationLabel">比賽總時長</label>
                     <div class="relative">
@@ -874,8 +824,8 @@
                   </div>
                 </div>
 
-                <!-- Target Score Mode Dropdowns -->
-                <div id="panel-target-settings" class="hidden grid grid-cols-2 gap-2.5 pt-0.5">
+                <!-- Target Score Mode Dropdowns (Base 1-20 & Target 1-20) -->
+                <div id="panel-target-settings" class="hidden grid grid-cols-2 gap-3 pt-1">
                   <div>
                     <label for="select-base-score" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="baseScoreLabel">起始底分</label>
                     <div class="relative">
@@ -893,11 +843,11 @@
                 </div>
               </div>
 
-              <!-- Buzz-In Answer Time Limit -->
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-2 flex-1 flex flex-col justify-center">
+              <!-- Buzz-In Answer Time Limit ("限時輸入": 10-40 seconds) -->
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-amber-300/20 space-y-2.5 flex-1 flex flex-col justify-center">
                 <div>
-                  <label for="select-input-sec" class="block text-xs sm:text-sm font-bold text-amber-200" data-i18n="settingInputSecTitle">搶答後「限時輸入」秒數</label>
-                  <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5" data-i18n="settingInputSecDesc">玩家搶答成功後，必須在限定秒數內完成算式並提交。</p>
+                  <label for="select-input-sec" class="block text-sm font-bold text-amber-200" data-i18n="settingInputSecTitle">搶答後「限時輸入」秒數</label>
+                  <p class="text-xs text-slate-400 mt-0.5" data-i18n="settingInputSecDesc">玩家搶答成功後，必須在限定秒數內完成算式並提交。</p>
                 </div>
                 <div class="relative">
                   <select id="select-input-sec" class="genshin-select"></select>
@@ -908,7 +858,7 @@
           </div>
 
           <!-- Full-Width Gold Submit CTA -->
-          <button type="submit" id="btn-submit-create" class="btn-gold w-full py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
+          <button type="submit" id="btn-submit-create" class="btn-gold w-full py-4 rounded-2xl text-lg sm:text-xl font-black tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
             <span id="create-btn-spinner" class="hidden spinner"></span>
             <span id="create-btn-text" data-i18n="createAndEnterLobby">建立房間並進入大廳</span>
           </button>
@@ -917,66 +867,61 @@
     </section>
 
     <!-- -----------------------------------------------------------------------
-         PAGE 3: PLAYER JOIN / RECONNECT ROOM SCREEN (10-Inch iPad Landscape)
+         PAGE 3: PLAYER JOIN ROOM SCREEN (2-Column Landscape Layout)
          ----------------------------------------------------------------------- -->
     <section id="view-player-browse" class="hidden max-w-6xl w-full mx-auto my-auto">
-      <div class="genshin-panel rounded-3xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/20 pb-3 mb-4">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-7">
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-4 mb-5">
           <div>
-            <h2 class="font-fantasy text-xl sm:text-2xl font-extrabold gold-text" data-i18n="joinArenaTitle">加入房間</h2>
-            <p class="text-xs text-slate-300 mt-0.5" data-i18n="joinArenaSub">輸入玩家名稱與房間資訊（斷線後輸入相同房間與名稱可繼續當前遊戲）</p>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-extrabold gold-text" data-i18n="joinArenaTitle">加入房間</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="joinArenaSub">輸入玩家名稱與房間資訊，或點選右側即時開放房間</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-clean-ghosts-player" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
-              🧹 <span data-i18n="cleanGhostRoomsBtn">清除幽靈房間</span>
-            </button>
-            <button id="btn-back-from-player" type="button" class="btn-celestial px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer" data-i18n="back">返回</button>
-          </div>
+          <button id="btn-back-from-player" type="button" class="btn-celestial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer" data-i18n="back">返回</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
           <!-- LEFT COLUMN: Player Join Form -->
-          <form id="form-join-room" class="md:col-span-5 p-4 rounded-2xl bg-slate-950/60 border border-cyan-400/25 flex flex-col justify-between gap-3" novalidate>
-            <div class="space-y-3">
+          <form id="form-join-room" class="md:col-span-5 p-5 rounded-2xl bg-slate-950/60 border border-cyan-400/25 flex flex-col justify-between gap-4" novalidate>
+            <div class="space-y-4">
               <div>
-                <label for="input-player-name" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1" data-i18n="playerNameLabel">玩家名稱 *</label>
+                <label for="input-player-name" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="playerNameLabel">玩家名稱 *</label>
                 <input id="input-player-name" type="text" maxlength="18"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-cyan-300/45 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-cyan-300/45 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30"
                   data-i18n-placeholder="playerNamePlaceholder" placeholder="輸入你的參賽暱稱" />
               </div>
 
               <div>
-                <label for="input-join-room-name" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1" data-i18n="joinRoomNameLabel">房間名稱 *</label>
+                <label for="input-join-room-name" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="joinRoomNameLabel">房間名稱 *</label>
                 <input id="input-join-room-name" type="text" maxlength="28"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-amber-300/40 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-amber-300/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
                   data-i18n-placeholder="joinRoomNamePlaceholder" placeholder="輸入房間名稱或點選右側房間" />
               </div>
 
               <div>
-                <label for="input-join-password" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1" data-i18n="joinPasswordLabel">房間密碼（選填）</label>
+                <label for="input-join-password" class="block text-sm font-bold text-amber-200 mb-1.5" data-i18n="joinPasswordLabel">房間密碼（選填）</label>
                 <input id="input-join-password" type="password" maxlength="16" autocomplete="off"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-amber-300/35 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-amber-300/35 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/25"
                   data-i18n-placeholder="joinPasswordPlaceholder" placeholder="如有密碼請在此輸入" />
               </div>
             </div>
 
-            <button type="submit" id="btn-submit-join" class="btn-cyan w-full py-3.5 rounded-2xl text-base font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer mt-1">
+            <button type="submit" id="btn-submit-join" class="btn-cyan w-full py-4 rounded-2xl text-lg font-black tracking-wider flex items-center justify-center gap-2 cursor-pointer mt-2">
               <span id="join-btn-text" data-i18n="joinRoomCta">加入房間</span>
               <span>➔</span>
             </button>
           </form>
 
-          <!-- RIGHT COLUMN: Live Active Rooms List (Shows both Lobby & In-Progress rooms for Reconnect) -->
-          <div class="md:col-span-7 p-4 rounded-2xl bg-slate-950/50 border border-amber-300/20 flex flex-col">
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2">
+          <!-- RIGHT COLUMN: Live Waiting Rooms List -->
+          <div class="md:col-span-7 p-5 rounded-2xl bg-slate-950/50 border border-amber-300/20 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-cyan-200 flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span data-i18n="openRoomsList">即時開放房間列表</span>
               </h3>
               <span id="room-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/30">0</span>
             </div>
 
-            <div id="rooms-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[46vh] overflow-y-auto pr-1 flex-1 content-start">
+            <div id="rooms-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[48vh] overflow-y-auto pr-1 flex-1 content-start">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -985,185 +930,187 @@
     </section>
 
     <!-- -----------------------------------------------------------------------
-         PAGE 4: WAITING LOBBY (Max 36 Players - 10-Inch iPad Compact)
+         PAGE 4: WAITING LOBBY (Max 36 Players)
          ----------------------------------------------------------------------- -->
-    <section id="view-lobby" class="hidden w-full max-w-6xl mx-auto space-y-3.5">
-      <div class="genshin-panel rounded-3xl p-4 sm:p-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <section id="view-lobby" class="hidden w-full max-w-6xl mx-auto space-y-5">
+      <div class="genshin-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider" data-i18n="lobbyBadge">等待大廳</span>
               <span id="lobby-demo-tag" class="hidden px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-300/45 text-cyan-200 text-xs font-bold">🎮 DEMO</span>
               <span id="lobby-lock-tag" class="hidden px-2.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-300/40 text-purple-200 text-xs font-bold">🔒 <span id="lobby-lock-text" data-i18n="passwordProtected">密碼保護</span></span>
             </div>
-            <h2 id="lobby-room-name" class="font-fantasy text-xl sm:text-3xl font-extrabold gold-text mt-1">--</h2>
+            <h2 id="lobby-room-name" class="font-fantasy text-2xl sm:text-4xl font-extrabold gold-text mt-1.5">--</h2>
           </div>
 
-          <div id="lobby-settings-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div id="lobby-settings-pills" class="flex flex-wrap gap-2 text-xs sm:text-sm"></div>
         </div>
 
         <!-- Ready Counters & Host/Player Controls -->
-        <div class="mt-3.5 pt-3.5 border-t border-amber-300/20 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="px-3.5 py-1.5 rounded-2xl bg-slate-950/75 border border-cyan-400/30">
-              <span class="text-[11px] text-slate-400 block" data-i18n="playersJoined">已加入玩家</span>
-              <span class="font-digital text-lg font-bold text-cyan-300"><span id="lobby-player-count">0</span> / 36</span>
+        <div class="mt-5 pt-5 border-t border-amber-300/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-2xl bg-slate-950/75 border border-cyan-400/30">
+              <span class="text-xs text-slate-400 block" data-i18n="playersJoined">已加入玩家</span>
+              <span class="font-digital text-xl font-bold text-cyan-300"><span id="lobby-player-count">0</span> / 36</span>
             </div>
-            <div class="px-3.5 py-1.5 rounded-2xl bg-slate-950/75 border border-emerald-400/30">
-              <span class="text-[11px] text-slate-400 block" data-i18n="readyStatus">已準備</span>
-              <span class="font-digital text-lg font-bold text-emerald-300"><span id="lobby-ready-count">0</span> / <span id="lobby-ready-total">0</span></span>
+            <div class="px-4 py-2 rounded-2xl bg-slate-950/75 border border-emerald-400/30">
+              <span class="text-xs text-slate-400 block" data-i18n="readyStatus">已準備</span>
+              <span class="font-digital text-xl font-bold text-emerald-300"><span id="lobby-ready-count">0</span> / <span id="lobby-ready-total">0</span></span>
             </div>
           </div>
 
           <!-- Host Controls -->
-          <div id="lobby-host-controls" class="hidden w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2">
-            <span id="lobby-host-hint" class="text-xs text-amber-200/90 text-center"></span>
+          <div id="lobby-host-controls" class="hidden w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2.5">
+            <span id="lobby-host-hint" class="text-xs sm:text-sm text-amber-200/90 text-center"></span>
             <div id="lobby-demo-actions" class="hidden flex items-center gap-2">
-              <button id="btn-demo-add-bot" type="button" class="btn-celestial px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              <button id="btn-demo-add-bot" type="button" class="btn-celestial px-3.5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
                 ➕ <span data-i18n="demoAddBot">新增 AI 玩家</span>
               </button>
-              <button id="btn-demo-ready-all" type="button" class="btn-cyan px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              <button id="btn-demo-ready-all" type="button" class="btn-cyan px-3.5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
                 ✓ <span data-i18n="demoReadyAll">全體 AI 準備</span>
               </button>
             </div>
-            <button id="btn-host-start" type="button" disabled class="btn-gold w-full sm:w-auto px-7 py-2.5 rounded-2xl text-sm sm:text-base font-black tracking-wider cursor-pointer">
+            <button id="btn-host-start" type="button" disabled class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
               🚀 <span data-i18n="startMatch">開始遊戲</span>
             </button>
           </div>
 
           <!-- Player Controls -->
           <div id="lobby-player-controls" class="hidden w-full sm:w-auto">
-            <button id="btn-player-ready" type="button" class="btn-gold w-full sm:w-auto px-8 py-2.5 rounded-2xl text-sm sm:text-base font-black tracking-wider cursor-pointer">
+            <button id="btn-player-ready" type="button" class="btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
               ✋ <span id="btn-player-ready-text" data-i18n="pressReady">準備</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Player Roster Grid -->
-      <div class="genshin-panel rounded-3xl p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-bold text-sm text-amber-200 flex items-center gap-2">
+      <!-- Player Roster Grid (Supports up to 36 players neatly) -->
+      <div class="genshin-panel rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-amber-200 flex items-center gap-2">
             <span>⚔️</span>
             <span data-i18n="contestantsList">參賽者名單</span>
           </h3>
           <span class="text-xs text-slate-400" data-i18n="waitingAllReady">所有玩家按下準備後，主持即可開始遊戲</span>
         </div>
-        <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-[42vh] overflow-y-auto pr-1"></div>
+        <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
       </div>
     </section>
 
     <!-- -----------------------------------------------------------------------
-         PAGE 5: LIVE COMPETITION ARENA (10-Inch iPad Zero-Scroll Landscape!)
+         PAGE 5: LIVE COMPETITION ARENA (iPad Landscape Side-by-Side Layout!)
+         Left Sidebar: Live Leaderboard (Always visible without scrolling!)
+         Main Stage: Timer Dashboard + Cards + Buzz / Keypad without scrolling!
          ----------------------------------------------------------------------- -->
-    <section id="view-arena" class="hidden w-full flex-1 flex flex-col gap-2 sm:gap-2.5">
+    <section id="view-arena" class="hidden w-full flex-1 flex flex-col gap-3 sm:gap-4">
 
-      <!-- 1. Compact Glowing Digital Dashboard -->
-      <div class="timer-dashboard rounded-2xl p-2 sm:p-2.5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-1.5 items-center">
+      <!-- 1. Glowing Digital Dashboard -->
+      <div class="timer-dashboard rounded-2xl sm:rounded-3xl p-3 sm:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-center">
           <!-- Left: Round & Room -->
-          <div class="flex items-center justify-between md:justify-start gap-2.5">
+          <div class="flex items-center justify-between md:justify-start gap-3">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">
                   <span data-i18n="roundPrefix">回合</span> #<span id="arena-round-num">1</span>
                 </span>
-                <span id="arena-diff-pill" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-[11px] font-bold">Level 1</span>
+                <span id="arena-diff-pill" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold">Level 1</span>
               </div>
-              <div id="arena-room-title" class="font-bold text-xs sm:text-sm text-slate-100 mt-0.5 truncate max-w-[220px]">--</div>
+              <div id="arena-room-title" class="font-bold text-sm sm:text-base text-slate-100 mt-1 truncate max-w-[230px]">--</div>
             </div>
             <!-- Mobile Goal / Match Timer -->
-            <div class="px-2.5 py-0.5 rounded-xl bg-slate-900/85 border border-amber-300/35 text-right md:hidden">
-              <span id="arena-goal-label-m" class="block text-[9px] text-amber-200/80 uppercase">--</span>
-              <span id="arena-goal-value-m" class="font-digital text-sm font-extrabold text-amber-300">--</span>
+            <div class="px-3 py-1 rounded-xl bg-slate-900/85 border border-amber-300/35 text-right md:hidden">
+              <span id="arena-goal-label-m" class="block text-[10px] text-amber-200/80 uppercase">--</span>
+              <span id="arena-goal-value-m" class="font-digital text-base font-extrabold text-amber-300">--</span>
             </div>
           </div>
 
-          <!-- Center: Compact Digital Countdown + Neon Progress Bar -->
+          <!-- Center: Glowing Digital Countdown + Animated Neon Progress Bar -->
           <div class="flex flex-col items-center">
-            <div class="flex items-center gap-1.5">
-              <span id="timer-status-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-              <span id="timer-mode-label" class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-cyan-200" data-i18n="roundTimerLabel">回合搶答倒數</span>
+            <div class="flex items-center gap-2 mb-0.5">
+              <span id="timer-status-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span id="timer-mode-label" class="text-xs sm:text-sm font-bold tracking-wider uppercase text-cyan-200" data-i18n="roundTimerLabel">回合搶答倒數</span>
             </div>
-            <div id="timer-digital-readout" class="font-digital text-2xl sm:text-4xl font-black tracking-wider text-white leading-none my-0.5 drop-shadow-[0_0_14px_rgba(0,216,255,0.72)]">
+            <div id="timer-digital-readout" class="font-digital text-3xl sm:text-5xl font-black tracking-wider text-white drop-shadow-[0_0_16px_rgba(0,216,255,0.72)]">
               60.0
             </div>
-            <div class="timer-bar-track w-full max-w-sm h-2 rounded-full mt-1">
+            <div class="timer-bar-track w-full max-w-md h-2.5 rounded-full mt-1.5">
               <div id="timer-progress-bar" class="timer-bar-fill h-full rounded-full bg-cyan-400 text-cyan-400" style="width: 100%;"></div>
             </div>
           </div>
 
           <!-- Right: Desktop Match Timer / Target Score -->
-          <div class="hidden md:flex items-center justify-end gap-2.5">
-            <div class="px-3.5 py-1 rounded-xl bg-slate-900/85 border border-amber-300/40 text-right min-w-[130px]">
-              <span id="arena-goal-label" class="block text-[10px] text-amber-200/85 font-bold uppercase">--</span>
-              <span id="arena-goal-value" class="font-digital text-xl font-extrabold text-amber-300">--</span>
+          <div class="hidden md:flex items-center justify-end gap-3">
+            <div class="px-4 py-1.5 rounded-2xl bg-slate-900/85 border border-amber-300/40 text-right min-w-[144px]">
+              <span id="arena-goal-label" class="block text-[11px] text-amber-200/85 font-bold uppercase">--</span>
+              <span id="arena-goal-value" class="font-digital text-2xl font-extrabold text-amber-300">--</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. Main Split Arena Grid (10-Inch iPad Side-by-Side Zero-Scroll) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 flex-1 items-stretch">
+      <!-- 2. Main Split Arena Grid (Left: Live Leaderboard | Right: Cards + Buzz/Keypad) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 flex-1 items-start">
 
         <!-- LEFT SIDEBAR (md:col-span-4 lg:col-span-3): Live Esports Leaderboard -->
-        <aside class="md:col-span-4 lg:col-span-3 genshin-panel rounded-2xl p-2.5 sm:p-3 flex flex-col order-2 md:order-1">
-          <div class="flex items-center justify-between mb-1.5 pb-1.5 border-b border-amber-300/20">
-            <h3 class="font-bold text-xs text-amber-200 flex items-center gap-1">
+        <aside class="md:col-span-4 lg:col-span-3 genshin-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex flex-col order-2 md:order-1">
+          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-300/20">
+            <h3 class="font-bold text-xs sm:text-sm text-amber-200 flex items-center gap-1.5">
               <span>👑</span>
               <span data-i18n="scoreboardTitle">實時積分榜</span>
             </h3>
-            <span id="arena-alive-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-cyan-300 border border-cyan-400/30">0</span>
+            <span id="arena-alive-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-cyan-300 border border-cyan-400/30">0</span>
           </div>
 
           <!-- Compact Legend -->
-          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5 px-0.5">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5 px-1">
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-400 inline-block"></span><span data-i18n="legendLeader">領先者</span></span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-cyan-400 inline-block"></span><span data-i18n="legendSelf">你自己</span></span>
           </div>
 
-          <div id="arena-leaderboard-grid" class="grid grid-cols-2 md:grid-cols-1 gap-1.5 max-h-[54vh] overflow-y-auto pr-0.5"></div>
+          <div id="arena-leaderboard-grid" class="grid grid-cols-2 md:grid-cols-1 gap-2 max-h-[58vh] overflow-y-auto pr-0.5"></div>
         </aside>
 
         <!-- MAIN STAGE (md:col-span-8 lg:col-span-9): 4 Number Cards + Controls -->
-        <div id="arena-main-stage" class="md:col-span-8 lg:col-span-9 genshin-panel rounded-2xl p-3 sm:p-4 flex flex-col justify-between order-1 md:order-2">
+        <div id="arena-main-stage" class="md:col-span-8 lg:col-span-9 genshin-panel rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between order-1 md:order-2">
           <div>
-            <div class="flex items-center justify-between mb-1.5 sm:mb-2">
-              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-200">
+            <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-200">
                 <span>✦</span>
                 <span data-i18n="cardsStageTitle">本回合數字卡牌（每張卡牌須使用一次）</span>
               </div>
-              <div id="arena-phase-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/20 border border-cyan-300/40 text-cyan-200">--</div>
+              <div id="arena-phase-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/20 border border-cyan-300/40 text-cyan-200">--</div>
             </div>
 
-            <!-- 4 Sequential Reveal Cards (Compact on 10-inch iPad) -->
-            <div id="cards-container" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-xl mx-auto"></div>
+            <!-- 4 Large Sequential Reveal Cards (Automatically scales compactly during active keypad entry so iPad needs zero scrolling!) -->
+            <div id="cards-container" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-2xl mx-auto py-1"></div>
           </div>
 
           <!-- 3A. PLAYER CONTROLS (Hidden from Host!) -->
-          <div id="player-arena-controls" class="hidden mt-2.5 pt-2.5 border-t border-amber-300/20">
+          <div id="player-arena-controls" class="hidden mt-4 pt-4 border-t border-amber-300/20">
             <!-- Massive Pulsing 3D Buzz-In Button -->
-            <div id="player-buzz-zone" class="flex flex-col items-center justify-center py-1">
+            <div id="player-buzz-zone" class="flex flex-col items-center justify-center py-2">
               <div class="buzz-btn-wrapper">
                 <div class="buzz-pulse-ring"></div>
                 <div class="buzz-pulse-ring-2"></div>
-                <button id="btn-buzz-in" type="button" class="btn-buzz-giant px-8 py-3 flex items-center justify-center gap-2.5">
-                  <span class="text-2xl sm:text-3xl">⚡</span>
-                  <span class="font-fantasy text-xl sm:text-3xl font-black tracking-widest" data-i18n="buzzButton">搶答！</span>
+                <button id="btn-buzz-in" type="button" class="btn-buzz-giant px-10 py-4 flex items-center justify-center gap-3">
+                  <span class="text-3xl sm:text-4xl">⚡</span>
+                  <span class="font-fantasy text-2xl sm:text-4xl font-black tracking-widest" data-i18n="buzzButton">搶答！</span>
                 </button>
               </div>
-              <p class="text-[11px] sm:text-xs text-amber-200/85 mt-2.5 text-center" data-i18n="buzzHint">
+              <p class="text-xs sm:text-sm text-amber-200/85 mt-3.5 text-center" data-i18n="buzzHint">
                 答對 +1 分，答錯或超時 -1 分，扣至 0 分判負出局！
               </p>
             </div>
 
             <!-- Another Player Buzzed In -->
-            <div id="player-locked-zone" class="hidden text-center py-2.5">
-              <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-300/50 shadow-lg">
-                <span class="text-xl animate-bounce">🔥</span>
+            <div id="player-locked-zone" class="hidden text-center py-4">
+              <div class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-amber-500/15 border border-amber-300/50 shadow-lg">
+                <span class="text-2xl animate-bounce">🔥</span>
                 <div class="text-left">
-                  <div class="text-[11px] text-amber-200/80 font-bold uppercase" data-i18n="buzzLockedTitle">搶答已鎖定</div>
-                  <div class="text-sm sm:text-lg font-extrabold text-white">
+                  <div class="text-xs text-amber-200/80 font-bold uppercase" data-i18n="buzzLockedTitle">搶答已鎖定</div>
+                  <div class="text-base sm:text-xl font-extrabold text-white">
                     <span id="locked-buzzer-name" class="text-amber-300">--</span>
                     <span data-i18n="isAnswering"> 正在作答中...</span>
                   </div>
@@ -1172,39 +1119,39 @@
             </div>
 
             <!-- Eliminated Spectator Notice -->
-            <div id="player-eliminated-zone" class="hidden text-center py-2.5">
-              <div class="inline-flex flex-col items-center gap-0.5 px-5 py-2.5 rounded-2xl bg-rose-950/65 border border-rose-400/45">
-                <span class="text-xl">💀</span>
-                <span class="text-sm font-extrabold text-rose-200" data-i18n="youAreEliminated">已出局（扣至 0 分）</span>
-                <span class="text-[11px] text-rose-200/75" data-i18n="spectatingHint">你仍可同步觀看比賽與精彩重播。</span>
+            <div id="player-eliminated-zone" class="hidden text-center py-4">
+              <div class="inline-flex flex-col items-center gap-1 px-6 py-3.5 rounded-2xl bg-rose-950/65 border border-rose-400/45">
+                <span class="text-2xl">💀</span>
+                <span class="text-base font-extrabold text-rose-200" data-i18n="youAreEliminated">已出局（扣至 0 分）</span>
+                <span class="text-xs text-rose-200/75" data-i18n="spectatingHint">你仍可同步觀看比賽與精彩重播。</span>
               </div>
             </div>
 
-            <!-- Active Answering Player: Compact 10-Inch iPad Keypad (Zero Scrolling!) -->
-            <div id="player-keypad-zone" class="hidden max-w-xl mx-auto space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/40">
-                <div class="text-[11px] sm:text-xs font-extrabold text-emerald-200 flex items-center gap-1">
+            <!-- Active Answering Player: NO <input> FIELD! Fits cleanly on iPad without scrolling -->
+            <div id="player-keypad-zone" class="hidden max-w-2xl mx-auto space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40">
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-200 flex items-center gap-1.5">
                   <span>⚡</span>
                   <span data-i18n="yourTurnPrompt">搶答成功！點選數字卡牌與下方符號組成 24</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="hidden sm:inline text-[10px] text-cyan-200/85" data-i18n="cursorEditHint">點擊算式移動浮標修改</span>
-                  <div id="cards-used-indicator" class="px-2 py-0.2 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 border border-amber-300/40">0 / 4</div>
+                <div class="flex items-center gap-2">
+                  <span class="hidden sm:inline text-[11px] text-cyan-200/85" data-i18n="cursorEditHint">點擊算式移動浮標修改</span>
+                  <div id="cards-used-indicator" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-amber-300 border border-amber-300/40">0 / 4</div>
                 </div>
               </div>
 
-              <!-- Non-Editable Interactive Cursor Expression Builder Display -->
+              <!-- Non-Editable Interactive Cursor Expression Builder Display (Zero Keyboard) -->
               <div id="formula-display-box" contenteditable="false" aria-live="polite"
-                class="min-h-[50px] px-2.5 py-1.5 rounded-xl bg-slate-950/92 border-2 border-cyan-400/65 shadow-[inset_0_0_20px_rgba(0,216,255,0.18)] flex flex-wrap items-center justify-center gap-y-0.5 select-none cursor-pointer">
+                class="min-h-[68px] px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-slate-950/92 border-2 border-cyan-400/65 shadow-[inset_0_0_24px_rgba(0,216,255,0.18)] flex flex-wrap items-center justify-center gap-y-1 select-none cursor-pointer">
               </div>
 
-              <div id="formula-error-msg" class="hidden text-center text-[11px] font-bold text-rose-300 bg-rose-950/65 border border-rose-400/45 rounded-lg py-1 px-2.5"></div>
+              <div id="formula-error-msg" class="hidden text-center text-xs sm:text-sm font-bold text-rose-300 bg-rose-950/65 border border-rose-400/45 rounded-xl py-1.5 px-3"></div>
 
               <!-- Synced Quick 4-Card Tactile Buttons -->
-              <div id="keypad-cards-row" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+              <div id="keypad-cards-row" class="grid grid-cols-4 gap-2 sm:gap-2.5"></div>
 
-              <!-- 6 Compact 3D Pulsing Operator Buttons -->
-              <div class="grid grid-cols-6 gap-1.5 sm:gap-2">
+              <!-- 6 Massive 3D Pulsing Operator Buttons -->
+              <div class="grid grid-cols-6 gap-2 sm:gap-2.5">
                 <button type="button" data-op="+" class="op-key-3d">+</button>
                 <button type="button" data-op="-" class="op-key-3d">−</button>
                 <button type="button" data-op="*" class="op-key-3d">×</button>
@@ -1214,42 +1161,42 @@
               </div>
 
               <!-- Cursor Nudge (◀ ▶), Backspace (⌫), Clear (清空) -->
-              <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
-                <button type="button" id="btn-cursor-left" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_3px_0_#0f172a] text-xs flex items-center justify-center gap-1">
-                  <span class="text-sm leading-none">◀</span><span data-i18n="cursorLeft">左移</span>
+              <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                <button type="button" id="btn-cursor-left" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_4px_0_#0f172a] text-xs sm:text-sm flex items-center justify-center gap-1">
+                  <span class="text-base leading-none">◀</span><span data-i18n="cursorLeft">左移</span>
                 </button>
-                <button type="button" id="btn-cursor-right" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_3px_0_#0f172a] text-xs flex items-center justify-center gap-1">
-                  <span data-i18n="cursorRight">右移</span><span class="text-sm leading-none">▶</span>
+                <button type="button" id="btn-cursor-right" class="op-key-action bg-indigo-950/90 hover:bg-indigo-900 text-cyan-200 border-2 border-cyan-400/50 shadow-[0_4px_0_#0f172a] text-xs sm:text-sm flex items-center justify-center gap-1">
+                  <span data-i18n="cursorRight">右移</span><span class="text-base leading-none">▶</span>
                 </button>
-                <button type="button" id="btn-key-backspace" class="op-key-action bg-slate-800 hover:bg-slate-700 text-amber-100 border-2 border-slate-500/60 shadow-[0_3px_0_#0f172a] text-xs flex items-center justify-center gap-1">
+                <button type="button" id="btn-key-backspace" class="op-key-action bg-slate-800 hover:bg-slate-700 text-amber-100 border-2 border-slate-500/60 shadow-[0_4px_0_#0f172a] text-xs sm:text-sm flex items-center justify-center gap-1">
                   <span>⌫</span><span data-i18n="keyDelete">退格</span>
                 </button>
-                <button type="button" id="btn-key-clear" class="op-key-action bg-rose-950/90 hover:bg-rose-900 text-rose-200 border-2 border-rose-400/50 shadow-[0_3px_0_#4c0519] text-xs flex items-center justify-center gap-1">
+                <button type="button" id="btn-key-clear" class="op-key-action bg-rose-950/90 hover:bg-rose-900 text-rose-200 border-2 border-rose-400/50 shadow-[0_4px_0_#4c0519] text-xs sm:text-sm flex items-center justify-center gap-1">
                   <span>C</span><span data-i18n="keyClear">清空</span>
                 </button>
               </div>
 
               <!-- Prominent Full-Width Submit CTA -->
-              <button type="button" id="btn-key-submit" class="w-full op-key-action btn-gold py-2 text-sm sm:text-base font-black tracking-wider flex items-center justify-center gap-1.5">
+              <button type="button" id="btn-key-submit" class="w-full op-key-action btn-gold py-3 text-base sm:text-lg font-black tracking-wider flex items-center justify-center gap-2">
                 <span>✓</span><span data-i18n="keySubmit">提交答案</span>
               </button>
             </div>
           </div>
 
           <!-- 3B. HOST CONTROLS (NO Buzz Button & NO Math Keypad!) -->
-          <div id="host-arena-controls" class="hidden mt-3 pt-2.5 border-t border-amber-300/25 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <div class="text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div id="host-arena-controls" class="hidden mt-4 pt-4 border-t border-amber-300/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-sm sm:text-base font-bold text-cyan-200 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span id="host-live-status-text">--</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto">
-              <button id="btn-host-demo-sim" type="button" class="hidden btn-cyan px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+            <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+              <button id="btn-host-demo-sim" type="button" class="hidden btn-cyan px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">
                 🤖 <span data-i18n="demoSimBuzz">模擬玩家搶答</span>
               </button>
-              <button id="btn-host-next-q" type="button" class="btn-gold flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-black tracking-wide cursor-pointer">
+              <button id="btn-host-next-q" type="button" class="btn-gold flex-1 sm:flex-none px-6 py-3 rounded-2xl text-sm sm:text-base font-black tracking-wide cursor-pointer">
                 ⏭️ <span data-i18n="nextQuestion">下一題</span>
               </button>
-              <button id="btn-host-end-match" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950/85 hover:bg-rose-900 text-rose-200 border border-rose-400/45 transition cursor-pointer">
+              <button id="btn-host-end-match" type="button" class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-rose-950/85 hover:bg-rose-900 text-rose-200 border border-rose-400/45 transition cursor-pointer">
                 🏁 <span data-i18n="endMatch">結束比賽</span>
               </button>
             </div>
@@ -1289,57 +1236,58 @@
   </main>
 
   <!-- =========================================================================
-       PAGE 6 / SYNCHRONIZED OVERLAY: "精彩重播 (ACTION REPLAY)" (10-Inch iPad Fit)
+       PAGE 6 / SYNCHRONIZED OVERLAY: "精彩重播 (ACTION REPLAY)"
+       Clean Non-Overlapping Vertical Layout + Large Score Change Display
        ========================================================================= -->
-  <div id="overlay-action-replay" class="hidden fixed inset-0 z-40 bg-[#040714]/88 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
-    <div class="genshin-panel rounded-3xl w-full max-w-2xl p-4 sm:p-5 relative my-auto border-2 border-amber-300/65 shadow-[0_0_64px_rgba(221,180,96,0.3)] space-y-2.5">
+  <div id="overlay-action-replay" class="hidden fixed inset-0 z-40 bg-[#040714]/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="genshin-panel rounded-3xl w-full max-w-3xl p-5 sm:p-7 relative my-auto border-2 border-amber-300/65 shadow-[0_0_64px_rgba(221,180,96,0.3)] space-y-4">
 
       <!-- (a) Header Row: Title + Buzzing Player Name Pill -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-2 border-b border-amber-300/20">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-cyan-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-[11px] sm:text-xs font-extrabold tracking-widest uppercase">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-3 border-b border-amber-300/20">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-cyan-500/25 to-amber-500/20 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
           <span class="animate-pulse text-rose-400">●</span>
           <span data-i18n="actionReplayBanner">精彩重播 • ACTION REPLAY</span>
         </div>
-        <div id="replay-player-headline" class="px-3.5 py-1 rounded-full bg-slate-900/95 border border-cyan-300/45 text-xs sm:text-sm font-extrabold text-cyan-100 shadow-inner">--</div>
+        <div id="replay-player-headline" class="px-4 py-1.5 rounded-full bg-slate-900/95 border border-cyan-300/45 text-sm sm:text-base font-extrabold text-cyan-100 shadow-inner">--</div>
       </div>
 
-      <!-- (b) 4 Clear Number Cards Centered in a Row -->
-      <div id="replay-cards-row" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-xs sm:max-w-sm mx-auto"></div>
+      <!-- (b) 4 Large, Clear Number Cards Centered in a Row -->
+      <div id="replay-cards-row" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto"></div>
 
-      <!-- (c) Submitted Equation Box (100% Unobstructed) -->
-      <div id="replay-equation-box" class="rounded-2xl bg-slate-950/95 border-2 border-cyan-400/45 p-3 sm:p-3.5 min-h-[84px] flex flex-col items-center justify-center shadow-[inset_0_0_24px_rgba(0,216,255,0.12)]">
-        <div class="text-[10px] uppercase tracking-widest text-cyan-300/80 mb-1.5 font-bold" data-i18n="submittedFormulaLabel">提交算式</div>
-        <div id="replay-typewriter-box" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[38px]"></div>
-        <div id="replay-eval-result" class="mt-1 font-digital text-base sm:text-lg font-bold text-amber-200 opacity-0 transition-opacity duration-300"></div>
+      <!-- (c) Submitted Equation Box (100% Unobstructed — NO overlay stamps here!) -->
+      <div id="replay-equation-box" class="rounded-2xl bg-slate-950/95 border-2 border-cyan-400/45 p-4 sm:p-5 min-h-[108px] flex flex-col items-center justify-center shadow-[inset_0_0_24px_rgba(0,216,255,0.12)]">
+        <div class="text-[11px] uppercase tracking-widest text-cyan-300/80 mb-2 font-bold" data-i18n="submittedFormulaLabel">提交算式</div>
+        <div id="replay-typewriter-box" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[46px]"></div>
+        <div id="replay-eval-result" class="mt-2 font-digital text-lg sm:text-xl font-bold text-amber-200 opacity-0 transition-opacity duration-300"></div>
       </div>
 
       <!-- (d) Dedicated Stamp & Large Score Delta Row (BELOW Equation Box) -->
-      <div id="replay-verdict-row" class="hidden py-2 px-3 rounded-2xl bg-slate-900/75 border border-slate-700/70 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5">
+      <div id="replay-verdict-row" class="hidden py-3 px-4 rounded-2xl bg-slate-900/75 border border-slate-700/70 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
         <div id="replay-stamp-container" class="hidden flex items-center justify-center">
-          <div id="replay-stamp-badge" class="replay-stamp px-4 py-1.5 sm:px-6 sm:py-2 rounded-xl font-digital text-base sm:text-xl font-black tracking-widest uppercase">
+          <div id="replay-stamp-badge" class="replay-stamp px-5 py-2 sm:px-7 sm:py-2.5 rounded-2xl font-digital text-lg sm:text-2xl font-black tracking-widest uppercase">
             ANSWER CORRECT
           </div>
         </div>
         <div id="replay-score-delta" class="hidden flex items-center justify-center">
-          <span id="replay-score-delta-pill" class="inline-flex items-center gap-2 px-5 py-1.5 rounded-xl text-base sm:text-xl font-black tracking-wide shadow-lg"></span>
+          <span id="replay-score-delta-pill" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-lg sm:text-2xl font-black tracking-wide shadow-lg"></span>
         </div>
       </div>
 
-      <!-- (e) Teaching Reference Solution Box -->
-      <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-amber-950/80 border-2 border-amber-300/65 p-2.5 sm:p-3 text-center shadow-[0_0_22px_rgba(245,203,105,0.18)]">
-        <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider mb-1 flex items-center justify-center gap-1">
+      <!-- (e) Teaching Reference Solution Box (Displayed below Verdict Row on WRONG / TIME UP / ROUND ENDED) -->
+      <div id="replay-teaching-box" class="hidden rounded-2xl bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-amber-950/80 border-2 border-amber-300/65 p-4 text-center shadow-[0_0_22px_rgba(245,203,105,0.18)]">
+        <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
           <span>💡</span>
           <span data-i18n="teachingSolutionTitle">參考解法 / Reference Solution</span>
         </div>
-        <div id="replay-teaching-formula" class="font-digital text-lg sm:text-xl font-black text-amber-100 tracking-wide">--</div>
+        <div id="replay-teaching-formula" class="font-digital text-xl sm:text-2xl font-black text-amber-100 tracking-wide">--</div>
       </div>
 
       <!-- (f) Footer Control: Host Next Round / Player Waiting Status -->
-      <div class="flex flex-col items-center justify-center gap-1.5 pt-0.5">
-        <button id="btn-replay-host-next" type="button" class="hidden btn-gold w-full sm:w-auto px-8 py-2.5 rounded-2xl text-sm sm:text-base font-black tracking-wider cursor-pointer">
+      <div class="flex flex-col items-center justify-center gap-2 pt-1">
+        <button id="btn-replay-host-next" type="button" class="hidden btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer">
           ⏭️ <span id="btn-replay-host-next-text" data-i18n="nextQuestion">下一題</span>
         </button>
-        <div id="replay-player-wait" class="hidden text-xs text-cyan-200/90 flex items-center gap-2 py-1">
+        <div id="replay-player-wait" class="hidden text-xs sm:text-sm text-cyan-200/90 flex items-center gap-2 py-2">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
           <span data-i18n="waitingHostNext">等待主持按下「下一題」...</span>
         </div>
@@ -1568,24 +1516,8 @@ service cloud.firestore {
         createAndEnterLobby: "建立房間並進入大廳",
         creatingRoom: "正在建立房間...",
         localDemoCta: "進入離線演示模式 (Offline Demo Mode)",
-        resumeBannerTitle: "偵測到未結束的比賽連線",
-        resumeNowBtn: "立即重連繼續",
-        dismissBtn: "忽略",
-        hostReconnectBtn: "主持斷線重連",
-        hostReconnectTitle: "主持人斷線重連現有房間",
-        hostReconnectDesc: "輸入原房間名稱（及密碼）即可接管並繼續當前比賽進度，或直接點選下方活躍房間：",
-        reconnectRoomSubmit: "重連進入房間",
-        cleanGhostRoomsBtn: "清除幽靈房間",
-        cleanGhostConfirmTitle: "清除幽靈房間",
-        cleanGhostConfirmMsg: "系統將自動清除所有已結束、無人或長時間無活動的幽靈房間（共 {n} 間）。是否立即執行？",
-        cleanGhostDone: "已清除 {n} 個幽靈房間！",
-        noGhostRoomsFound: "目前沒有需要清除的幽靈房間。",
-        duplicateRoomNameErr: "房間名稱「{name}」已存在且正在使用中！請使用其他名稱，或點選上方「主持斷線重連」恢復原房間。",
-        reconnectedPlayerToast: "歡迎回來，{name}！已恢復你的分數（{score} 分）與當前遊戲進度。",
-        reconnectedHostToast: "已成功重連並接管房間「{name}」！",
-        inProgressBadge: "比賽進行中（可重連）",
         joinArenaTitle: "加入房間",
-        joinArenaSub: "輸入玩家名稱與房間資訊（斷線後輸入相同房間與名稱可繼續當前遊戲）",
+        joinArenaSub: "輸入玩家名稱與房間資訊，或點選右側即時開放房間",
         playerNameLabel: "玩家名稱 *",
         playerNamePlaceholder: "輸入你的參賽暱稱",
         joinRoomNameLabel: "房間名稱 *",
@@ -1733,24 +1665,8 @@ service cloud.firestore {
         createAndEnterLobby: "Create Room & Enter Lobby",
         creatingRoom: "Creating Room...",
         localDemoCta: "Launch Offline Demo Mode",
-        resumeBannerTitle: "Active Match Session Detected",
-        resumeNowBtn: "Reconnect Now",
-        dismissBtn: "Dismiss",
-        hostReconnectBtn: "Host Reconnect",
-        hostReconnectTitle: "Reconnect Host to Existing Room",
-        hostReconnectDesc: "Enter your previous Room Name (and Password) to reclaim host control and resume the live match:",
-        reconnectRoomSubmit: "Reclaim Room",
-        cleanGhostRoomsBtn: "Clean Ghost Rooms",
-        cleanGhostConfirmTitle: "Clean Up Ghost Rooms",
-        cleanGhostConfirmMsg: "Remove {n} stale, empty, or finished ghost room(s) from the server?",
-        cleanGhostDone: "Cleaned up {n} ghost room(s)!",
-        noGhostRoomsFound: "No ghost rooms found right now.",
-        duplicateRoomNameErr: "Room name \"{name}\" is already active! Choose another name, or click \"Host Reconnect\" above to resume it.",
-        reconnectedPlayerToast: "Welcome back, {name}! Restored your score ({score} pts) and live match progress.",
-        reconnectedHostToast: "Reconnected and reclaimed host control of \"{name}\"!",
-        inProgressBadge: "Live Match (Reconnectable)",
         joinArenaTitle: "Join Room",
-        joinArenaSub: "Enter player & room name (re-enter the same names after disconnect to resume)",
+        joinArenaSub: "Enter your name and room details, or click an open room on the right",
         playerNameLabel: "Player Name *",
         playerNamePlaceholder: "Enter your nickname",
         joinRoomNameLabel: "Room Name *",
@@ -2276,9 +2192,11 @@ service cloud.firestore {
     let unsubCurrentRoom = null;
     let unsubRoomPlayers = null;
     let tickInterval = null;
-    let heartbeatInterval = null;
     let timeoutActionGuard = null;
 
+    /* =========================================================================
+       6. VIEW NAVIGATION, MODALS & DIAGNOSTIC OVERLAY
+       ========================================================================= */
     function setView(viewName) {
       state.view = viewName;
       const views = ['landing', 'host-setup', 'player-browse', 'lobby', 'arena', 'finished'];
@@ -2287,18 +2205,12 @@ service cloud.firestore {
         if (el) el.classList.toggle('hidden', v !== viewName);
       });
       document.getElementById('btn-leave-room').classList.toggle('hidden', !['lobby', 'arena', 'finished'].includes(viewName));
-      if (viewName === 'landing') checkAndRenderResumeBanner();
     }
 
     function updateConnBadge(status) {
       const dot = document.getElementById('conn-dot');
       const txt = document.getElementById('conn-text');
-      if (!dot || !txt) return;
-      if (status === 'connected') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.dataset.i18n = 'connected';
-        txt.textContent = t('connected');
-      } else if (status === 'demo') {
+      if (status === 'demo') {
         dot.className = 'w-2 h-2 rounded-full bg-cyan-400';
         txt.dataset.i18n = 'demoMode';
         txt.textContent = t('demoMode');
@@ -2307,153 +2219,24 @@ service cloud.firestore {
         txt.dataset.i18n = 'connError';
         txt.textContent = t('connError');
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        txt.dataset.i18n = 'connecting';
-        txt.textContent = t('connecting');
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.dataset.i18n = 'connected';
+        txt.textContent = t('connected');
       }
     }
 
-    const SESSION_STORAGE_KEY = 'chmath24_active_session_v1';
-
-    /* =========================================================================
-       6. SESSION PERSISTENCE (RECONNECT AFTER DISCONNECT / REFRESH)
-       ========================================================================= */
-    function saveActiveSession(payload) {
-      try {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-          ...payload,
-          clientId: state.clientId,
-          savedAt: Date.now()
-        }));
-      } catch (_) {}
-    }
-
-    function loadActiveSession() {
-      try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.roomId || !parsed.role) return null;
-        if (Date.now() - (parsed.savedAt || 0) > 6 * 60 * 60 * 1000) {
-          clearActiveSession();
-          return null;
-        }
-        return parsed;
-      } catch {
-        return null;
-      }
-    }
-
-    function clearActiveSession() {
-      try {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-      } catch (_) {}
-    }
-
-    function checkAndRenderResumeBanner() {
-      const banner = document.getElementById('resume-session-banner');
-      const desc = document.getElementById('resume-session-desc');
-      if (!banner || !desc) return;
-
-      const saved = loadActiveSession();
-      if (!saved || saved.isDemo) {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      // If rooms list already loaded, verify the saved room is still active
-      if (state.allRooms.length > 0) {
-        const liveRoom = state.allRooms.find(r => r.id === saved.roomId && r.status !== 'finished');
-        if (!liveRoom) {
-          clearActiveSession();
-          banner.classList.add('hidden');
-          return;
-        }
-      }
-
-      const roleLabel = saved.role === 'host' ? t('roleHostTitle') : `${t('rolePlayerTitle')} (${saved.playerName || ''})`;
-      desc.textContent = `${saved.roomName || saved.roomId} • ${roleLabel}`;
-      banner.classList.remove('hidden');
-    }
-
-    async function executeResumeSavedSession() {
-      const saved = loadActiveSession();
-      if (!saved) return;
-
-      try {
-        await softAuthDonePromise;
-        let room = state.allRooms.find(r => r.id === saved.roomId);
-        if (!room) {
-          const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_TIMEOUT');
-          snap.forEach(d => {
-            if (d.id === saved.roomId) room = { id: d.id, ...d.data() };
-          });
-        }
-
-        if (!room || room.status === 'finished') {
-          clearActiveSession();
-          document.getElementById('resume-session-banner').classList.add('hidden');
-          showToast(t('roomNotFound'), 'error');
-          return;
-        }
-
-        if (saved.role === 'host') {
-          state.localDemoMode = false;
-          state.role = 'host';
-          state.currentRoom = room;
-          await updateDoc(roomDocRef(room.id), {
-            hostId: state.userId,
-            hostLastSeen: Date.now(),
-            updatedAt: Date.now()
-          }).catch(() => {});
-          saveActiveSession({ roomId: room.id, roomName: room.name, role: 'host' });
-          subscribeToRoom(room.id);
-          startHeartbeat();
-          showToast(t('reconnectedHostToast', { name: room.name }), 'success');
-          SoundFX.playBuzz();
-        } else {
-          document.getElementById('input-player-name').value = saved.playerName || '';
-          document.getElementById('input-join-room-name').value = room.name || '';
-          document.getElementById('input-join-password').value = room.password || '';
-          state.selectedJoinRoomId = room.id;
-          await performPlayerJoinOrReconnect(saved.playerName, room.name, room.password || '', room.id);
-        }
-      } catch (err) {
-        console.error('Resume session error:', err);
-        showToast('Reconnect failed: ' + (err?.message || 'error'), 'error');
-      }
-    }
-
-    /* =========================================================================
-       7. MODALS, DIAGNOSTIC DIALOG & TOASTS
-       ========================================================================= */
-    function showDiagnosticModal(reasonText) {
+    function showDiagnosticModal(reasonStr) {
+      const fullReason = lastAuthError ? `${reasonStr} (Auth: ${lastAuthError})` : reasonStr;
       document.getElementById('diag-title').textContent = t('diagTitle');
-      document.getElementById('diag-reason').textContent = reasonText;
+      document.getElementById('diag-reason').textContent = `Error: ${fullReason}`;
       document.getElementById('diag-explain').textContent = t('diagExplain');
       document.getElementById('diag-rules-code').textContent = FIRESTORE_RULES_SNIPPET;
       document.getElementById('diag-modal-backdrop').classList.remove('hidden');
+      updateConnBadge('error');
     }
 
     function hideDiagnosticModal() {
       document.getElementById('diag-modal-backdrop').classList.add('hidden');
-    }
-
-    function copyFirestoreRules() {
-      const ta = document.createElement('textarea');
-      ta.value = FIRESTORE_RULES_SNIPPET;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(t('rulesCopied'), 'success');
-      } catch (_) {
-        showToast('Copy failed', 'error');
-      }
-      document.body.removeChild(ta);
     }
 
     function showToast(msg, type = 'info') {
@@ -2464,14 +2247,14 @@ service cloud.firestore {
         success: 'bg-emerald-950/95 border-emerald-400/70 text-emerald-100',
         error: 'bg-rose-950/95 border-rose-400/70 text-rose-100'
       };
-      div.className = `px-4 py-2.5 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold text-center backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+      div.className = `px-4 py-3 rounded-2xl border shadow-2xl text-sm font-bold text-center backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
       div.textContent = msg;
       container.appendChild(div);
       setTimeout(() => {
         div.style.opacity = '0';
         div.style.transform = 'translateY(8px)';
         setTimeout(() => div.remove(), 300);
-      }, 3000);
+      }, 2800);
     }
 
     function showModal({ icon = '✦', title, message, showCancel = false }) {
@@ -2496,124 +2279,26 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       8. FIRESTORE LISTENERS, HEARTBEAT & GHOST ROOM CLEANUP
+       7. FIRESTORE LISTENERS (Awaits Anonymous Auth before attaching)
        ========================================================================= */
-    function isGhostRoom(room, now = Date.now()) {
-      const lastActivity = Math.max(room.updatedAt || 0, room.hostLastSeen || 0, room.createdAt || 0);
-      const ageMs = now - lastActivity;
-      if (room.status === 'finished' && ageMs > 10 * 60 * 1000) return true;
-      if (room.status === 'lobby' && (room.playerCount || 0) === 0 && ageMs > 15 * 60 * 1000) return true;
-      if (ageMs > 2 * 60 * 60 * 1000) return true;
-      return false;
-    }
-
-    async function deleteRoomAndPlayers(roomId) {
-      try {
-        const pSnap = await getDocs(roomPlayersColRef(roomId));
-        await Promise.all(pSnap.docs.map(d => deleteDoc(d.ref).catch(() => {})));
-      } catch (_) {}
-      await deleteDoc(roomDocRef(roomId)).catch(() => {});
-    }
-
-    async function autoCleanupStaleGhostRooms(rooms) {
-      const now = Date.now();
-      const veryStale = rooms.filter(r => {
-        const last = Math.max(r.updatedAt || 0, r.hostLastSeen || 0, r.createdAt || 0);
-        return (now - last) > 90 * 60 * 1000;
-      });
-      for (const r of veryStale.slice(0, 8)) {
-        deleteRoomAndPlayers(r.id).catch(() => {});
-      }
-    }
-
-    async function handleCleanGhostRooms() {
-      try {
-        await softAuthDonePromise;
-        const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_TIMEOUT');
-        const all = [];
-        snap.forEach(d => all.push({ id: d.id, ...d.data() }));
-
-        const now = Date.now();
-        // Identify ghost rooms + older duplicate rooms sharing an active name
-        const sortedByRecent = [...all].sort((a, b) =>
-          Math.max(b.updatedAt || 0, b.createdAt || 0) - Math.max(a.updatedAt || 0, a.createdAt || 0)
-        );
-        const seenActiveNames = new Set();
-        const ghosts = [];
-
-        for (const r of sortedByRecent) {
-          const norm = (r.name || '').trim().toLowerCase();
-          if (isGhostRoom(r, now)) {
-            ghosts.push(r);
-          } else if (norm && seenActiveNames.has(norm) && (r.playerCount || 0) === 0) {
-            ghosts.push(r);
-          } else if (norm) {
-            seenActiveNames.add(norm);
-          }
-        }
-
-        if (!ghosts.length) {
-          showToast(t('noGhostRoomsFound'), 'info');
-          return;
-        }
-
-        const ok = await showModal({
-          icon: '🧹',
-          title: t('cleanGhostConfirmTitle'),
-          message: t('cleanGhostConfirmMsg', { n: ghosts.length }),
-          showCancel: true
-        });
-        if (!ok) return;
-
-        await Promise.all(ghosts.map(g => deleteRoomAndPlayers(g.id)));
-        showToast(t('cleanGhostDone', { n: ghosts.length }), 'success');
-        SoundFX.playKeyTap();
-      } catch (err) {
-        console.error('Clean ghost rooms error:', err);
-        showToast('Cleanup error: ' + (err?.message || 'failed'), 'error');
-      }
-    }
-
-    function startRoomsBrowserListener() {
+    async function startRoomsBrowserListener() {
+      if (unsubRooms || state.localDemoMode) return;
+      await softAuthDonePromise;
       if (unsubRooms || state.localDemoMode) return;
       try {
         unsubRooms = onSnapshot(roomsColRef(), (snap) => {
           const list = [];
           snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-          list.sort((a, b) => Math.max(b.updatedAt || 0, b.createdAt || 0) - Math.max(a.updatedAt || 0, a.createdAt || 0));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           state.allRooms = list;
-          updateConnBadge('connected');
-          autoCleanupStaleGhostRooms(list);
-
-          if (state.view === 'landing') checkAndRenderResumeBanner();
+          if (!state.localDemoMode) updateConnBadge('connected');
           if (state.view === 'player-browse') renderRoomBrowser();
-          if (state.view === 'host-setup') renderHostActiveRoomsPills();
         }, (err) => {
-          console.warn('Rooms snapshot error:', err?.code || err?.message);
+          console.warn('Rooms listener error:', err?.code || err?.message);
           if (!state.localDemoMode) updateConnBadge('error');
         });
       } catch (err) {
         console.warn('Could not attach rooms listener:', err);
-      }
-    }
-
-    function startHeartbeat() {
-      stopHeartbeat();
-      if (state.localDemoMode) return;
-      heartbeatInterval = setInterval(() => {
-        if (!state.currentRoomId || !state.currentRoom) return;
-        if (state.role === 'host') {
-          updateDoc(roomDocRef(state.currentRoomId), { hostLastSeen: Date.now() }).catch(() => {});
-        } else if (state.role === 'player' && state.userId) {
-          updateDoc(roomPlayerDocRef(state.currentRoomId, state.userId), { lastSeen: Date.now() }).catch(() => {});
-        }
-      }, 15000);
-    }
-
-    function stopHeartbeat() {
-      if (heartbeatInterval) {
-        clearInterval(heartbeatInterval);
-        heartbeatInterval = null;
       }
     }
 
@@ -2629,7 +2314,6 @@ service cloud.firestore {
       unsubCurrentRoom = onSnapshot(roomDocRef(roomId), (snap) => {
         if (!snap.exists()) {
           if (state.role === 'player' && state.currentRoomId === roomId) {
-            clearActiveSession();
             leaveCurrentRoom(false).then(() => {
               showModal({ icon: '🚪', title: t('hostClosedTitle'), message: t('hostClosedMsg') });
             });
@@ -2650,7 +2334,7 @@ service cloud.firestore {
         let foundSelf = false;
         snap.forEach(d => {
           const p = { id: d.id, ...d.data() };
-          if (p.playerId === state.userId) {
+          if (p.playerId === state.clientId) {
             foundSelf = true;
             if (p.kicked) amKicked = true;
           }
@@ -2658,7 +2342,7 @@ service cloud.firestore {
         });
 
         if (state.role === 'player' && state.currentRoomId === roomId) {
-          if (amKicked || (!foundSelf && state.roomPlayers.some(p => p.playerId === state.userId))) {
+          if (amKicked || (!foundSelf && state.roomPlayers.some(p => p.playerId === state.clientId))) {
             handleBeingKicked();
             return;
           }
@@ -2690,7 +2374,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       9. HOST SETUP, UNIQUE ROOM NAME ENFORCEMENT & HOST RECONNECT
+       8. HOST SETUP DROPDOWNS & CREATE ROOM (With Offline Demo Mode Fallback)
        ========================================================================= */
     function populateHostSelectOptions() {
       const d = state.hostDraft;
@@ -2732,8 +2416,8 @@ service cloud.firestore {
       const activeCls = 'bg-amber-500/20 border-amber-300 text-amber-100 shadow-[0_0_14px_rgba(245,203,105,0.3)]';
       const idleCls = 'bg-slate-900/75 border-slate-700 text-slate-300 hover:border-slate-500';
 
-      document.getElementById('mode-btn-timed').className = `px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
-      document.getElementById('mode-btn-target').className = `px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
+      document.getElementById('mode-btn-timed').className = `px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'timed' ? activeCls : idleCls}`;
+      document.getElementById('mode-btn-target').className = `px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${d.mode === 'target' ? activeCls : idleCls}`;
 
       document.getElementById('panel-timed-settings').classList.toggle('hidden', d.mode !== 'timed');
       document.getElementById('panel-target-settings').classList.toggle('hidden', d.mode !== 'target');
@@ -2746,7 +2430,7 @@ service cloud.firestore {
 
       document.querySelectorAll('.diff-btn').forEach(btn => {
         const isSel = btn.dataset.diff === d.difficulty;
-        btn.className = `diff-btn p-2.5 rounded-xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
+        btn.className = `diff-btn p-3 rounded-xl border-2 text-left transition cursor-pointer ${isSel ? activeCls : idleCls}`;
       });
     }
 
@@ -2759,8 +2443,7 @@ service cloud.firestore {
         name: roomName,
         password: password || '',
         hasPassword: Boolean(password),
-        hostId: state.userId,
-        hostLastSeen: Date.now(),
+        hostId: state.clientId,
         status: 'lobby',
         playerCount: 0,
         settings: {
@@ -2805,31 +2488,6 @@ service cloud.firestore {
 
       try {
         await softAuthDonePromise;
-        state.userId = auth.currentUser?.uid || state.clientId;
-
-        // Enforce unique active room names!
-        const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_ROOMS_TIMEOUT');
-        const now = Date.now();
-        let duplicateActive = null;
-        snap.forEach(d => {
-          const data = { id: d.id, ...d.data() };
-          if ((data.name || '').trim().toLowerCase() === roomName.toLowerCase() && data.status !== 'finished') {
-            if (isGhostRoom(data, now)) {
-              // Clean up ghost room with same name automatically
-              deleteRoomAndPlayers(data.id).catch(() => {});
-            } else {
-              duplicateActive = data;
-            }
-          }
-        });
-
-        if (duplicateActive) {
-          showToast(t('duplicateRoomNameErr', { name: roomName }), 'error');
-          document.getElementById('host-reconnect-drawer').classList.remove('hidden');
-          document.getElementById('input-reconnect-room-name').value = duplicateActive.name;
-          renderHostActiveRoomsPills();
-          return;
-        }
 
         buildPuzzlePools();
         const roomId = 'R_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
@@ -2842,94 +2500,19 @@ service cloud.firestore {
         state.recentPuzzleKeys = [];
         state.currentRoom = { id: roomId, ...roomData };
         state.roomPlayers = [];
-        saveActiveSession({ roomId, roomName, role: 'host' });
+        updateConnBadge('connected');
         subscribeToRoom(roomId);
-        startHeartbeat();
         setView('lobby');
         renderLobby();
         SoundFX.playBuzz();
       } catch (err) {
         console.error('Create room failed:', err);
-        const reason = err?.code || err?.message || 'Unknown error';
+        const reason = err?.code || err?.message || 'permission-denied';
         showDiagnosticModal(reason);
       } finally {
         btn.disabled = false;
         spinner.classList.add('hidden');
         btnText.textContent = t('createAndEnterLobby');
-      }
-    }
-
-    function renderHostActiveRoomsPills() {
-      const wrap = document.getElementById('host-active-rooms-pills');
-      if (!wrap) return;
-      const now = Date.now();
-      const active = state.allRooms.filter(r => r.status !== 'finished' && !isGhostRoom(r, now));
-      if (!active.length) {
-        wrap.innerHTML = '';
-        return;
-      }
-      wrap.innerHTML = active.slice(0, 8).map(r => `
-        <button type="button" data-reclaim-name="${escapeAttr(r.name)}"
-          class="px-3 py-1 rounded-full bg-slate-900/90 hover:bg-cyan-900/60 border border-cyan-300/40 text-xs text-cyan-100 font-bold flex items-center gap-1.5 cursor-pointer transition">
-          <span>${r.hasPassword ? '🔒' : '🟢'}</span>
-          <span>${escapeHtml(r.name)}</span>
-          <span class="text-[10px] text-amber-300">(${r.playerCount || 0}/36)</span>
-        </button>`).join('');
-
-      wrap.querySelectorAll('[data-reclaim-name]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('input-reconnect-room-name').value = btn.dataset.reclaimName;
-          SoundFX.playKeyTap();
-        });
-      });
-    }
-
-    async function handleHostReconnect() {
-      const rName = document.getElementById('input-reconnect-room-name').value.trim();
-      const rPass = document.getElementById('input-reconnect-room-pass').value.trim();
-      if (!rName) {
-        showToast(t('enterRoomNameFirst'), 'error');
-        return;
-      }
-
-      try {
-        await softAuthDonePromise;
-        state.userId = auth.currentUser?.uid || state.clientId;
-        const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_TIMEOUT');
-        let targetRoom = null;
-        snap.forEach(d => {
-          const data = { id: d.id, ...d.data() };
-          if ((data.name || '').trim().toLowerCase() === rName.toLowerCase() && data.status !== 'finished') {
-            targetRoom = data;
-          }
-        });
-
-        if (!targetRoom) {
-          showToast(t('roomNotFound'), 'error');
-          return;
-        }
-        if (targetRoom.hasPassword && targetRoom.password && rPass !== targetRoom.password) {
-          showToast(t('wrongPassword'), 'error');
-          return;
-        }
-
-        await updateDoc(roomDocRef(targetRoom.id), {
-          hostId: state.userId,
-          hostLastSeen: Date.now(),
-          updatedAt: Date.now()
-        });
-
-        state.localDemoMode = false;
-        state.role = 'host';
-        state.currentRoom = { ...targetRoom, hostId: state.userId };
-        saveActiveSession({ roomId: targetRoom.id, roomName: targetRoom.name, role: 'host' });
-        subscribeToRoom(targetRoom.id);
-        startHeartbeat();
-        showToast(t('reconnectedHostToast', { name: targetRoom.name }), 'success');
-        SoundFX.playBuzz();
-      } catch (err) {
-        console.error('Host reconnect failed:', err);
-        showToast('Error: ' + (err?.message || 'Reconnect failed'), 'error');
       }
     }
 
@@ -2941,7 +2524,6 @@ service cloud.firestore {
 
       state.localDemoMode = true;
       state.role = 'host';
-      state.userId = state.clientId;
       const roomId = 'DEMO_' + Date.now().toString(36);
       const roomData = buildRoomObjectFromDraft(roomId, roomName, password);
       const baseScore = roomData.settings.baseScore;
@@ -2960,30 +2542,45 @@ service cloud.firestore {
       SoundFX.playBuzz();
     }
 
+    function demoAddBotPlayer() {
+      if (!state.localDemoMode || state.roomPlayers.length >= 36) return;
+      const idx = state.roomPlayers.length + 1;
+      const baseScore = state.currentRoom?.settings?.baseScore ?? 5;
+      state.roomPlayers.push({
+        playerId: `bot_${Date.now()}_${idx}`,
+        name: currentLang === 'zh' ? `選手 ${idx} (AI)` : `Bot #${idx}`,
+        ready: false,
+        score: baseScore,
+        eliminated: false,
+        kicked: false,
+        joinedAt: Date.now()
+      });
+      SoundFX.playKeyTap();
+      renderLobby();
+    }
+
+    function demoReadyAllBots() {
+      if (!state.localDemoMode) return;
+      state.roomPlayers.forEach(p => { p.ready = true; });
+      SoundFX.playKeyTap();
+      renderLobby();
+    }
+
     /* =========================================================================
-       10. PLAYER ROOM BROWSER, JOIN & DISCONNECT RECONNECT
+       9. PLAYER JOIN PAGE (2-Column: Form + Live Open Rooms List)
        ========================================================================= */
     function renderRoomBrowser() {
       const container = document.getElementById('rooms-list-container');
-      const now = Date.now();
-      const seenNames = new Set();
-      const visibleRooms = [];
-
-      for (const r of state.allRooms) {
-        if (r.status === 'finished' || isGhostRoom(r, now)) continue;
-        const norm = (r.name || '').trim().toLowerCase();
-        if (norm && seenNames.has(norm)) continue;
-        if (norm) seenNames.add(norm);
-        visibleRooms.push(r);
-      }
+      const cutoff = Date.now() - 8 * 60 * 60 * 1000;
+      const visibleRooms = state.allRooms.filter(r => (r.createdAt || 0) >= cutoff && r.status === 'lobby');
 
       document.getElementById('room-count-badge').textContent = String(visibleRooms.length);
 
       if (!visibleRooms.length) {
         container.innerHTML = `
-          <div class="col-span-full py-10 text-center text-slate-400 border border-dashed border-amber-300/25 rounded-2xl bg-slate-950/40">
+          <div class="col-span-full py-12 text-center text-slate-400 border border-dashed border-amber-300/25 rounded-2xl bg-slate-950/40">
             <div class="text-3xl mb-2">🌌</div>
-            <div class="text-xs sm:text-sm px-4">${t('noRoomsYet')}</div>
+            <div class="text-sm px-4">${t('noRoomsYet')}</div>
           </div>`;
         return;
       }
@@ -2993,36 +2590,33 @@ service cloud.firestore {
       container.innerHTML = visibleRooms.map(room => {
         const count = room.playerCount ?? 0;
         const isFull = count >= 36;
-        const isLive = room.status === 'playing' || room.status === 'replay';
         const isSelected = state.selectedJoinRoomId === room.id || (typedName && (room.name || '').toLowerCase() === typedName);
         const modeText = room.settings?.mode === 'timed'
           ? `⏱️ ${room.settings.timeLimitMin}${t('unitMinutes')}`
           : `🏆 ${room.settings?.baseScore}➔${room.settings?.targetScore}${t('unitPoints')}`;
         const diffText = room.settings?.difficulty === 'level1' ? 'Level 1' : room.settings?.difficulty === 'level2' ? 'Level 2' : t('diffMixed');
 
-        const statusBadge = isLive
-          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-amber-500/25 text-amber-200 border border-amber-300/45">${t('inProgressBadge')}</span>`
-          : isFull
-            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-rose-500/20 text-rose-300 border border-rose-400/30">${t('roomFull')}</span>`
-            : isSelected
-              ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-cyan-500/25 text-cyan-200 border border-cyan-300/50">${t('selectedBadge')}</span>`
-              : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${t('waitingLobby')}</span>`;
-
         return `
           <button type="button" data-pick-room="${room.id}" data-pick-name="${escapeAttr(room.name)}"
-            class="text-left player-card-dark rounded-2xl p-3 flex flex-col justify-between gap-2 cursor-pointer transition hover:border-cyan-300/70 ${isSelected ? 'player-card-self' : ''}">
-            <div class="flex items-start justify-between gap-1.5 w-full">
-              <div class="font-extrabold text-sm text-amber-100 truncate">
+            class="text-left player-card-dark rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 cursor-pointer transition hover:border-cyan-300/70 ${isSelected ? 'player-card-self' : ''}">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="font-extrabold text-sm sm:text-base text-amber-100 truncate">
                 ${room.hasPassword ? '🔒 ' : ''}${escapeHtml(room.name)}
               </div>
-              ${statusBadge}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
+                isFull ? 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                : isSelected ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-300/50'
+                : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+              }">
+                ${isFull ? t('roomFull') : isSelected ? t('selectedBadge') : t('waitingLobby')}
+              </span>
             </div>
-            <div class="flex flex-wrap gap-1 text-[11px] text-slate-300">
+            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
               <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">${modeText}</span>
               <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">⚡ ${room.settings?.inputTimeSec || 20}s</span>
               <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700">🎯 ${diffText}</span>
             </div>
-            <div class="flex items-center justify-between w-full pt-1 border-t border-slate-800/80">
+            <div class="flex items-center justify-between w-full pt-1.5 border-t border-slate-800/80">
               <span class="font-digital text-xs font-bold text-cyan-300">👥 ${count} / 36</span>
               <span class="text-[11px] text-amber-200/80 font-bold">➔</span>
             </div>
@@ -3037,117 +2631,6 @@ service cloud.firestore {
           renderRoomBrowser();
         });
       });
-    }
-
-    async function performPlayerJoinOrReconnect(playerName, targetRoomName, enteredPass, preferredRoomId = null) {
-      await softAuthDonePromise;
-      state.userId = auth.currentUser?.uid || state.clientId;
-
-      const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_ROOMS_TIMEOUT');
-      const allLive = [];
-      snap.forEach(d => {
-        const data = { id: d.id, ...d.data() };
-        if (data.status !== 'finished') allLive.push(data);
-      });
-
-      let room = preferredRoomId
-        ? allLive.find(r => r.id === preferredRoomId && (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase())
-        : null;
-      if (!room) {
-        room = allLive.find(r => (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase());
-      }
-
-      if (!room) {
-        showToast(t('roomNotFound'), 'error');
-        return;
-      }
-      if (room.hasPassword && room.password && enteredPass !== room.password) {
-        showToast(t('wrongPassword'), 'error');
-        document.getElementById('input-join-password').focus();
-        return;
-      }
-
-      // Check existing players in room for reconnect by matching playerName
-      const playersSnap = await withTimeout(getDocs(roomPlayersColRef(room.id)), 7000, 'FETCH_PLAYERS_TIMEOUT');
-      let activeCount = 0;
-      let existingPlayerDoc = null;
-
-      playersSnap.forEach(d => {
-        const p = { docId: d.id, ...d.data() };
-        if (!p.kicked) {
-          activeCount++;
-          if ((p.name || '').trim().toLowerCase() === playerName.toLowerCase()) {
-            existingPlayerDoc = p;
-          }
-        }
-      });
-
-      if (existingPlayerDoc) {
-        // Reconnect existing player and preserve their score, ready, and eliminated state!
-        const preservedScore = existingPlayerDoc.score ?? (room.settings?.baseScore ?? 5);
-        const preservedEliminated = Boolean(existingPlayerDoc.eliminated || preservedScore <= 0);
-        const preservedReady = Boolean(existingPlayerDoc.ready);
-
-        if (existingPlayerDoc.docId !== state.userId) {
-          await deleteDoc(roomPlayerDocRef(room.id, existingPlayerDoc.docId)).catch(() => {});
-        }
-
-        await withTimeout(setDoc(roomPlayerDocRef(room.id, state.userId), {
-          playerId: state.userId,
-          name: existingPlayerDoc.name || playerName,
-          ready: preservedReady,
-          score: preservedScore,
-          eliminated: preservedEliminated,
-          kicked: false,
-          joinedAt: existingPlayerDoc.joinedAt || Date.now(),
-          lastSeen: Date.now()
-        }), 7000, 'RECONNECT_WRITE_TIMEOUT');
-
-        state.localDemoMode = false;
-        state.role = 'player';
-        state.playerName = existingPlayerDoc.name || playerName;
-        state.currentRoom = room;
-        saveActiveSession({ roomId: room.id, roomName: room.name, role: 'player', playerName: state.playerName });
-        subscribeToRoom(room.id);
-        startHeartbeat();
-        showToast(t('reconnectedPlayerToast', { name: state.playerName, score: preservedScore }), 'success');
-        SoundFX.playCardFlip(1);
-        return;
-      }
-
-      // Brand-new player joining
-      if (room.status !== 'lobby') {
-        showToast(t('roomAlreadyStarted'), 'error');
-        return;
-      }
-      if (activeCount >= 36) {
-        showToast(t('roomFullMsg'), 'error');
-        return;
-      }
-
-      const baseScore = room.settings?.baseScore ?? 5;
-      await withTimeout(setDoc(roomPlayerDocRef(room.id, state.userId), {
-        playerId: state.userId,
-        name: playerName,
-        ready: false,
-        score: baseScore,
-        eliminated: false,
-        kicked: false,
-        joinedAt: Date.now(),
-        lastSeen: Date.now()
-      }), 7000, 'JOIN_WRITE_TIMEOUT');
-
-      updateDoc(roomDocRef(room.id), { playerCount: activeCount + 1, updatedAt: Date.now() }).catch(() => {});
-
-      state.localDemoMode = false;
-      state.role = 'player';
-      state.playerName = playerName;
-      state.currentRoom = room;
-      saveActiveSession({ roomId: room.id, roomName: room.name, role: 'player', playerName });
-      subscribeToRoom(room.id);
-      startHeartbeat();
-      setView('lobby');
-      SoundFX.playCardFlip(1);
     }
 
     async function handlePlayerJoinSubmit(e) {
@@ -3173,18 +2656,80 @@ service cloud.firestore {
 
       const btn = document.getElementById('btn-submit-join');
       btn.disabled = true;
+
       try {
-        await performPlayerJoinOrReconnect(playerName, targetRoomName, enteredPass, state.selectedJoinRoomId);
+        await softAuthDonePromise;
+
+        let room = state.allRooms.find(r => r.id === state.selectedJoinRoomId && (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase());
+        if (!room) {
+          room = state.allRooms.find(r => (r.name || '').trim().toLowerCase() === targetRoomName.toLowerCase() && r.status !== 'finished');
+        }
+        if (!room) {
+          const snap = await withTimeout(getDocs(roomsColRef()), 7000, 'FETCH_ROOMS_TIMEOUT');
+          snap.forEach(d => {
+            const data = { id: d.id, ...d.data() };
+            if ((data.name || '').trim().toLowerCase() === targetRoomName.toLowerCase() && data.status !== 'finished') {
+              room = data;
+            }
+          });
+        }
+
+        if (!room) {
+          showToast(t('roomNotFound'), 'error');
+          return;
+        }
+        if (room.status !== 'lobby') {
+          showToast(t('roomAlreadyStarted'), 'error');
+          return;
+        }
+        if (room.hasPassword && room.password && enteredPass !== room.password) {
+          showToast(t('wrongPassword'), 'error');
+          passInput.focus();
+          return;
+        }
+
+        const playersSnap = await withTimeout(getDocs(roomPlayersColRef(room.id)), 7000, 'FETCH_PLAYERS_TIMEOUT');
+        let activeCount = 0;
+        playersSnap.forEach(d => {
+          if (!d.data().kicked && d.id !== state.clientId) activeCount++;
+        });
+        if (activeCount >= 36) {
+          showToast(t('roomFullMsg'), 'error');
+          return;
+        }
+
+        const baseScore = room.settings?.baseScore ?? 5;
+        await withTimeout(setDoc(roomPlayerDocRef(room.id, state.clientId), {
+          playerId: state.clientId,
+          name: playerName,
+          ready: false,
+          score: baseScore,
+          eliminated: false,
+          kicked: false,
+          joinedAt: Date.now()
+        }), 7000, 'JOIN_WRITE_TIMEOUT');
+
+        updateDoc(roomDocRef(room.id), { playerCount: activeCount + 1 }).catch(() => {});
+
+        state.localDemoMode = false;
+        state.role = 'player';
+        state.playerName = playerName;
+        state.currentRoom = room;
+        updateConnBadge('connected');
+        subscribeToRoom(room.id);
+        setView('lobby');
+        SoundFX.playCardFlip(1);
       } catch (err) {
         console.error('Join room error:', err);
-        showToast('Error: ' + (err?.code || err?.message || 'Failed to join'), 'error');
+        const reason = err?.code || err?.message || 'permission-denied';
+        showDiagnosticModal(reason);
       } finally {
         btn.disabled = false;
       }
     }
 
     /* =========================================================================
-       11. LOBBY RENDERING, READY TOGGLE, KICK PLAYER & DEMO BOTS
+       10. LOBBY RENDERING, READY TOGGLE, KICK PLAYER & START MATCH
        ========================================================================= */
     function renderLobby() {
       const room = state.currentRoom;
@@ -3195,7 +2740,6 @@ service cloud.firestore {
 
       document.getElementById('lobby-room-name').textContent = room.name;
       document.getElementById('lobby-demo-tag').classList.toggle('hidden', !state.localDemoMode);
-      document.getElementById('lobby-demo-actions').classList.toggle('hidden', !(isHost && state.localDemoMode));
 
       const lockTag = document.getElementById('lobby-lock-tag');
       lockTag.classList.toggle('hidden', !room.hasPassword);
@@ -3206,13 +2750,13 @@ service cloud.firestore {
       }
 
       const modePill = s.mode === 'timed'
-        ? `⏱️ ${t('modeTimed')} (${s.timeLimitMin} ${t('unitMinutes')}, ${s.baseScore}${t('ptsShort')})`
+        ? `⏱️ ${t('modeTimed')} (${s.timeLimitMin} ${t('unitMinutes')} • ${t('baseScoreLabel')} ${s.baseScore})`
         : `🏆 ${t('modeTarget')} (${s.baseScore}➔${s.targetScore} ${t('unitPoints')})`;
       const diffPill = s.difficulty === 'level1' ? 'Level 1' : s.difficulty === 'level2' ? 'Level 2' : t('diffMixed');
       document.getElementById('lobby-settings-pills').innerHTML = `
-        <span class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-amber-300/35 text-amber-100 font-bold">${modePill}</span>
-        <span class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-cyan-300/35 text-cyan-200 font-bold">⚡ ${s.inputTimeSec} ${t('unitSeconds')}</span>
-        <span class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-emerald-300/35 text-emerald-200 font-bold">🎯 ${diffPill}</span>
+        <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-amber-300/35 text-amber-100 font-bold">${modePill}</span>
+        <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-cyan-300/35 text-cyan-200 font-bold">⚡ ${s.inputTimeSec} ${t('unitSeconds')}</span>
+        <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-emerald-300/35 text-emerald-200 font-bold">🎯 ${diffPill}</span>
       `;
 
       const readyCount = players.filter(p => p.ready).length;
@@ -3221,6 +2765,7 @@ service cloud.firestore {
       document.getElementById('lobby-ready-total').textContent = String(players.length);
 
       document.getElementById('lobby-host-controls').classList.toggle('hidden', !isHost);
+      document.getElementById('lobby-demo-actions').classList.toggle('hidden', !(isHost && state.localDemoMode));
       document.getElementById('lobby-player-controls').classList.toggle('hidden', isHost);
 
       if (isHost) {
@@ -3231,28 +2776,28 @@ service cloud.firestore {
           players.length === 0 ? t('needPlayersHint') :
           canStart ? t('allReadyHint') : t('waitingReadyHint');
       } else {
-        const me = players.find(p => p.playerId === state.userId);
+        const me = players.find(p => p.playerId === state.clientId);
         const isReady = Boolean(me?.ready);
         const rBtn = document.getElementById('btn-player-ready');
         const rText = document.getElementById('btn-player-ready-text');
         rText.textContent = isReady ? t('cancelReady') : t('pressReady');
         rBtn.className = isReady
-          ? 'w-full sm:w-auto px-8 py-2.5 rounded-2xl text-sm sm:text-base font-black tracking-wider cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-200 shadow-[0_4px_0_#065f46] transition'
-          : 'btn-gold w-full sm:w-auto px-8 py-2.5 rounded-2xl text-sm sm:text-base font-black tracking-wider cursor-pointer';
+          ? 'w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-200 shadow-[0_5px_0_#065f46] transition'
+          : 'btn-gold w-full sm:w-auto px-10 py-3.5 rounded-2xl text-base sm:text-lg font-black tracking-wider cursor-pointer';
       }
 
       const grid = document.getElementById('lobby-players-grid');
       if (!players.length) {
-        grid.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-sm">${t('needPlayersHint')}</div>`;
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-sm">${t('needPlayersHint')}</div>`;
         return;
       }
 
       grid.innerHTML = players.map(p => {
-        const isSelf = p.playerId === state.userId;
+        const isSelf = p.playerId === state.clientId;
         return `
-          <div class="player-card-dark ${isSelf ? 'player-card-self' : ''} rounded-2xl p-3 flex flex-col justify-between gap-2">
+          <div class="player-card-dark ${isSelf ? 'player-card-self' : ''} rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
             <div class="flex items-start justify-between gap-1.5">
-              <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.name)}</span>
+              <span class="font-bold text-sm text-white truncate">${escapeHtml(p.name)}</span>
               ${isHost
                 ? `<button type="button" data-kick-id="${p.playerId}" data-kick-name="${escapeAttr(p.name)}"
                      class="px-2 py-0.5 rounded-md bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[10px] font-bold border border-rose-400/45 shrink-0 cursor-pointer">${t('kickBtn')}</button>`
@@ -3262,7 +2807,7 @@ service cloud.firestore {
               }
             </div>
             <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                 p.ready
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
                   : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -3278,39 +2823,12 @@ service cloud.firestore {
       }
     }
 
-    function demoAddBotPlayer() {
-      if (!state.localDemoMode || state.roomPlayers.length >= 36) return;
-      const idx = state.roomPlayers.length + 1;
-      const baseScore = state.currentRoom?.settings?.baseScore ?? 5;
-      state.roomPlayers.push({
-        playerId: 'bot_' + Date.now().toString(36) + '_' + idx,
-        name: currentLang === 'zh' ? `選手 ${idx} (AI)` : `Player ${idx} (AI)`,
-        ready: false,
-        score: baseScore,
-        eliminated: false,
-        kicked: false,
-        joinedAt: Date.now()
-      });
-      SoundFX.playKeyTap();
-      renderLobby();
-    }
-
-    function demoReadyAllBots() {
-      if (!state.localDemoMode) return;
-      state.roomPlayers.forEach(p => { p.ready = true; });
-      SoundFX.playCorrect();
-      renderLobby();
-    }
-
     async function togglePlayerReady() {
       if (state.role !== 'player' || !state.currentRoomId) return;
-      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       if (!me) return;
       try {
-        await updateDoc(roomPlayerDocRef(state.currentRoomId, state.userId), {
-          ready: !me.ready,
-          lastSeen: Date.now()
-        });
+        await updateDoc(roomPlayerDocRef(state.currentRoomId, state.clientId), { ready: !me.ready });
         SoundFX.playKeyTap();
       } catch (err) {
         console.error('Ready toggle error:', err);
@@ -3343,8 +2861,7 @@ service cloud.firestore {
             'round.buzzedByName': null,
             'round.buzzedAt': null,
             matchTimerRunning: state.currentRoom.settings.mode === 'timed',
-            matchTimerStartedAt: Date.now(),
-            updatedAt: Date.now()
+            matchTimerStartedAt: Date.now()
           });
         }
       } catch (err) {
@@ -3353,13 +2870,12 @@ service cloud.firestore {
     }
 
     async function handleBeingKicked() {
-      clearActiveSession();
       await leaveCurrentRoom(false);
       await showModal({ icon: '🚫', title: t('kickedNoticeTitle'), message: t('kickedNoticeMsg') });
     }
 
     /* =========================================================================
-       12. MATCH START, NEXT QUESTION, WIN CONDITIONS & STATE TRANSITIONS
+       11. MATCH START, NEXT QUESTION, WIN CONDITIONS & ROOM TRANSITIONS
        ========================================================================= */
     function checkWinConditions(room, players) {
       const s = room.settings;
@@ -3572,11 +3088,10 @@ service cloud.firestore {
       }
 
       if (room.status === 'finished') {
-        clearActiveSession();
         hideActionReplay();
         setView('finished');
         renderFinished();
-        launchVictoryConfetti();
+        launchConfetti();
         SoundFX.playVictory();
         return;
       }
@@ -3627,7 +3142,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       13. DYNAMIC 4-CARD REVEAL & 10-INCH IPAD ARENA RENDERING
+       12. DYNAMIC 4-CARD REVEAL & ARENA RENDERING (iPad No-Scroll Responsive)
        ========================================================================= */
     function startSequentialCardReveal(cards) {
       state.revealTimers.forEach(clearTimeout);
@@ -3659,7 +3174,7 @@ service cloud.firestore {
 
       const diffEl = document.getElementById('arena-diff-pill');
       diffEl.textContent = round.difficultyTag === 'L2' ? 'Level 2' : 'Level 1';
-      diffEl.className = `px-2 py-0.5 rounded-md text-[11px] font-bold border ${
+      diffEl.className = `px-2 py-0.5 rounded-md text-xs font-bold border ${
         round.difficultyTag === 'L2'
           ? 'bg-rose-500/20 border-rose-300/40 text-rose-200'
           : 'bg-emerald-500/20 border-emerald-300/40 text-emerald-200'
@@ -3697,14 +3212,15 @@ service cloud.firestore {
       const isMyTurn = state.role === 'player'
         && room.status === 'playing'
         && room.round.phase === 'buzzed'
-        && room.round.buzzedBy === state.userId;
-
-      // Shrink card aspect ratio when keypad is open so 10-inch iPad needs zero vertical scrolling
-      const mainStage = document.getElementById('arena-main-stage');
-      if (mainStage) mainStage.classList.toggle('compact-card-mode', isMyTurn);
+        && room.round.buzzedBy === state.clientId;
 
       const usedIndices = new Set(state.formulaTokens.filter(tk => tk.type === 'card').map(tk => tk.cardIdx));
       const container = document.getElementById('cards-container');
+
+      // Compact cards automatically when player is actively typing on the keypad so iPad needs ZERO scrolling!
+      container.className = isMyTurn
+        ? 'grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto compact-card-mode'
+        : 'grid grid-cols-4 gap-2.5 sm:gap-4 max-w-2xl mx-auto py-1';
 
       container.innerHTML = cards.map((num, idx) => {
         const isRevealed = idx < state.cardsRevealedCount;
@@ -3714,16 +3230,16 @@ service cloud.firestore {
             <div id="math-card-${idx}" data-card-idx="${idx}"
               class="math-card ${isRevealed ? 'revealed' : 'face-down'} ${isMyTurn ? 'clickable' : ''} ${isUsed ? 'card-used' : ''}">
               <div class="card-face card-front ${isMyTurn && !isUsed ? 'active-buzz-card' : ''}">
-                <span class="absolute top-1.5 left-2 text-amber-300/70 text-[11px] font-fantasy">✦</span>
-                <span class="absolute top-1.5 right-2 text-amber-300/70 text-[11px] font-fantasy">${num}</span>
+                <span class="absolute top-1.5 left-2 text-amber-300/70 text-[11px] sm:text-xs font-fantasy">✦</span>
+                <span class="absolute top-1.5 right-2 text-amber-300/70 text-[11px] sm:text-xs font-fantasy">${num}</span>
                 <div class="card-number">${num}</div>
-                <span class="absolute bottom-1.5 left-2 text-amber-300/70 text-[11px] font-fantasy">${num}</span>
-                <span class="absolute bottom-1.5 right-2 text-amber-300/70 text-[11px] font-fantasy">✦</span>
+                <span class="absolute bottom-1.5 left-2 text-amber-300/70 text-[11px] sm:text-xs font-fantasy">${num}</span>
+                <span class="absolute bottom-1.5 right-2 text-amber-300/70 text-[11px] sm:text-xs font-fantasy">✦</span>
                 ${isUsed ? `<div class="absolute inset-0 flex items-center justify-center bg-slate-950/55"><span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-500 text-xs font-bold text-slate-300">✓</span></div>` : ''}
               </div>
               <div class="card-face card-back">
                 <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 border-amber-300/50 flex items-center justify-center bg-amber-400/10">
-                  <span class="font-fantasy text-lg sm:text-2xl text-amber-200">✦</span>
+                  <span class="font-fantasy text-lg sm:text-xl text-amber-200">✦</span>
                 </div>
               </div>
             </div>
@@ -3747,7 +3263,7 @@ service cloud.firestore {
     }
 
     function renderPlayerControlZones(room) {
-      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       const isEliminated = me?.eliminated || (me && (me.score || 0) <= 0);
 
       const buzzZone = document.getElementById('player-buzz-zone');
@@ -3770,7 +3286,7 @@ service cloud.firestore {
         buzzZone.classList.remove('hidden');
         document.getElementById('btn-buzz-in').disabled = state.isBusyAction;
       } else if (room.status === 'playing' && round.phase === 'buzzed') {
-        if (round.buzzedBy === state.userId) {
+        if (round.buzzedBy === state.clientId) {
           keypadZone.classList.remove('hidden');
           renderFormulaDisplay();
         } else {
@@ -3787,10 +3303,7 @@ service cloud.firestore {
       const aliveCount = players.filter(p => !p.eliminated && (p.score || 0) > 0).length;
 
       document.getElementById('arena-alive-badge').textContent = `${t('aliveCount')}: ${aliveCount}/${players.length}`;
-      if (!players.length) {
-        grid.innerHTML = '';
-        return;
-      }
+      if (!players.length) { grid.innerHTML = ''; return; }
 
       const maxScore = Math.max(...players.map(p => p.score || 0));
       const buzzedBy = state.currentRoom?.round?.phase === 'buzzed' ? state.currentRoom.round.buzzedBy : null;
@@ -3799,36 +3312,36 @@ service cloud.firestore {
         const score = p.score || 0;
         const isElim = p.eliminated || score <= 0;
         const isLeader = !isElim && score === maxScore && maxScore > 0;
-        const isSelf = p.playerId === state.userId;
+        const isSelf = p.playerId === state.clientId;
         const isBuzzing = buzzedBy === p.playerId;
 
         return `
-          <div class="player-card-dark rounded-xl p-2 flex items-center justify-between gap-1.5
+          <div class="player-card-dark rounded-xl p-2.5 flex items-center justify-between gap-2
             ${isLeader ? 'player-card-leader' : ''}
             ${isSelf ? 'player-card-self' : ''}
             ${isElim ? 'player-card-eliminated' : ''}
             ${isBuzzing ? 'ring-2 ring-emerald-400 animate-pulse' : ''}">
-            <div class="min-w-0 flex-1">
+            <div class="flex flex-col min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                ${isLeader ? '<span class="text-xs shrink-0">👑</span>' : ''}
-                <span class="font-bold text-xs text-white truncate">${escapeHtml(p.name)}</span>
-                ${isSelf ? `<span class="px-1 py-0.2 rounded bg-cyan-500/30 border border-cyan-300/50 text-cyan-200 text-[9px] font-extrabold shrink-0">${t('selfTag')}</span>` : ''}
+                ${isLeader ? '<span class="text-sm shrink-0">👑</span>' : ''}
+                <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.name)}</span>
+                ${isSelf ? `<span class="px-1.5 py-0.2 rounded bg-cyan-500/30 border border-cyan-300/50 text-cyan-200 text-[10px] font-extrabold shrink-0">${t('selfTag')}</span>` : ''}
               </div>
-              <div class="mt-0.5 flex items-center gap-1">
+              <div class="mt-0.5 flex items-center gap-1.5">
                 ${isElim
-                  ? `<span class="px-1.5 py-0.2 rounded bg-rose-900/75 text-rose-200 text-[9px] font-extrabold">${t('outTag')}</span>`
+                  ? `<span class="px-1.5 py-0.2 rounded bg-rose-900/75 text-rose-200 text-[10px] font-extrabold">${t('outTag')}</span>`
                   : isBuzzing
-                    ? `<span class="px-1.5 py-0.2 rounded bg-emerald-500/30 text-emerald-200 text-[9px] font-extrabold">⚡ BUZZ</span>`
-                    : `<span class="text-[9px] text-slate-400">${t('ptsShort')}</span>`
+                    ? `<span class="px-1.5 py-0.2 rounded bg-emerald-500/30 text-emerald-200 text-[10px] font-extrabold">⚡ BUZZ</span>`
+                    : `<span class="text-[10px] text-slate-400">${t('ptsShort')}</span>`
                 }
                 ${isHost
                   ? `<button type="button" data-arena-kick="${p.playerId}" data-arena-kick-name="${escapeAttr(p.name)}"
-                       class="px-1.5 py-0.2 rounded bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[9px] font-bold border border-rose-400/45 cursor-pointer">${t('kickBtn')}</button>`
+                       class="px-1.5 py-0.2 rounded bg-rose-950/90 hover:bg-rose-700 text-rose-200 text-[10px] font-bold border border-rose-400/45 cursor-pointer">${t('kickBtn')}</button>`
                   : ''
                 }
               </div>
             </div>
-            <div class="font-digital text-lg sm:text-xl font-black shrink-0 ${isLeader ? 'text-amber-300' : isElim ? 'text-rose-400' : 'text-cyan-200'}">${score}</div>
+            <div class="font-digital text-xl sm:text-2xl font-black shrink-0 ${isLeader ? 'text-amber-300' : isElim ? 'text-rose-400' : 'text-cyan-200'}">${score}</div>
           </div>`;
       }).join('');
 
@@ -3840,11 +3353,11 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       14. ATOMIC BUZZ-IN & MID-EXPRESSION CURSOR FORMULA BUILDER
+       13. ATOMIC BUZZ-IN TRANSACTION & MID-EXPRESSION CURSOR FORMULA BUILDER
        ========================================================================= */
     async function handlePlayerBuzzIn() {
       if (state.role !== 'player' || !state.currentRoomId || state.isBusyAction) return;
-      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       if (!me || me.eliminated || (me.score || 0) <= 0) return;
 
       state.isBusyAction = true;
@@ -3868,7 +3381,7 @@ service cloud.firestore {
             matchTimerRunning: false,
             matchTimerStartedAt: null,
             'round.phase': 'buzzed',
-            'round.buzzedBy': state.userId,
+            'round.buzzedBy': state.clientId,
             'round.buzzedByName': me.name,
             'round.buzzedAt': Date.now(),
             updatedAt: Date.now()
@@ -3918,38 +3431,50 @@ service cloud.firestore {
     }
 
     function clampCursorIndex() {
-      if (state.cursorIndex < 0) state.cursorIndex = 0;
-      if (state.cursorIndex > state.formulaTokens.length) state.cursorIndex = state.formulaTokens.length;
+      state.cursorIndex = Math.max(0, Math.min(state.cursorIndex, state.formulaTokens.length));
     }
 
     function setCursorIndex(idx) {
-      state.cursorIndex = Math.max(0, Math.min(state.formulaTokens.length, idx));
+      state.cursorIndex = Math.max(0, Math.min(idx, state.formulaTokens.length));
       SoundFX.playKeyTap();
       renderFormulaDisplay();
     }
 
-    function moveCursorLeft() {
-      if (state.cursorIndex > 0) {
-        setCursorIndex(state.cursorIndex - 1);
-      }
-    }
-
-    function moveCursorRight() {
-      if (state.cursorIndex < state.formulaTokens.length) {
-        setCursorIndex(state.cursorIndex + 1);
+    function handleCursorMove(delta) {
+      const room = state.currentRoom;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
+      clampCursorIndex();
+      const next = Math.max(0, Math.min(state.formulaTokens.length, state.cursorIndex + delta));
+      if (next !== state.cursorIndex) {
+        state.cursorIndex = next;
+        SoundFX.playKeyTap();
+        renderFormulaDisplay();
       }
     }
 
     function handleTapCard(cardIdx) {
       const room = state.currentRoom;
-      if (!room || room.round?.buzzedBy !== state.userId) return;
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
       if (state.formulaTokens.some(tk => tk.type === 'card' && tk.cardIdx === cardIdx)) return;
 
       clampCursorIndex();
+      const prevTok = state.formulaTokens[state.cursorIndex - 1];
+      const nextTok = state.formulaTokens[state.cursorIndex];
+
+      // Prevent adjacent numbers without an operator or invalid ')' before a number
+      if ((prevTok && (prevTok.type === 'card' || prevTok.value === ')')) ||
+          (nextTok && (nextTok.type === 'card' || nextTok.value === '('))) {
+        showFormulaInlineError(t('errInvalidSyntax'));
+        return;
+      }
+
       clearFormulaInlineError();
-      const newToken = { type: 'card', value: String(room.round.cards[cardIdx]), cardIdx };
-      state.formulaTokens.splice(state.cursorIndex, 0, newToken);
-      state.cursorIndex += 1;
+      state.formulaTokens.splice(state.cursorIndex, 0, {
+        type: 'card',
+        value: String(room.round.cards[cardIdx]),
+        cardIdx
+      });
+      state.cursorIndex++;
       SoundFX.playKeyTap();
       renderCardsGrid();
       renderFormulaDisplay();
@@ -3957,21 +3482,22 @@ service cloud.firestore {
 
     function handleTapOperator(op) {
       const room = state.currentRoom;
-      if (!room || room.round?.buzzedBy !== state.userId) return;
-      clampCursorIndex();
+      if (!room || room.round?.buzzedBy !== state.clientId) return;
       clearFormulaInlineError();
+      clampCursorIndex();
       state.formulaTokens.splice(state.cursorIndex, 0, { type: 'op', value: op });
-      state.cursorIndex += 1;
+      state.cursorIndex++;
       SoundFX.playKeyTap();
       renderFormulaDisplay();
     }
 
     function handleKeypadBackspace() {
+      if (!state.formulaTokens.length) return;
       clampCursorIndex();
-      if (!state.formulaTokens.length || state.cursorIndex <= 0) return;
+      if (state.cursorIndex <= 0) return;
       clearFormulaInlineError();
       state.formulaTokens.splice(state.cursorIndex - 1, 1);
-      state.cursorIndex -= 1;
+      state.cursorIndex--;
       SoundFX.playKeyTap();
       renderCardsGrid();
       renderFormulaDisplay();
@@ -3991,7 +3517,6 @@ service cloud.firestore {
       el.textContent = msg;
       el.classList.remove('hidden');
     }
-
     function clearFormulaInlineError() {
       document.getElementById('formula-error-msg').classList.add('hidden');
     }
@@ -4001,7 +3526,7 @@ service cloud.firestore {
       const usedCount = state.formulaTokens.filter(tk => tk.type === 'card').length;
       const badge = document.getElementById('cards-used-indicator');
       badge.textContent = `${usedCount} / 4`;
-      badge.className = `px-2 py-0.2 rounded-full text-[11px] font-extrabold border ${
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
         usedCount === 4
           ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/60'
           : 'bg-slate-900 text-amber-300 border-amber-300/40'
@@ -4011,48 +3536,63 @@ service cloud.firestore {
 
       if (!state.formulaTokens.length) {
         box.innerHTML = `
-          <span class="cursor-caret mr-1.5"></span>
-          <span class="text-slate-400 text-xs sm:text-sm italic">${t('formulaPlaceholder')}</span>`;
+          <div class="flex items-center justify-center gap-2 pointer-events-none">
+            <span class="cursor-caret"></span>
+            <span class="text-slate-400 text-xs sm:text-sm italic">${t('formulaPlaceholder')}</span>
+          </div>`;
         return;
       }
 
-      let html = '';
+      const pieces = [];
       for (let i = 0; i <= state.formulaTokens.length; i++) {
-        html += `<span data-slot-idx="${i}" class="expr-slot">${i === state.cursorIndex ? '<span class="cursor-caret"></span>' : ''}</span>`;
+        const hasCaret = i === state.cursorIndex;
+        pieces.push(`
+          <span data-slot-idx="${i}" class="expr-slot">
+            ${hasCaret ? '<span class="cursor-caret"></span>' : ''}
+          </span>
+        `);
+
         if (i < state.formulaTokens.length) {
           const tk = state.formulaTokens[i];
           if (tk.type === 'card') {
-            html += `<span data-tok-idx="${i}" class="expr-token-pill px-2.5 py-1 rounded-lg bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-lg sm:text-xl font-black shadow-md">${tk.value}</span>`;
+            pieces.push(`
+              <span data-token-idx="${i}" class="expr-token-pill px-3 py-1 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-lg sm:text-2xl font-black shadow-md">
+                ${tk.value}
+              </span>
+            `);
           } else {
-            html += `<span data-tok-idx="${i}" class="expr-token-pill px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-lg sm:text-xl">${displaySymbol(tk.value)}</span>`;
+            pieces.push(`
+              <span data-token-idx="${i}" class="expr-token-pill px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-lg sm:text-2xl">
+                ${displaySymbol(tk.value)}
+              </span>
+            `);
           }
         }
       }
-      box.innerHTML = html;
 
-      // Bind slot clicks (between tokens)
-      box.querySelectorAll('[data-slot-idx]').forEach(slot => {
-        slot.addEventListener('click', (e) => {
+      box.innerHTML = pieces.join('');
+
+      box.querySelectorAll('[data-slot-idx]').forEach(slotEl => {
+        slotEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          setCursorIndex(parseInt(slot.dataset.slotIdx, 10));
+          setCursorIndex(parseInt(slotEl.dataset.slotIdx, 10));
         });
       });
 
-      // Bind left/right half of token clicks so tapping directly on a token moves cursor before/after it
-      box.querySelectorAll('[data-tok-idx]').forEach(pill => {
-        pill.addEventListener('click', (e) => {
+      box.querySelectorAll('[data-token-idx]').forEach(tokEl => {
+        tokEl.addEventListener('click', (e) => {
           e.stopPropagation();
-          const idx = parseInt(pill.dataset.tokIdx, 10);
-          const rect = pill.getBoundingClientRect();
-          const tapRightHalf = (e.clientX - rect.left) > (rect.width / 2);
-          setCursorIndex(tapRightHalf ? idx + 1 : idx);
+          const idx = parseInt(tokEl.dataset.tokenIdx, 10);
+          const rect = tokEl.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          setCursorIndex(clickX < rect.width / 2 ? idx : idx + 1);
         });
       });
     }
 
     async function handleSubmitFormula() {
       const room = state.currentRoom;
-      if (!room || room.status !== 'playing' || room.round?.phase !== 'buzzed' || room.round?.buzzedBy !== state.userId) return;
+      if (!room || room.status !== 'playing' || room.round?.phase !== 'buzzed' || room.round?.buzzedBy !== state.clientId) return;
 
       if (state.formulaTokens.filter(tk => tk.type === 'card').length !== 4) {
         showFormulaInlineError(t('errUseAll4'));
@@ -4072,21 +3612,20 @@ service cloud.firestore {
 
       clearFormulaInlineError();
       const isCorrect = evaluated.is24();
-      const me = state.roomPlayers.find(p => p.playerId === state.userId);
+      const me = state.roomPlayers.find(p => p.playerId === state.clientId);
       const oldScore = me ? (me.score || 0) : 0;
       const delta = isCorrect ? 1 : -1;
       const newScore = Math.max(0, oldScore + delta);
       const isEliminated = newScore <= 0;
 
       try {
-        await updateDoc(roomPlayerDocRef(state.currentRoomId, state.userId), {
+        await updateDoc(roomPlayerDocRef(state.currentRoomId, state.clientId), {
           score: newScore,
-          eliminated: isEliminated,
-          lastSeen: Date.now()
+          eliminated: isEliminated
         });
 
         await triggerReplayState(room, {
-          playerId: state.userId,
+          playerId: state.clientId,
           playerName: me?.name || state.playerName,
           tokens: rawTokens.map(displaySymbol),
           expression: rawTokens.map(displaySymbol).join(' '),
@@ -4127,7 +3666,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       15. DIGITAL TIMERS LOOP + ANTI-FREEZE BACKUP FAIL-SAFES
+       14. DIGITAL TIMERS LOOP (Round 60s, Buzz Input 10-40s, Match Timer)
        ========================================================================= */
     function getEffectiveMatchTimeSec(room) {
       if (!room || room.settings?.mode !== 'timed') return 9999;
@@ -4174,7 +3713,7 @@ service cloud.firestore {
         readout.textContent = 'PAUSE';
         bar.style.width = '100%';
         bar.className = 'timer-bar-fill h-full rounded-full bg-amber-400 text-amber-400';
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
         return;
       }
 
@@ -4189,25 +3728,21 @@ service cloud.firestore {
 
         if (left <= 10) {
           bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
-          dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
         } else if (left <= 25) {
           bar.className = 'timer-bar-fill h-full rounded-full bg-amber-400 text-amber-400';
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
         } else {
           bar.className = 'timer-bar-fill h-full rounded-full bg-cyan-400 text-cyan-400';
-          dot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
         }
 
-        const isHost = state.role === 'host';
-        // Anti-freeze: if Host disconnected for >4s after round timeout, first alive player triggers round timeout
-        const playerBackupOpen = !isHost && elapsedSec >= total + 4.0 && state.roomPlayers[0]?.playerId === state.userId;
-
-        if (isHost && isTimed && matchLeft <= 0 && timeoutActionGuard !== `match_${round.roundNum}`) {
-          timeoutActionGuard = `match_${round.roundNum}`;
-          const winCheck = checkWinConditions(room, state.roomPlayers);
-          finalizeMatch(winCheck.winners);
-        } else if ((isHost && left <= 0) || playerBackupOpen) {
-          if (timeoutActionGuard !== `open_${round.roundNum}`) {
+        if (state.role === 'host') {
+          if (isTimed && matchLeft <= 0 && timeoutActionGuard !== `match_${round.roundNum}`) {
+            timeoutActionGuard = `match_${round.roundNum}`;
+            const winCheck = checkWinConditions(room, state.roomPlayers);
+            finalizeMatch(winCheck.winners);
+          } else if (left <= 0 && timeoutActionGuard !== `open_${round.roundNum}`) {
             timeoutActionGuard = `open_${round.roundNum}`;
             triggerReplayState(room, {
               playerId: null,
@@ -4231,19 +3766,17 @@ service cloud.firestore {
 
         if (left <= 5) {
           bar.className = 'timer-bar-fill h-full rounded-full bg-rose-500 text-rose-500';
-          dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
         } else {
           bar.className = 'timer-bar-fill h-full rounded-full bg-emerald-400 text-emerald-400';
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
         }
 
-        const isBuzzer = state.role === 'player' && round.buzzedBy === state.userId;
+        const isBuzzer = state.role === 'player' && round.buzzedBy === state.clientId;
         const hostBackup = state.role === 'host' && elapsedSec >= total + 1.5;
-        // Anti-freeze: if both buzzer and host disconnected, first alive player cleans up after +4s
-        const peerBackup = state.role === 'player' && elapsedSec >= total + 4.0 && state.roomPlayers[0]?.playerId === state.userId;
         const guardKey = `buzz_${round.roundNum}_${round.buzzedBy}`;
 
-        if ((isBuzzer && left <= 0) || hostBackup || peerBackup) {
+        if ((isBuzzer && left <= 0) || hostBackup) {
           if (timeoutActionGuard !== guardKey) {
             timeoutActionGuard = guardKey;
             handleBuzzInputTimeout(room);
@@ -4286,7 +3819,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       16. SYNCHRONIZED ACTION REPLAY ("精彩重播")
+       15. SYNCHRONIZED ACTION REPLAY ("精彩重播") — NON-OVERLAPPING & LARGE DELTA
        ========================================================================= */
     function hideActionReplay() {
       state.replayTimers.forEach(clearTimeout);
@@ -4337,10 +3870,10 @@ service cloud.firestore {
       else headline.textContent = t('replayTitleSubmit', { name: rep.playerName || '' });
 
       cardsRow.innerHTML = cards.map(num => `
-        <div class="rounded-xl aspect-[3/3.4] card-front flex items-center justify-center relative">
-          <span class="absolute top-1 left-1.5 text-[9px] text-amber-300/75">✦</span>
-          <span class="font-fantasy text-2xl sm:text-3xl font-black gold-text">${num}</span>
-          <span class="absolute bottom-1 right-1.5 text-[9px] text-amber-300/75">✦</span>
+        <div class="rounded-2xl aspect-[3/4] card-front flex items-center justify-center relative">
+          <span class="absolute top-1 left-2 text-[10px] text-amber-300/75">✦</span>
+          <span class="font-fantasy text-3xl sm:text-4xl font-black gold-text">${num}</span>
+          <span class="absolute bottom-1 right-2 text-[10px] text-amber-300/75">✦</span>
         </div>`).join('');
 
       updateActionReplayHostButton(room);
@@ -4356,21 +3889,21 @@ service cloud.firestore {
             SoundFX.playTick();
             const span = document.createElement('span');
             span.className = isNum
-              ? 'replay-token px-2.5 py-1 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-lg sm:text-xl font-black shadow'
-              : 'replay-token px-2.5 py-1 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-lg sm:text-xl';
+              ? 'replay-token px-3.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-digital text-xl sm:text-2xl font-black shadow'
+              : 'replay-token px-3 py-1.5 rounded-xl bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-xl sm:text-2xl';
             span.textContent = tok;
             typeBox.appendChild(span);
-          }, totalDelay + idx * 150));
+          }, totalDelay + idx * 155));
         });
 
-        totalDelay += tokens.length * 150 + 200;
+        totalDelay += tokens.length * 155 + 200;
         state.replayTimers.push(setTimeout(() => {
           evalEl.textContent = `= ${rep.evaluatedStr}`;
           evalEl.style.opacity = '1';
         }, totalDelay));
-        totalDelay += 350;
+        totalDelay += 360;
       } else {
-        typeBox.innerHTML = `<span class="text-rose-300/90 font-bold text-sm sm:text-base">${
+        typeBox.innerHTML = `<span class="text-rose-300 font-bold text-base sm:text-lg">${
           rep.result === 'round_timeout' ? t('noOneBuzzed') : t('noFormulaSubmitted')
         }</span>`;
         totalDelay = 450;
@@ -4399,13 +3932,13 @@ service cloud.firestore {
         if (rep.playerName && rep.scoreDelta !== 0) {
           deltaWrap.classList.remove('hidden');
           if (rep.scoreDelta > 0) {
-            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-xl text-xl sm:text-2xl font-black bg-emerald-500/30 border-2 border-emerald-300/75 text-emerald-100 shadow-[0_0_24px_rgba(52,211,153,0.45)]';
-            deltaPill.textContent = `✨ ${rep.playerName}  +1 ${t('ptsShort')}`;
+            deltaPill.className = 'inline-flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-xl sm:text-3xl font-black tracking-wide bg-emerald-500/30 border-2 border-emerald-300 text-emerald-100 shadow-[0_0_24px_rgba(52,211,153,0.45)]';
+            deltaPill.textContent = `✨ ${rep.playerName} +1 ${t('ptsShort')}`;
           } else {
-            deltaPill.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-xl text-xl sm:text-2xl font-black bg-rose-500/30 border-2 border-rose-300/75 text-rose-100 shadow-[0_0_24px_rgba(251,113,133,0.45)]';
+            deltaPill.className = 'inline-flex items-center gap-2.5 px-6 py-2.5 rounded-2xl text-xl sm:text-3xl font-black tracking-wide bg-rose-500/30 border-2 border-rose-300 text-rose-100 shadow-[0_0_24px_rgba(251,113,133,0.45)]';
             deltaPill.textContent = rep.eliminated
-              ? `💀 ${rep.playerName}  -1 ${t('ptsShort')} • ${t('eliminatedAlert')}`
-              : `💔 ${rep.playerName}  -1 ${t('ptsShort')}`;
+              ? `💀 ${rep.playerName} −1 ${t('ptsShort')} (${t('outTag')})`
+              : `💔 ${rep.playerName} −1 ${t('ptsShort')}`;
           }
         }
 
@@ -4417,19 +3950,20 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       17. FINISHED PODIUM, CONFETTI, REMATCH & LEAVE ROOM
+       16. FINISHED PODIUM, CONFETTI, REMATCH & LEAVE ROOM
        ========================================================================= */
-    function launchVictoryConfetti() {
+    function launchConfetti() {
       const colors = ['#f8e7bc', '#ddb460', '#00d8ff', '#34d399', '#fb7185', '#a78bfa'];
-      for (let i = 0; i < 45; i++) {
+      for (let i = 0; i < 65; i++) {
         const piece = document.createElement('div');
         piece.className = 'confetti-piece';
+        const size = Math.random() * 8 + 6;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.55}px`;
         piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.width = `${Math.random() * 8 + 6}px`;
-        piece.style.height = `${Math.random() * 10 + 6}px`;
         piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.animationDuration = `${Math.random() * 2.2 + 2.4}s`;
-        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        piece.style.animationDuration = `${Math.random() * 2.2 + 2.2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.8}s`;
         document.body.appendChild(piece);
         setTimeout(() => piece.remove(), 5200);
       }
@@ -4453,7 +3987,7 @@ service cloud.firestore {
       }
 
       document.getElementById('final-rankings-list').innerHTML = state.roomPlayers.map((p, idx) => `
-        <div class="player-card-dark ${idx === 0 ? 'player-card-leader' : ''} ${p.playerId === state.userId ? 'player-card-self' : ''} rounded-xl px-4 py-2.5 flex items-center justify-between">
+        <div class="player-card-dark ${idx === 0 ? 'player-card-leader' : ''} ${p.playerId === state.clientId ? 'player-card-self' : ''} rounded-xl px-4 py-2.5 flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="font-digital text-sm font-black w-6 text-amber-300">#${idx + 1}</span>
             <span class="font-bold text-sm text-white truncate">${escapeHtml(p.name)}</span>
@@ -4489,13 +4023,11 @@ service cloud.firestore {
       });
     }
 
-    async function leaveCurrentRoom(explicitExit = true) {
+    async function leaveCurrentRoom(deleteIfHost = true) {
       const rId = state.currentRoomId;
       const role = state.role;
       const wasDemo = state.localDemoMode;
 
-      if (explicitExit) clearActiveSession();
-      stopHeartbeat();
       unsubscribeFromRoom();
       hideActionReplay();
       state.revealTimers.forEach(clearTimeout);
@@ -4512,12 +4044,12 @@ service cloud.firestore {
       state.localDemoMode = false;
       timeoutActionGuard = null;
 
-      if (!wasDemo && rId && state.userId && explicitExit) {
+      if (!wasDemo && rId && state.clientId) {
         try {
-          if (role === 'host') {
-            await deleteRoomAndPlayers(rId);
+          if (role === 'host' && deleteIfHost) {
+            await deleteDoc(roomDocRef(rId));
           } else if (role === 'player') {
-            await deleteDoc(roomPlayerDocRef(rId, state.userId));
+            await deleteDoc(roomPlayerDocRef(rId, state.clientId));
           }
         } catch (err) {
           console.warn('Leave cleanup note:', err);
@@ -4530,7 +4062,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       18. STARFIELD CANVAS & HTML ESCAPING UTILITIES
+       17. STARFIELD CANVAS & HTML ESCAPING UTILITIES
        ========================================================================= */
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -4575,7 +4107,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       19. EVENT BINDING & PHYSICAL KEYBOARD LOCK DURING ARENA PLAY
+       18. EVENT BINDING & PHYSICAL KEYBOARD LOCK DURING ARENA PLAY
        ========================================================================= */
     function bindAllEvents() {
       // Top Navigation
@@ -4598,21 +4130,26 @@ service cloud.firestore {
 
       // Diagnostic Modal Controls
       document.getElementById('btn-diag-close').addEventListener('click', hideDiagnosticModal);
-      document.getElementById('btn-copy-rules').addEventListener('click', copyFirestoreRules);
       document.getElementById('btn-diag-demo').addEventListener('click', launchLocalDemoMode);
-
-      // Home Role Selection & Session Recovery Banner
-      document.getElementById('btn-resume-now').addEventListener('click', executeResumeSavedSession);
-      document.getElementById('btn-resume-dismiss').addEventListener('click', () => {
-        clearActiveSession();
-        document.getElementById('resume-session-banner').classList.add('hidden');
+      document.getElementById('btn-copy-rules').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = FIRESTORE_RULES_SNIPPET;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(t('rulesCopied'), 'success');
+        } catch {
+          showToast('Copy failed', 'error');
+        }
+        ta.remove();
       });
 
+      // Home Role Selection
       document.getElementById('btn-role-host').addEventListener('click', () => {
         state.role = 'host';
         populateHostSelectOptions();
         updateHostDraftUI();
-        renderHostActiveRoomsPills();
         setView('host-setup');
         SoundFX.playKeyTap();
       });
@@ -4623,23 +4160,9 @@ service cloud.firestore {
         SoundFX.playKeyTap();
       });
 
-      // Back & Ghost Room Cleanup Buttons
+      // Back Buttons
       document.getElementById('btn-back-from-host').addEventListener('click', () => setView('landing'));
       document.getElementById('btn-back-from-player').addEventListener('click', () => setView('landing'));
-      document.getElementById('btn-clean-ghosts-host').addEventListener('click', handleCleanGhostRooms);
-      document.getElementById('btn-clean-ghosts-player').addEventListener('click', handleCleanGhostRooms);
-
-      // Host Reconnect Drawer Controls
-      document.getElementById('btn-host-reconnect-toggle').addEventListener('click', () => {
-        const drawer = document.getElementById('host-reconnect-drawer');
-        drawer.classList.toggle('hidden');
-        renderHostActiveRoomsPills();
-        SoundFX.playKeyTap();
-      });
-      document.getElementById('btn-close-reconnect-drawer').addEventListener('click', () => {
-        document.getElementById('host-reconnect-drawer').classList.add('hidden');
-      });
-      document.getElementById('btn-do-host-reconnect').addEventListener('click', handleHostReconnect);
 
       // Host Setup Controls
       document.getElementById('mode-btn-timed').addEventListener('click', () => {
@@ -4693,25 +4216,27 @@ service cloud.firestore {
 
       // Lobby Controls
       document.getElementById('btn-player-ready').addEventListener('click', togglePlayerReady);
-      document.getElementById('btn-host-start').addEventListener('click', hostStartMatch);
       document.getElementById('btn-demo-add-bot').addEventListener('click', demoAddBotPlayer);
       document.getElementById('btn-demo-ready-all').addEventListener('click', demoReadyAllBots);
+      document.getElementById('btn-host-start').addEventListener('click', hostStartMatch);
 
       // Arena Player Controls & Mid-Expression Cursor Editing
       document.getElementById('btn-buzz-in').addEventListener('click', handlePlayerBuzzIn);
       document.querySelectorAll('[data-op]').forEach(btn => {
         btn.addEventListener('click', () => handleTapOperator(btn.dataset.op));
       });
-      document.getElementById('btn-cursor-left').addEventListener('click', moveCursorLeft);
-      document.getElementById('btn-cursor-right').addEventListener('click', moveCursorRight);
+      document.getElementById('formula-display-box').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget && state.formulaTokens.length > 0) {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          setCursorIndex(clickX < rect.width * 0.25 ? 0 : state.formulaTokens.length);
+        }
+      });
+      document.getElementById('btn-cursor-left').addEventListener('click', () => handleCursorMove(-1));
+      document.getElementById('btn-cursor-right').addEventListener('click', () => handleCursorMove(1));
       document.getElementById('btn-key-backspace').addEventListener('click', handleKeypadBackspace);
       document.getElementById('btn-key-clear').addEventListener('click', handleKeypadClear);
       document.getElementById('btn-key-submit').addEventListener('click', handleSubmitFormula);
-
-      // Tapping empty space inside formula display box places cursor at the end
-      document.getElementById('formula-display-box').addEventListener('click', () => {
-        setCursorIndex(state.formulaTokens.length);
-      });
 
       // Arena Host Controls
       document.getElementById('btn-host-demo-sim').addEventListener('click', simulateDemoBotAnswer);
@@ -4736,7 +4261,7 @@ service cloud.firestore {
       document.getElementById('btn-host-rematch').addEventListener('click', hostRematchToLobby);
       document.getElementById('btn-finished-exit').addEventListener('click', () => leaveCurrentRoom(true));
 
-      // Block physical keyboard entry during active player answering
+      // Block physical keyboard entry during active player arena play
       window.addEventListener('keydown', (e) => {
         if (state.view === 'arena' && state.role === 'player') {
           if (['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','Enter','Backspace','ArrowLeft','ArrowRight'].includes(e.key)) {
@@ -4747,7 +4272,7 @@ service cloud.firestore {
     }
 
     /* =========================================================================
-       20. BOOTSTRAP
+       19. BOOTSTRAP
        ========================================================================= */
     window.addEventListener('load', () => {
       initStarfield();
@@ -4757,7 +4282,6 @@ service cloud.firestore {
       setTimeout(buildPuzzlePools, 50);
       initSoftAuth();
       startRoomsBrowserListener();
-      checkAndRenderResumeBanner();
       tickInterval = setInterval(updateTimersUI, 100);
     });
   </script>
