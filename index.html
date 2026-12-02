@@ -1348,6 +1348,25 @@ service cloud.firestore {
   }
 }`;
     const SESSION_STORAGE_KEY = 'chmath24_active_session_v1';
+    const BROWSER_ID_KEY = 'chmath24_browser_id_v1';
+    function getOrCreateBrowserId() {
+      try {
+        let bid = localStorage.getItem(BROWSER_ID_KEY);
+        if (!bid) {
+          bid = 'B_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(BROWSER_ID_KEY, bid);
+        }
+        return bid;
+      } catch {
+        return 'B_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+    function makePlayerDocId(name) {
+      const norm = (name || '').trim().toLowerCase();
+      const bytes = new TextEncoder().encode(norm);
+      const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+      return 'P_' + hex;
+    }
     function getOrCreateTabClientId() {
       try {
         let cid = sessionStorage.getItem('chmath24_tab_cid');
@@ -1368,7 +1387,7 @@ service cloud.firestore {
     }
     function saveActiveSession(payload) {
       if (state.localDemoMode) return;
-      const record = JSON.stringify({ ...payload, savedAt: Date.now() });
+      const record = JSON.stringify({ ...payload, browserId: state.browserId, savedAt: Date.now() });
       try { sessionStorage.setItem(SESSION_STORAGE_KEY, record); } catch (_) {}
       try { localStorage.setItem(SESSION_STORAGE_KEY, record); } catch (_) {}
     }
@@ -1565,6 +1584,9 @@ service cloud.firestore {
         hostClosedMsg: "主持人已離開或關閉該遊戲房間。",
         endMatchConfirmTitle: "結束本場比賽？",
         endMatchConfirmMsg: "確定要立即結算目前積分並結束比賽嗎？",
+        nameAlreadyTaken: "玩家名稱「{name}」已被其他參賽者使用，請輸入不重複的名稱！",
+        browserAlreadyJoined: "此瀏覽器已使用玩家名稱「{existingName}」加入此房間，每個瀏覽器只可容許一名玩家加入！",
+        tabAlreadyOpen: "你已在此瀏覽器的另一個分頁中開啟此玩家，請勿重複開啟！",
         errUseAll4: "必須使用全部 4 張卡牌（每張限用一次）！",
         errInvalidSyntax: "算式格式有誤，請檢查括號配對或運算符號順序。",
         errDivZero: "算式包含除以零，請修改後再提交。",
@@ -1729,29 +1751,32 @@ service cloud.firestore {
         hostClosedMsg: "The Host has closed this game room.",
         endMatchConfirmTitle: "End Match Now?",
         endMatchConfirmMsg: "Finalize scores and declare the winner(s) now?",
+        nameAlreadyTaken: "Player name \"{name}\" is already taken by another player. Please choose a unique name!",
+        browserAlreadyJoined: "This browser has already joined this room as \"{existingName}\". Only one player per browser is allowed!",
+        tabAlreadyOpen: "This player is already active in another tab of this browser!",
         errUseAll4: "You must use ALL 4 cards exactly once!",
         errInvalidSyntax: "Invalid syntax! Check parentheses and operators.",
-        errDivZero: "Division by zero detected! Please revise.",
-        replayTitleSubmit: "{name}'s Answer",
-        replayTitleBuzzTimeout: "{name} Ran Out of Time!",
-        replayTitleRoundTimeout: "Round Time Up (No Buzz)",
+        errDivZero: "Division by zero is not allowed.",
+        replayTitleSubmit: "{name}'s Solution Attempt",
+        replayTitleBuzzTimeout: "{name} Ran Out of Input Time!",
+        replayTitleRoundTimeout: "Round Time Up (No One Buzzed)",
         stampCorrect: "ANSWER CORRECT",
         stampWrong: "WRONG",
         stampTimeout: "TIME UP",
         noFormulaSubmitted: "No formula submitted in time",
-        noOneBuzzed: "Nobody buzzed in",
+        noOneBuzzed: "No player buzzed in",
         hostStatusOpen: "Waiting for a player to buzz in...",
-        hostStatusBuzzed: "Timer paused: {name} is answering...",
+        hostStatusBuzzed: "Timer Paused: {name} is typing their answer...",
         hostStatusReplay: "Action Replay active. Press Next Question to continue.",
-        eliminatedAlert: "0 Points • ELIMINATED!",
-        noWinnerEliminated: "All players eliminated — No winner",
+        eliminatedAlert: "Dropped to 0 pts • Eliminated!",
+        noWinnerEliminated: "All players eliminated — no winner this round",
         scorePts: "{n} pts",
         ptsShort: "pts",
-        diagTitle: "Cloud Firestore Permission Blocked",
-        diagExplain: "Open Firebase Console ➔ Firestore Database ➔ Rules, paste and Publish the rules below. Or click the button below to launch Offline Demo Mode right away!",
+        diagTitle: "Firestore Connection Blocked",
+        diagExplain: "Please open Firebase Console ➔ Firestore Database ➔ Rules and publish the rules below; or launch Offline Demo Mode right now to test all features!",
         diagRulesHeader: "Firestore Rules (Firebase Console ➔ Firestore Database ➔ Rules)",
         copyRulesBtn: "Copy Rules",
-        rulesCopied: "Copied Firestore Rules!"
+        rulesCopied: "Firestore Rules copied!"
       }
     };
     let currentLang = 'zh';
@@ -2100,6 +2125,8 @@ service cloud.firestore {
        5. APPLICATION STATE
        ========================================================================= */
     const state = {
+      browserId: getOrCreateBrowserId(),
+      tabSessionId: 'T_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
       clientId: getOrCreateTabClientId(),
       localDemoMode: false,
       role: null, // 'host' | 'player'
@@ -2136,6 +2163,7 @@ service cloud.firestore {
     let unsubCurrentRoom = null;
     let unsubRoomPlayers = null;
     let tickInterval = null;
+    let heartbeatInterval = null;
     let timeoutActionGuard = null;
     /* =========================================================================
        6. VIEW NAVIGATION, MODALS & DIAGNOSTIC OVERLAY
@@ -2350,12 +2378,20 @@ service cloud.firestore {
             clearSavedSession();
             return;
           }
+          // Only auto-reconnect if this player seat belongs to this browser
+          if (matchedDoc.browserId && matchedDoc.browserId !== state.browserId) {
+            clearSavedSession();
+            return;
+          }
           setTabClientId(matchedDoc.docId);
           state.localDemoMode = false;
           state.role = 'player';
           state.playerName = matchedDoc.name;
           state.currentRoom = room;
           await updateDoc(roomPlayerDocRef(room.id, matchedDoc.docId), {
+            browserId: state.browserId,
+            tabSessionId: state.tabSessionId,
+            lastSeenAt: Date.now(),
             reconnectedAt: Date.now()
           }).catch(() => {});
           saveActiveSession({
@@ -2752,84 +2788,146 @@ service cloud.firestore {
           passInput.focus();
           return;
         }
+        const targetDocId = makePlayerDocId(playerName);
         const playersSnap = await withTimeout(getDocs(roomPlayersColRef(room.id)), 7000, 'FETCH_PLAYERS_TIMEOUT');
         let activeCount = 0;
-        let existingPlayerDoc = null;
-        const normalizedPlayerName = playerName.toLowerCase();
+        let browserExistingPlayer = null;
         playersSnap.forEach(d => {
           const pData = d.data();
           if (!pData.kicked) {
             activeCount++;
-          }
-          if ((pData.name || '').trim().toLowerCase() === normalizedPlayerName) {
-            existingPlayerDoc = { docId: d.id, ...pData };
+            if (pData.browserId && pData.browserId === state.browserId) {
+              browserExistingPlayer = { docId: d.id, ...pData };
+            }
           }
         });
-        // Case 1: Existing Player in this room -> Seamless Mid-Game / Lobby Reconnect!
-        if (existingPlayerDoc) {
-          if (existingPlayerDoc.kicked) {
-            await showModal({ icon: '🚫', title: t('kickedNoticeTitle'), message: t('kickedNoticeMsg') });
-            return;
-          }
-          setTabClientId(existingPlayerDoc.docId);
-          await withTimeout(updateDoc(roomPlayerDocRef(room.id, existingPlayerDoc.docId), {
-            reconnectedAt: Date.now()
-          }), 7000, 'PLAYER_REJOIN_TIMEOUT');
-          state.localDemoMode = false;
-          state.role = 'player';
-          state.playerName = existingPlayerDoc.name;
-          state.currentRoom = room;
-          saveActiveSession({
-            role: 'player',
-            roomId: room.id,
-            roomName: room.name,
-            password: room.password || '',
-            playerName: existingPlayerDoc.name,
-            clientId: existingPlayerDoc.docId
+        // Rule: Each browser is only allowed ONE player (with a unique name) per room
+        if (browserExistingPlayer && browserExistingPlayer.docId !== targetDocId) {
+          SoundFX.playWrong();
+          await showModal({
+            icon: '🚫',
+            title: t('joinArenaTitle'),
+            message: t('browserAlreadyJoined', { existingName: browserExistingPlayer.name })
           });
-          updateConnBadge('connected');
-          subscribeToRoom(room.id);
-          showToast(t('reconnectedPlayerToast', { name: room.name, score: existingPlayerDoc.score ?? 0 }), 'success');
-          SoundFX.playCardFlip(1);
+          nameInput.value = browserExistingPlayer.name;
+          nameInput.focus();
           return;
         }
-        // Case 2: Brand-new Player Name -> Only allowed while room is in 'lobby'
-        if (room.status !== 'lobby') {
-          showToast(t('roomAlreadyStarted'), 'error');
-          return;
-        }
-        if (activeCount >= 36) {
-          showToast(t('roomFullMsg'), 'error');
-          return;
-        }
-        const baseScore = room.settings?.baseScore ?? 5;
-        await withTimeout(setDoc(roomPlayerDocRef(room.id, state.clientId), {
-          playerId: state.clientId,
-          name: playerName,
-          ready: false,
-          score: baseScore,
-          eliminated: false,
-          kicked: false,
-          joinedAt: Date.now()
-        }), 7000, 'JOIN_WRITE_TIMEOUT');
-        updateDoc(roomDocRef(room.id), { playerCount: activeCount + 1 }).catch(() => {});
+        let joinOutcome = 'joined'; // 'joined' | 'reconnected'
+        let finalPlayerName = playerName;
+        let finalPlayerScore = room.settings?.baseScore ?? 5;
+        await withTimeout(runTransaction(db, async (tx) => {
+          const rRef = roomDocRef(room.id);
+          const pRef = roomPlayerDocRef(room.id, targetDocId);
+          const rSnap = await tx.get(rRef);
+          if (!rSnap.exists() || rSnap.data().status === 'finished') {
+            throw new Error('ROOM_NOT_FOUND');
+          }
+          const latestRoom = rSnap.data();
+          const pSnap = await tx.get(pRef);
+          if (pSnap.exists()) {
+            const pData = pSnap.data();
+            if (pData.kicked) {
+              throw new Error('PLAYER_KICKED');
+            }
+            // Reject if another browser already owns this player name
+            if (pData.browserId && pData.browserId !== state.browserId) {
+              throw new Error('NAME_TAKEN');
+            }
+            // Reject if another live tab in the SAME browser is currently holding this player seat
+            const isOtherTabAlive = pData.tabSessionId
+              && pData.tabSessionId !== state.tabSessionId
+              && (Date.now() - (pData.lastSeenAt || 0)) < 12000;
+            if (isOtherTabAlive) {
+              throw new Error('TAB_ALREADY_OPEN');
+            }
+            // Same browser recovering from disconnect/reload
+            tx.update(pRef, {
+              browserId: state.browserId,
+              tabSessionId: state.tabSessionId,
+              lastSeenAt: Date.now(),
+              reconnectedAt: Date.now()
+            });
+            joinOutcome = 'reconnected';
+            finalPlayerName = pData.name || playerName;
+            finalPlayerScore = pData.score ?? 0;
+          } else {
+            if (latestRoom.status !== 'lobby') {
+              throw new Error('ROOM_ALREADY_STARTED');
+            }
+            if (activeCount >= 36) {
+              throw new Error('ROOM_FULL');
+            }
+            const baseScore = latestRoom.settings?.baseScore ?? 5;
+            tx.set(pRef, {
+              playerId: targetDocId,
+              browserId: state.browserId,
+              tabSessionId: state.tabSessionId,
+              name: playerName,
+              ready: false,
+              score: baseScore,
+              eliminated: false,
+              kicked: false,
+              joinedAt: Date.now(),
+              lastSeenAt: Date.now()
+            });
+            tx.update(rRef, { playerCount: activeCount + 1 });
+            joinOutcome = 'joined';
+            finalPlayerName = playerName;
+            finalPlayerScore = baseScore;
+          }
+        }), 8000, 'JOIN_TX_TIMEOUT');
+        setTabClientId(targetDocId);
         state.localDemoMode = false;
         state.role = 'player';
-        state.playerName = playerName;
+        state.playerName = finalPlayerName;
         state.currentRoom = room;
         saveActiveSession({
           role: 'player',
           roomId: room.id,
           roomName: room.name,
           password: room.password || '',
-          playerName,
-          clientId: state.clientId
+          playerName: finalPlayerName,
+          clientId: targetDocId
         });
         updateConnBadge('connected');
         subscribeToRoom(room.id);
-        setView('lobby');
+        if (joinOutcome === 'reconnected') {
+          showToast(t('reconnectedPlayerToast', { name: room.name, score: finalPlayerScore }), 'success');
+        } else {
+          setView('lobby');
+        }
         SoundFX.playCardFlip(1);
       } catch (err) {
+        const code = err?.message || err?.code || '';
+        if (code === 'NAME_TAKEN') {
+          SoundFX.playWrong();
+          showToast(t('nameAlreadyTaken', { name: playerName }), 'error');
+          nameInput.focus();
+          nameInput.select();
+          return;
+        }
+        if (code === 'TAB_ALREADY_OPEN') {
+          SoundFX.playWrong();
+          showToast(t('tabAlreadyOpen'), 'error');
+          return;
+        }
+        if (code === 'PLAYER_KICKED') {
+          await showModal({ icon: '🚫', title: t('kickedNoticeTitle'), message: t('kickedNoticeMsg') });
+          return;
+        }
+        if (code === 'ROOM_NOT_FOUND') {
+          showToast(t('roomNotFound'), 'error');
+          return;
+        }
+        if (code === 'ROOM_ALREADY_STARTED') {
+          showToast(t('roomAlreadyStarted'), 'error');
+          return;
+        }
+        if (code === 'ROOM_FULL') {
+          showToast(t('roomFullMsg'), 'error');
+          return;
+        }
         console.error('Join room error:', err);
         const reason = err?.code || err?.message || 'permission-denied';
         showDiagnosticModal(reason);
@@ -3075,8 +3173,13 @@ service cloud.firestore {
       state.recentPuzzleKeys.push(puzzle.comboKey);
       if (state.recentPuzzleKeys.length > 15) state.recentPuzzleKeys.shift();
       let remMatch = room.matchTimeRemainingSec ?? (s.timeLimitMin * 60);
-      if (room.matchTimerRunning && room.matchTimerStartedAt) {
-        remMatch = Math.max(0, remMatch - (Date.now() - state.localMatchStartMs) / 1000);
+      if (s.mode === 'timed' && room.matchTimerRunning) {
+        const rawElapsed = state.localMatchStartMs
+          ? Math.max(0, (Date.now() - state.localMatchStartMs) / 1000)
+          : (room.matchTimerStartedAt ? Math.max(0, (Date.now() - room.matchTimerStartedAt) / 1000) : 0);
+        const maxRoundSec = room.round?.roundDurationSec || 60;
+        const clampedElapsed = Math.min(rawElapsed, maxRoundSec);
+        remMatch = Math.max(0, Math.round((remMatch - clampedElapsed) * 10) / 10);
       }
       const now = Date.now();
       const roundObj = {
@@ -3445,8 +3548,13 @@ service cloud.firestore {
           const room = snap.data();
           if (room.status !== 'playing' || !room.round || room.round.phase !== 'open' || room.round.buzzedBy) return;
           let remMatch = room.matchTimeRemainingSec ?? (room.settings.timeLimitMin * 60);
-          if (room.matchTimerRunning && room.matchTimerStartedAt) {
-            remMatch = Math.max(0, remMatch - (Date.now() - room.matchTimerStartedAt) / 1000);
+          if (room.settings?.mode === 'timed' && room.matchTimerRunning) {
+            const rawElapsed = state.localMatchStartMs
+              ? Math.max(0, (Date.now() - state.localMatchStartMs) / 1000)
+              : (room.matchTimerStartedAt ? Math.max(0, (Date.now() - room.matchTimerStartedAt) / 1000) : 0);
+            const maxRoundSec = room.round?.roundDurationSec || 60;
+            const clampedElapsed = Math.min(rawElapsed, maxRoundSec);
+            remMatch = Math.max(0, Math.round((remMatch - clampedElapsed) * 10) / 10);
           }
           tx.update(ref, {
             matchTimeRemainingSec: remMatch,
@@ -3684,12 +3792,24 @@ service cloud.firestore {
     }
     async function triggerReplayState(room, replayPayload) {
       const now = Date.now();
+      let remMatch = room.matchTimeRemainingSec ?? ((room.settings?.timeLimitMin || 10) * 60);
+      // Deduct elapsed match time when transitioning from an active open round (e.g. round_timeout with no buzz)
+      if (room.settings?.mode === 'timed' && room.matchTimerRunning) {
+        const rawElapsed = state.localMatchStartMs
+          ? Math.max(0, (now - state.localMatchStartMs) / 1000)
+          : (room.matchTimerStartedAt ? Math.max(0, (now - room.matchTimerStartedAt) / 1000) : 0);
+        const maxRoundSec = room.round?.roundDurationSec || 60;
+        const clampedElapsed = Math.min(rawElapsed, maxRoundSec);
+        remMatch = Math.max(0, Math.round((remMatch - clampedElapsed) * 10) / 10);
+      }
       if (state.localDemoMode) {
         const prev = state.currentRoom;
         state.currentRoom = {
           ...prev,
           status: 'replay',
+          matchTimeRemainingSec: remMatch,
           matchTimerRunning: false,
+          matchTimerStartedAt: null,
           round: { ...prev.round, phase: 'replay' },
           replay: { ...replayPayload, timestamp: now },
           updatedAt: now
@@ -3699,7 +3819,9 @@ service cloud.firestore {
       }
       await updateDoc(roomDocRef(room.id), {
         status: 'replay',
+        matchTimeRemainingSec: remMatch,
         matchTimerRunning: false,
+        matchTimerStartedAt: null,
         'round.phase': 'replay',
         replay: { ...replayPayload, timestamp: now },
         updatedAt: now
@@ -4258,6 +4380,14 @@ service cloud.firestore {
       startRoomsBrowserListener();
       await attemptAutoReconnectOnBoot();
       tickInterval = setInterval(updateTimersUI, 100);
+      heartbeatInterval = setInterval(() => {
+        if (!state.localDemoMode && state.role === 'player' && state.currentRoomId && state.clientId) {
+          updateDoc(roomPlayerDocRef(state.currentRoomId, state.clientId), {
+            lastSeenAt: Date.now(),
+            tabSessionId: state.tabSessionId
+          }).catch(() => {});
+        }
+      }, 6000);
     });
   </script>
 </body>
