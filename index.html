@@ -3855,6 +3855,7 @@ service cloud.firestore {
     }
     async function handleHostStartMatch() {
       if (state.role !== 'host' || !state.currentRoom) return;
+      timeoutActionGuard = null;
       const room = state.currentRoom;
       const s = room.settings;
       const baseScore = s.baseScore ?? 5;
@@ -4611,12 +4612,24 @@ service cloud.firestore {
             p.eliminated = newlyEliminated;
           }
         }
+        let nextMatchRemaining = state.currentRoom.matchTimeRemainingSec;
+        let nextMatchRunning = state.currentRoom.matchTimerRunning;
+        let nextMatchStartedAt = state.currentRoom.matchTimerStartedAt;
+        if (state.currentRoom.settings?.mode === 'timed' && nextMatchRunning && nextMatchStartedAt) {
+          const matchElapsed = Math.max(0, (now - nextMatchStartedAt) / 1000);
+          nextMatchRemaining = Math.max(0, (nextMatchRemaining || 0) - matchElapsed);
+          nextMatchRunning = false;
+          nextMatchStartedAt = null;
+        }
         const prev = { ...state.currentRoom };
         state.currentRoom = {
           ...state.currentRoom,
           status: 'replay',
           'round.phase': 'replay',
           round: { ...state.currentRoom.round, phase: 'replay' },
+          matchTimeRemainingSec: nextMatchRemaining,
+          matchTimerRunning: nextMatchRunning,
+          matchTimerStartedAt: nextMatchStartedAt,
           replay: {
             type: outcomeType,
             playerId,
@@ -4658,7 +4671,7 @@ service cloud.firestore {
             });
           }
         }
-        tx.update(rRef, {
+        const roomUpdates = {
           status: 'replay',
           'round.phase': 'replay',
           replay: {
@@ -4675,7 +4688,14 @@ service cloud.firestore {
             timestamp: now
           },
           updatedAt: now
-        });
+        };
+        if (rData.settings?.mode === 'timed' && rData.matchTimerRunning && rData.matchTimerStartedAt) {
+          const matchElapsed = Math.max(0, (now - rData.matchTimerStartedAt) / 1000);
+          roomUpdates.matchTimeRemainingSec = Math.max(0, (rData.matchTimeRemainingSec || 0) - matchElapsed);
+          roomUpdates.matchTimerRunning = false;
+          roomUpdates.matchTimerStartedAt = null;
+        }
+        tx.update(rRef, roomUpdates);
       });
     }
     /* =========================================================================
@@ -4822,6 +4842,16 @@ service cloud.firestore {
     async function hostAdvanceNextQuestion() {
       const room = state.currentRoom;
       if (state.role !== 'host' || !room) return;
+      const now = Date.now();
+      let remainingMatchSec = room.matchTimeRemainingSec ?? (room.settings.timeLimitMin * 60);
+      if (room.settings.mode === 'timed' && room.matchTimerRunning && room.matchTimerStartedAt) {
+        const elapsed = Math.max(0, (now - room.matchTimerStartedAt) / 1000);
+        remainingMatchSec = Math.max(0, remainingMatchSec - elapsed);
+      }
+      if (room.settings.mode === 'timed' && remainingMatchSec <= 0) {
+        await hostFinishMatchWithWinners(null);
+        return;
+      }
       const endCheck = checkIfMatchShouldEndAfterReplay(room);
       if (endCheck.shouldEnd) {
         await hostFinishMatchWithWinners(endCheck.winners);
@@ -4830,7 +4860,6 @@ service cloud.firestore {
       const nextNum = (room.round?.number || 1) + 1;
       const puzzle = generatePuzzle(room.settings.difficulty, state.recentPuzzleKeys);
       state.recentPuzzleKeys.push(puzzle.comboKey);
-      const now = Date.now();
       const nextRound = {
         number: nextNum,
         cards: puzzle.cards,
@@ -4852,6 +4881,7 @@ service cloud.firestore {
         updatedAt: now
       };
       if (room.settings.mode === 'timed') {
+        updates.matchTimeRemainingSec = remainingMatchSec;
         updates.matchTimerRunning = true;
         updates.matchTimerStartedAt = now;
       }
